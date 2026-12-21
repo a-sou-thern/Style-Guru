@@ -1,0 +1,63 @@
+/* Code block: a file or a command, with a header and a Copy button. Diff lines show what changed.
+   <figure class="code-block">
+     <figcaption class="code-block-head"><span class="code-block-name">src/content/home.json</span>
+       <button class="button button-ghost button-s">…Copy</button></figcaption>
+     <pre class="code-block-body" tabindex="0"><code><span class="code-line code-del"><span class="sr-only">Removed: </span>"heading": "Old"</span><span class="code-line code-add"><span class="sr-only">Added: </span>"heading": "New"</span></code></pre>
+   </figure>
+   Put no line breaks between .code-line spans: each one is already a line.
+   Inline code in a sentence needs no class: <code>home.json</code>. */
+.code-block {
+  margin: 0;
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-surface);
+  background: var(--color-surface-sunken);
+  overflow: hidden;
+}
+.code-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+  border-bottom: var(--border-width) solid var(--color-line);
+  background: var(--color-surface);
+}
+.code-block-name {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+.code-block-body {
+  margin: 0;
+  padding: var(--space-3);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  line-height: var(--leading-body);
+  color: var(--color-text);
+  tab-size: 2;
+}
+.code-block-body code {
+  font-family: inherit;
+  font-size: inherit;
+}
+.code-line {
+  display: block;
+  margin-inline: calc(var(--space-3) * -1);
+  padding-inline: var(--space-3);
+}
+.code-add {
+  background: var(--color-success-soft);
+}
+.code-del {
+  background: var(--color-danger-soft);
+}
+.code-add::before {
+  content: '+ ' / '';
+  color: var(--color-success);
+}
+.code-del::before {
+  content: '− ' / '';
+  color: var(--color-danger);
+}

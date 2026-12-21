@@ -1,0 +1,58 @@
+/* Previous and next: two big links at the end of an article, a journal entry, a guide or a gallery.
+   <nav class="prev-next" aria-label="More articles">
+     <a class="prev-next-link" href="…" rel="prev"><span class="label muted"><svg class="icon">arrow-left</svg> Previous</span>
+       <span class="prev-next-title">Choosing a lamp</span></a>
+     <a class="prev-next-link prev-next-forward" href="…" rel="next"><span class="label muted">Next <svg class="icon">arrow-right</svg></span>
+       <span class="prev-next-title">Caring for brass</span></a>
+   </nav>
+   No earlier or later page: use <span class="prev-next-link" aria-disabled="true"> with the same inside. */
+.prev-next {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: var(--border-width) solid var(--color-line);
+}
+@media (min-width: 600px) {
+  .prev-next {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.prev-next-link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-control);
+  color: var(--color-text);
+  text-decoration: none;
+  transition:
+    border-color var(--duration-fast) var(--ease),
+    transform var(--duration-fast) var(--ease);
+}
+.prev-next-link .label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.prev-next-forward {
+  align-items: flex-end;
+  text-align: right;
+}
+.prev-next-title {
+  font-weight: var(--weight-strong);
+}
+a.prev-next-link:hover {
+  border-color: var(--color-line-strong);
+}
+a.prev-next-link:hover .prev-next-title {
+  text-decoration: underline;
+}
+a.prev-next-link:active {
+  transform: scale(var(--press-scale));
+}
+.prev-next-link[aria-disabled='true'] {
+  border-style: dashed;
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}

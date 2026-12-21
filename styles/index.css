@@ -20,3 +20,8 @@
 @import './components/feedback.css';
 @import './components/content.css';
 @import './components/section-header.css';
+@import './components/callout.css';
+@import './components/code-block.css';
+@import './components/status-list.css';
+@import './components/card.css';
+@import './components/prev-next.css';

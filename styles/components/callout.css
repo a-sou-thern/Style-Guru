@@ -1,0 +1,58 @@
+/* Callout and eyebrow: small pieces that sit in the reading flow.
+
+   Callout: a note beside the text it belongs to. Alerts report what just happened; a callout explains.
+   <aside class="callout callout-tip"><p class="label">Tip</p><p>Change the words in quotes.</p></aside>
+   Kinds: callout (neutral), callout-info, callout-success, callout-warning, callout-tip (dashed box).
+
+   Eyebrow: a short overline above a heading, for a category, a date or "New". A small accent square leads
+   it; the words stay in the text colour, because a bright accent is too faint for small type.
+   <p class="eyebrow">Guides</p><h2>Looking after a lamp</h2> */
+.callout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-left: var(--border-width-strong) solid var(--callout-line, var(--color-line-strong));
+  background: var(--callout-bg, var(--color-surface-sunken));
+  font-size: var(--text-small);
+}
+.callout > * {
+  margin: 0;
+  max-width: none;
+}
+.callout-info {
+  --callout-line: var(--color-info);
+  --callout-bg: var(--color-info-soft);
+}
+.callout-success {
+  --callout-line: var(--color-success);
+  --callout-bg: var(--color-success-soft);
+}
+.callout-warning {
+  --callout-line: var(--color-warning);
+  --callout-bg: var(--color-warning-soft);
+}
+.callout-tip {
+  border: var(--border-width) dashed var(--color-line-strong);
+  background: var(--color-surface);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-label);
+  text-transform: var(--label-case);
+  line-height: var(--leading-tight);
+  color: var(--color-text);
+}
+.eyebrow::before {
+  content: '';
+  flex: none;
+  width: var(--space-2);
+  height: var(--space-2);
+  background: var(--color-accent);
+}

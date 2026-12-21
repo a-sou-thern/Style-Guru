@@ -3,6 +3,9 @@
    <input class="input" id="email" type="email" aria-describedby="email-hint" />
    <p class="field-hint" id="email-hint">We'll send the receipt here.</p></div>
    Errors: aria-invalid="true" on the input and <p class="field-error">…</p>.
+   Valid: data-valid="true" on the input and <p class="field-success">…</p>.
+   An .option card can be marked right or wrong too, for a quiz answer or a checked promo code:
+   data-valid="true" or data-valid="false".
    Sizes: .input-s, .input-l. Works on <input>, <select class="select"> and <textarea class="input">. */
 .field {
   display: flex;
@@ -10,15 +13,22 @@
   gap: var(--space-2);
 }
 .field-hint,
-.field-error {
+.field-error,
+.field-success {
   font-size: var(--text-small);
   color: var(--color-text-muted);
 }
-.field-error {
+.field-error,
+.field-success {
   display: flex;
   align-items: center;
   gap: var(--space-1);
+}
+.field-error {
   color: var(--color-danger);
+}
+.field-success {
+  color: var(--color-success);
 }
 .input,
 .select {
@@ -55,6 +65,9 @@ textarea.input {
 }
 .input[aria-invalid='true'] {
   border-color: var(--color-danger);
+}
+.input[data-valid='true'] {
+  border-color: var(--color-success);
 }
 .input:disabled,
 .select:disabled {
@@ -165,6 +178,26 @@ textarea.input {
   border-color: var(--color-line-strong);
   box-shadow: inset 0 0 0 calc(var(--border-width-strong) - var(--border-width))
     var(--color-line-strong);
+}
+.option[data-valid='true'] {
+  border-color: var(--color-success);
+  background: var(--color-success-soft);
+}
+.option[data-valid='false'] {
+  border-color: var(--color-danger);
+  background: var(--color-danger-soft);
+}
+/* Messages inside a marked option use the text colour: the tinted fill is too close to the status colour
+   for small text. The icon keeps the colour. */
+.option .field-success,
+.option .field-error {
+  color: var(--color-text);
+}
+.option .field-success .icon {
+  color: var(--color-success);
+}
+.option .field-error .icon {
+  color: var(--color-danger);
 }
 .option input {
   margin: 0;
