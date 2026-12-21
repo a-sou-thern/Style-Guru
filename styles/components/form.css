@@ -1,0 +1,234 @@
+/* Forms.
+   <div class="field"><label class="label" for="email">Email</label>
+   <input class="input" id="email" type="email" aria-describedby="email-hint" />
+   <p class="field-hint" id="email-hint">We'll send the receipt here.</p></div>
+   Errors: aria-invalid="true" on the input and <p class="field-error">…</p>.
+   Sizes: .input-s, .input-l. Works on <input>, <select class="select"> and <textarea class="input">. */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.field-hint,
+.field-error {
+  font-size: var(--text-small);
+  color: var(--color-text-muted);
+}
+.field-error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-danger);
+}
+.input,
+.select {
+  width: 100%;
+  min-height: var(--control-m);
+  padding: 0 var(--space-3);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-body);
+  transition:
+    border-color var(--duration-fast) var(--ease),
+    box-shadow var(--duration-fast) var(--ease);
+}
+textarea.input {
+  min-height: calc(var(--control-l) * 2);
+  padding-block: var(--space-2);
+  resize: vertical;
+}
+.input::placeholder {
+  color: var(--color-text-muted);
+}
+.input:hover,
+.select:hover {
+  border-color: var(--color-text-muted);
+}
+.input:focus,
+.select:focus {
+  outline: none;
+  border-color: var(--color-line-strong);
+  box-shadow: inset 0 0 0 calc(var(--border-width-strong) - var(--border-width))
+    var(--color-line-strong);
+}
+.input[aria-invalid='true'] {
+  border-color: var(--color-danger);
+}
+.input:disabled,
+.select:disabled {
+  background: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+.input-s {
+  min-height: var(--control-s);
+  font-size: var(--text-small);
+}
+.input-l {
+  min-height: var(--control-l);
+}
+.select {
+  appearance: none;
+  padding-right: var(--space-5);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23808080' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M6 9.5l6 6 6-6'/%3E%3C/svg%3E"); /* style-guru-lint-ignore: mid-grey chevron reads on light and dark */
+  background-repeat: no-repeat;
+  background-position: right var(--space-3) center;
+  background-size: var(--space-3);
+}
+
+/* An input with a button joined to it: search, promo code, newsletter. */
+.input-group {
+  display: flex;
+}
+.input-group .input {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.input-group .button {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+/* Checkboxes and radios: native inputs in the theme's colours.
+   <label class="check"><input type="checkbox" /> Remember me</label> */
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-s);
+  cursor: pointer;
+}
+.check input {
+  width: var(--space-3);
+  height: var(--space-3);
+  margin: 0;
+  accent-color: var(--color-inverse);
+}
+
+/* Switch: <label class="switch"><input type="checkbox" role="switch" /> Gift wrap</label> */
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+}
+.switch input {
+  appearance: none;
+  position: relative;
+  width: var(--space-5);
+  height: var(--space-4);
+  margin: 0;
+  border-radius: var(--radius-round);
+  background: var(--color-line);
+  cursor: pointer;
+  transition: background-color var(--duration-medium) var(--ease);
+}
+.switch input::after {
+  content: '';
+  position: absolute;
+  top: var(--space-1);
+  left: var(--space-1);
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: var(--radius-round);
+  background: var(--color-surface);
+  transition: transform var(--duration-medium) var(--ease);
+}
+.switch input:checked {
+  background: var(--color-accent);
+}
+.switch input:checked::after {
+  transform: translateX(var(--space-3));
+}
+
+/* Option cards: radio choices as tappable tiles, such as delivery options.
+   <label class="option"><input type="radio" name="d" /><span class="option-body">
+   <b>Standard</b><span class="muted small">3 to 5 days</span></span><span class="price">Free</span></label> */
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease);
+}
+.option:hover {
+  border-color: var(--color-text-muted);
+}
+.option:has(input:checked) {
+  border-color: var(--color-line-strong);
+  box-shadow: inset 0 0 0 calc(var(--border-width-strong) - var(--border-width))
+    var(--color-line-strong);
+}
+.option input {
+  margin: 0;
+  accent-color: var(--color-inverse);
+}
+.option-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* Quantity stepper: <div class="stepper"><button aria-label="Less">−</button>
+   <input class="numeric" type="number" value="1" aria-label="Quantity" /><button aria-label="More">+</button></div> */
+.stepper {
+  display: inline-flex;
+  align-items: stretch;
+  height: var(--control-m);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+}
+.stepper button {
+  display: grid;
+  place-items: center;
+  width: var(--control-m);
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  transition: background-color var(--duration-fast) var(--ease);
+}
+.stepper button:hover {
+  background: var(--color-surface-sunken);
+}
+.stepper input {
+  width: var(--control-m);
+  border: 0;
+  background: transparent;
+  text-align: center;
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
+  appearance: textfield;
+}
+.stepper input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.stepper-s {
+  height: var(--control-s);
+}
+.stepper-s button,
+.stepper-s input {
+  width: var(--control-s);
+}
+
+/* Search: an input with a search icon inside. <div class="search"><svg class="icon">…</svg><input class="input" type="search" /></div> */
+.search {
+  position: relative;
+}
+.search .icon {
+  position: absolute;
+  left: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+.search .input {
+  padding-left: calc(var(--space-3) + var(--icon-size) + var(--space-2));
+}

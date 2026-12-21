@@ -1,0 +1,121 @@
+/* Base: the themed page. Every element with data-theme gets the theme's text, colours and type,
+   so a theme can be applied to the whole page (<html data-theme>) or to one preview box. */
+[data-theme] {
+  font-family: var(--font-text);
+  font-size: var(--text-body);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition:
+    background-color var(--duration-medium) var(--ease),
+    color var(--duration-medium) var(--ease);
+}
+
+/* Headings: two styles only. Display for heroes, title for pages and sections, and h3/h4 use the
+   body sizes in the strong weight, so the type scale stays at six sizes. */
+h1,
+h2,
+.title {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: var(--weight-display);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+.display {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: var(--weight-display);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+h3 {
+  font-size: var(--text-large);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-tight);
+}
+h4 {
+  font-size: var(--text-body);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-tight);
+}
+p {
+  max-width: var(--text-max);
+  text-wrap: pretty;
+}
+.lead {
+  font-size: var(--text-large);
+  color: var(--color-text-muted);
+  max-width: var(--text-max);
+}
+small,
+.small {
+  font-size: var(--text-small);
+}
+strong,
+b {
+  font-weight: var(--weight-strong);
+}
+
+/* Small labels: Market writes them as they are, Atelier in tracked capitals (--label-case). */
+.label {
+  font-size: var(--text-caption);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-label);
+  text-transform: var(--label-case);
+  line-height: var(--leading-tight);
+}
+.muted {
+  color: var(--color-text-muted);
+}
+/* Numbers line up in columns: prices, quantities, order totals. */
+.numeric {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--border-width);
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--color-line);
+  transition: text-decoration-color var(--duration-fast) var(--ease);
+}
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: var(--border-width-strong) solid var(--color-focus);
+  outline-offset: var(--space-1);
+}
+::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-text);
+}
+
+hr,
+.rule {
+  border: 0;
+  border-top: var(--border-width) solid var(--color-line);
+  margin: 0;
+}
+
+code,
+kbd {
+  font-family: var(--font-numeric);
+  font-size: var(--text-small);
+}
+
+/* Icons from styles/icons/icons.svg: <svg class="icon" aria-hidden="true"><use href="icons.svg#bag"></use></svg> */
+.icon {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  flex: none;
+}

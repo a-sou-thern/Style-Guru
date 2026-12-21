@@ -1,0 +1,419 @@
+/**
+ * The component catalogue: each entry is plain HTML that uses only Style-Guru classes. The
+ * Components page shows it live and prints the same HTML to copy. Interactive bits use data-demo
+ * attributes, which the page wires up for the demo; a real site does that in its own components.
+ */
+export interface Example {
+  id: string;
+  name: string;
+  group: 'Actions' | 'Forms' | 'Shop' | 'Navigation' | 'Feedback' | 'Overlays' | 'Content';
+  note: string;
+  html: string;
+}
+
+const i = (name: string, extra = '') =>
+  `<svg class="icon${extra ? ' ' + extra : ''}" aria-hidden="true"><use href="icons.svg#${name}"></use></svg>`;
+
+const art = (h = 'var(--color-surface)') =>
+  `<div style="width:100%;height:100%;background:${h}"></div>`;
+
+export const EXAMPLES: Example[] = [
+  // ---------- Actions ----------
+  {
+    id: 'buttons',
+    name: 'Buttons',
+    group: 'Actions',
+    note: 'Hover to see the fill slide in, press to feel it give. One accent button per screen.',
+    html: `<div class="button-row">
+  <button class="button button-accent">Add to bag</button>
+  <button class="button">Checkout ${i('arrow-right', 'icon-trail')}</button>
+  <button class="button button-outline">Save for later</button>
+  <button class="button button-ghost">Cancel</button>
+  <button class="button button-danger">Remove</button>
+  <a class="button button-link" href="#buttons">View details ${i('arrow-right', 'icon-trail')}</a>
+</div>`,
+  },
+  {
+    id: 'button-sizes',
+    name: 'Button sizes and states',
+    group: 'Actions',
+    note: 'Small 32px, medium 44px (the minimum tap target), large 56px. Click "Pay" to see loading.',
+    html: `<div class="button-row">
+  <button class="button button-s">Small</button>
+  <button class="button">Medium</button>
+  <button class="button button-l">Large</button>
+  <button class="button" disabled>Disabled</button>
+  <button class="button button-accent" data-demo="loading">Pay £245.00</button>
+</div>
+<div style="margin-top: var(--space-3); max-width: 24rem">
+  <button class="button button-accent button-l button-block">${i('lock')} Pay securely</button>
+</div>`,
+  },
+  {
+    id: 'icon-buttons',
+    name: 'Icon buttons',
+    group: 'Actions',
+    note: 'Icons first, words on hover: hover or tab to each to see its label open out. On touch screens the label shows.',
+    html: `<div class="button-row">
+  <button class="icon-button icon-button-expand">${i('search')}<span class="icon-button-label">Search</span></button>
+  <button class="icon-button icon-button-expand" aria-pressed="false" data-demo="toggle">${i('heart')}<span class="icon-button-label">Save</span></button>
+  <button class="icon-button icon-button-expand">${i('user')}<span class="icon-button-label">Account</span></button>
+  <button class="icon-button icon-button-expand">${i('bag')}<span class="icon-button-label">Bag</span><span class="count" aria-hidden="true">2</span></button>
+  <button class="icon-button icon-button-filled icon-button-expand">${i('plus')}<span class="icon-button-label">Add to bag</span></button>
+  <button class="icon-button icon-button-accent icon-button-round" aria-label="Next">${i('arrow-right')}</button>
+  <button class="icon-button" aria-label="Close">${i('close')}</button>
+</div>`,
+  },
+  {
+    id: 'segmented',
+    name: 'Segmented control',
+    group: 'Actions',
+    note: 'Two to four options, one chosen.',
+    html: `<div class="segmented" role="group" aria-label="View">
+  <button aria-pressed="true" data-demo="single">${i('grid')}<span class="sr-only">Grid</span></button>
+  <button aria-pressed="false" data-demo="single">${i('list')}<span class="sr-only">List</span></button>
+</div>
+<div class="segmented" role="group" aria-label="Delivery" style="margin-left: var(--space-3)">
+  <button aria-pressed="true" data-demo="single">Delivery</button>
+  <button aria-pressed="false" data-demo="single">Collect</button>
+</div>`,
+  },
+
+  // ---------- Forms ----------
+  {
+    id: 'inputs',
+    name: 'Text fields',
+    group: 'Forms',
+    note: 'Label above, hint or error below. The border firms up on focus.',
+    html: `<div class="grid">
+  <div class="field">
+    <label class="label" for="ex-email">Email</label>
+    <input class="input" id="ex-email" type="email" placeholder="you@example.com" aria-describedby="ex-email-hint" />
+    <p class="field-hint" id="ex-email-hint">We'll send your receipt here.</p>
+  </div>
+  <div class="field">
+    <label class="label" for="ex-post">Postcode</label>
+    <input class="input" id="ex-post" value="SW1A 0" aria-invalid="true" aria-describedby="ex-post-error" />
+    <p class="field-error" id="ex-post-error">${i('alert')} Enter a full postcode</p>
+  </div>
+  <div class="field">
+    <label class="label" for="ex-country">Country</label>
+    <select class="select" id="ex-country"><option>United Kingdom</option><option>Ireland</option><option>France</option></select>
+  </div>
+  <div class="field">
+    <label class="label" for="ex-note">Gift note</label>
+    <textarea class="input" id="ex-note" placeholder="Optional"></textarea>
+  </div>
+</div>`,
+  },
+  {
+    id: 'choices',
+    name: 'Checkboxes, radios and switches',
+    group: 'Forms',
+    note: 'Native controls in the theme, with room to tap.',
+    html: `<div class="stack-tight stack">
+  <label class="check"><input type="checkbox" checked /> Email me when it's back in stock</label>
+  <label class="check"><input type="radio" name="ex-r" checked /> Ship to my address</label>
+  <label class="check"><input type="radio" name="ex-r" /> Ship somewhere else</label>
+  <label class="switch"><input type="checkbox" role="switch" checked /> Gift wrap</label>
+</div>`,
+  },
+  {
+    id: 'options',
+    name: 'Option cards',
+    group: 'Forms',
+    note: 'Radio choices as tiles, for delivery and payment.',
+    html: `<fieldset class="stack-tight stack" style="border: 0; padding: 0; margin: 0">
+  <legend class="label" style="margin-bottom: var(--space-2)">Delivery</legend>
+  <label class="option"><input type="radio" name="ex-d" checked /><span class="option-body"><b>Standard</b><span class="muted small">3 to 5 working days</span></span><span class="price">Free</span></label>
+  <label class="option"><input type="radio" name="ex-d" /><span class="option-body"><b>Next day</b><span class="muted small">Order by 8pm</span></span><span class="price">£6.00</span></label>
+</fieldset>`,
+  },
+  {
+    id: 'search',
+    name: 'Search, promo code and quantity',
+    group: 'Forms',
+    note: 'An input with an icon, an input joined to a button, and a quantity stepper.',
+    html: `<div class="grid">
+  <div class="search">${i('search')}<input class="input" type="search" placeholder="Search" aria-label="Search" /></div>
+  <div class="input-group"><input class="input" placeholder="Promo code" aria-label="Promo code" /><button class="button">Apply</button></div>
+  <div class="stepper" data-demo="stepper"><button aria-label="Less">${i('minus')}</button><input type="number" value="1" min="1" max="9" aria-label="Quantity" /><button aria-label="More">${i('plus')}</button></div>
+</div>`,
+  },
+
+  // ---------- Shop ----------
+  {
+    id: 'product-cards',
+    name: 'Product cards',
+    group: 'Shop',
+    note: 'The picture leads. Hover a card: the picture eases in and the add button rises.',
+    html: `<div class="grid">
+  <article class="product-card">
+    <div class="product-card-media">${art('var(--color-surface)')}<span class="badge badge-new">New</span>
+      <button class="icon-button product-card-save" aria-label="Save Model One radio" aria-pressed="false" data-demo="toggle">${i('heart')}</button>
+      <button class="icon-button icon-button-filled icon-button-expand keep-compact product-card-add">${i('plus')}<span class="icon-button-label">Add to bag</span></button>
+    </div>
+    <div class="product-card-body">
+      <h3 class="product-card-title"><a href="#product-cards">Model One radio</a></h3>
+      <p class="sr-only">3 colours</p><div class="swatches swatches-s" aria-hidden="true"><span class="swatch" style="--swatch:#e8e6e1"></span><span class="swatch" style="--swatch:#3b3b3b"></span><span class="swatch" style="--swatch:#c4896b"></span></div>
+      <p class="price"><span class="price-now">£189.00</span></p>
+    </div>
+  </article>
+  <article class="product-card">
+    <div class="product-card-media">${art('var(--color-accent-soft)')}<span class="badge badge-sale">−20%</span>
+      <button class="icon-button product-card-save" aria-label="Save Column speaker" aria-pressed="true" data-demo="toggle">${i('heart')}</button>
+      <button class="icon-button icon-button-filled icon-button-expand keep-compact product-card-add">${i('plus')}<span class="icon-button-label">Add to bag</span></button>
+    </div>
+    <div class="product-card-body">
+      <h3 class="product-card-title"><a href="#product-cards">Column speaker</a></h3>
+      <p class="rating"><span class="stars" role="img" aria-label="5 out of 5 stars, 42 reviews" style="--rating: 5"></span><span class="muted small">(42)</span></p>
+      <p class="price"><span class="price-now price-sale">£640.00</span><s class="price-was">£800.00</s></p>
+    </div>
+  </article>
+</div>`,
+  },
+  {
+    id: 'price-rating',
+    name: 'Price, rating and stock',
+    group: 'Shop',
+    note: 'Numbers set in the numeric font so they line up. Low stock pulses gently.',
+    html: `<div class="stack">
+  <p class="price price-l"><span class="price-now">£1,290.00</span></p>
+  <p class="price"><span class="price-now price-sale">£96.00</span><s class="price-was">£120.00</s><span class="badge badge-sale">Save £24</span></p>
+  <p class="rating"><span class="stars" role="img" aria-label="4.5 out of 5 stars, 128 reviews" style="--rating: 4.5"></span><span class="muted small">4.5 (128)</span></p>
+  <div class="cluster" style="gap: var(--space-4)">
+    <p class="stock stock-in"><span class="dot"></span>In stock</p>
+    <p class="stock stock-low"><span class="dot"></span>Only 3 left</p>
+    <p class="stock stock-out"><span class="dot"></span>Out of stock</p>
+  </div>
+</div>`,
+  },
+  {
+    id: 'pickers',
+    name: 'Colour and size pickers',
+    group: 'Shop',
+    note: 'The swatch colour is product data, set on each swatch. Sold-out sizes are struck through.',
+    html: `<div class="stack">
+  <div class="stack-tight stack"><p class="label">Colour: <span class="muted">Moss</span></p>
+    <div class="swatches" role="radiogroup" aria-label="Colour">
+      <button class="swatch" role="radio" aria-checked="true" aria-label="Moss" style="--swatch:#7b8467" data-demo="radio"></button>
+      <button class="swatch" role="radio" aria-checked="false" aria-label="Graphite" style="--swatch:#3b3b3b" data-demo="radio"></button>
+      <button class="swatch" role="radio" aria-checked="false" aria-label="Clay" style="--swatch:#c4896b" data-demo="radio"></button>
+    </div></div>
+  <div class="stack-tight stack"><p class="label">Size</p>
+    <div class="sizes" role="radiogroup" aria-label="Size">
+      <button class="size" role="radio" aria-checked="false" data-demo="radio">S</button>
+      <button class="size" role="radio" aria-checked="true" data-demo="radio">M</button>
+      <button class="size" role="radio" aria-checked="false" aria-disabled="true">L</button>
+      <button class="size" role="radio" aria-checked="false" data-demo="radio">XL</button>
+    </div></div>
+</div>`,
+  },
+  {
+    id: 'cart-line',
+    name: 'Cart lines and order summary',
+    group: 'Shop',
+    note: 'The bag, the mini cart and checkout all use these.',
+    html: `<div class="split">
+  <ul class="cart-lines" role="list">
+    <li class="cart-line">
+      <div class="cart-line-media">${art()}</div>
+      <div class="cart-line-info"><h3 class="cart-line-title">Wool overshirt</h3><p class="muted small">Moss · M</p></div>
+      <div class="stepper stepper-s" data-demo="stepper"><button aria-label="Less">${i('minus')}</button><input type="number" value="1" min="1" max="9" aria-label="Quantity" /><button aria-label="More">${i('plus')}</button></div>
+      <p class="price"><span class="price-now">£160.00</span></p>
+      <button class="icon-button" aria-label="Remove Wool overshirt">${i('trash')}</button>
+    </li>
+  </ul>
+  <dl class="summary">
+    <div><dt>Subtotal</dt><dd>£349.00</dd></div>
+    <div><dt>Delivery</dt><dd>Free</dd></div>
+    <div class="summary-total"><dt>Total</dt><dd>£349.00</dd></div>
+  </dl>
+</div>`,
+  },
+  {
+    id: 'steps',
+    name: 'Checkout steps',
+    group: 'Shop',
+    note: 'Where you are in checkout: done steps in ink, the current one in the accent.',
+    html: `<ol class="steps">
+  <li class="is-done">Bag</li>
+  <li aria-current="step">Delivery</li>
+  <li>Payment</li>
+  <li>Done</li>
+</ol>`,
+  },
+
+  // ---------- Navigation ----------
+  {
+    id: 'nav',
+    name: 'Navigation links and breadcrumb',
+    group: 'Navigation',
+    note: 'An underline draws in on hover and stays on the current page.',
+    html: `<div class="stack">
+  <nav class="cluster" style="gap: var(--space-4)" aria-label="Example">
+    <a class="nav-link" href="#nav" aria-current="page">Audio</a><a class="nav-link" href="#nav">Home</a><a class="nav-link" href="#nav">Kitchen</a><a class="nav-link" href="#nav">Wear</a>
+  </nav>
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="#nav">Home</a></li><li><a href="#nav">Audio</a></li><li><a aria-current="page">Column speaker</a></li></ol></nav>
+</div>`,
+  },
+  {
+    id: 'tabs',
+    name: 'Tabs',
+    group: 'Navigation',
+    note: 'For switching between views of the same thing.',
+    html: `<div class="tabs" role="tablist" aria-label="Product information">
+  <button class="tab" role="tab" aria-selected="true" data-demo="tab">Details</button>
+  <button class="tab" role="tab" aria-selected="false" data-demo="tab">Delivery</button>
+  <button class="tab" role="tab" aria-selected="false" data-demo="tab">Reviews (42)</button>
+</div>`,
+  },
+  {
+    id: 'pagination',
+    name: 'Pagination and filter chips',
+    group: 'Navigation',
+    note: 'Chips toggle filters; pages use the numeric font.',
+    html: `<div class="stack">
+  <div class="chips">
+    <button class="chip" aria-pressed="true" data-demo="toggle">Audio</button>
+    <button class="chip" aria-pressed="false" data-demo="toggle">Under £200</button>
+    <button class="chip" aria-pressed="false" data-demo="toggle">In stock</button>
+    <button class="chip">Clear ${i('close')}</button>
+  </div>
+  <nav class="pagination" aria-label="Pages">
+    <a class="icon-button" href="#pagination" aria-label="Previous page">${i('arrow-left')}</a>
+    <a class="page-link" href="#pagination" aria-current="page">1</a><a class="page-link" href="#pagination">2</a><a class="page-link" href="#pagination">3</a>
+    <a class="icon-button" href="#pagination" aria-label="Next page">${i('arrow-right')}</a>
+  </nav>
+</div>`,
+  },
+
+  // ---------- Feedback ----------
+  {
+    id: 'alerts',
+    name: 'Alerts',
+    group: 'Feedback',
+    note: 'A coloured edge and a light wash. Words first, colour second.',
+    html: `<div class="stack-tight stack">
+  <div class="alert alert-info" role="status">${i('info')}<p>Orders placed after 8pm ship the next day.</p></div>
+  <div class="alert alert-success" role="status">${i('check')}<p><b>Saved.</b> Your address is updated.</p></div>
+  <div class="alert alert-warning" role="status">${i('alert')}<p>Only 3 left in this colour.</p></div>
+  <div class="alert alert-danger" role="alert">${i('alert')}<p>Your card was declined. Try another card.</p></div>
+</div>`,
+  },
+  {
+    id: 'badges',
+    name: 'Badges and progress',
+    group: 'Feedback',
+    note: 'Badges sit on pictures. The bar shows how close the bag is to free delivery.',
+    html: `<div class="stack">
+  <div class="cluster"><span class="badge">Limited</span><span class="badge badge-new">New</span><span class="badge badge-sale">Sale</span><span class="badge badge-quiet">Made to order</span></div>
+  <div class="stack-tight stack" style="max-width: 24rem">
+    <p class="small">£60.00 away from free delivery</p>
+    <div class="progress" role="progressbar" aria-valuenow="76" aria-valuemin="0" aria-valuemax="100" aria-label="Free delivery" style="--value: 76"></div>
+  </div>
+</div>`,
+  },
+  {
+    id: 'toast',
+    name: 'Toast',
+    group: 'Feedback',
+    note: 'A short message that rises in and leaves by itself. Click the button to try it.',
+    html: `<button class="button button-outline" data-demo="toast">${i('bag')} Add to bag</button>`,
+  },
+  {
+    id: 'loading',
+    name: 'Loading and empty states',
+    group: 'Feedback',
+    note: 'Skeletons hold the shape while content loads. Empty states say what to do next.',
+    html: `<div class="grid">
+  <div class="stack-tight stack" aria-hidden="true">
+    <div class="skeleton" style="aspect-ratio: 4 / 5"></div>
+    <div class="skeleton" style="height: var(--space-3); width: 70%"></div>
+    <div class="skeleton" style="height: var(--space-3); width: 40%"></div>
+  </div>
+  <div class="empty">${i('bag')}<p class="title">Your bag is empty</p><p class="muted">Things you add will show here.</p><a class="button" href="#loading">Browse the shop</a></div>
+  <div class="empty"><span class="spinner" role="status" aria-label="Loading"></span><p class="muted small">Loading</p></div>
+</div>`,
+  },
+
+  // ---------- Overlays ----------
+  {
+    id: 'overlays',
+    name: 'Drawer, dialog and tooltip',
+    group: 'Overlays',
+    note: 'Built on the native dialog element, so focus and Escape work for free.',
+    html: `<div class="button-row">
+  <button class="button button-outline" data-demo="open" data-target="ex-drawer">Open drawer</button>
+  <button class="button button-outline" data-demo="open" data-target="ex-dialog">Open dialog</button>
+  <span class="tooltip" data-tip="Free returns within 30 days"><button class="icon-button" aria-label="Returns">${i('return')}</button></span>
+</div>
+<dialog class="drawer" id="ex-drawer" aria-labelledby="ex-drawer-t">
+  <div class="drawer-head"><h2 class="label" id="ex-drawer-t">Filters</h2><button class="icon-button" aria-label="Close" data-demo="close">${i('close')}</button></div>
+  <div class="drawer-body stack" style="padding-block: var(--space-4)"><label class="check"><input type="checkbox" /> In stock</label><label class="check"><input type="checkbox" /> On sale</label></div>
+  <div class="drawer-foot"><button class="button button-block" data-demo="close">Show 24 results</button></div>
+</dialog>
+<dialog class="dialog" id="ex-dialog" aria-labelledby="ex-dialog-t">
+  <div class="dialog-body"><h2 class="title" id="ex-dialog-t">Remove this item?</h2><p class="muted">You can add it again later.</p>
+  <div class="button-row"><button class="button button-danger" data-demo="close">Remove</button><button class="button button-ghost" data-demo="close">Keep it</button></div></div>
+</dialog>`,
+  },
+
+  // ---------- Content ----------
+  {
+    id: 'features',
+    name: 'Feature list',
+    group: 'Content',
+    note: 'Short facts in a row, separated by hairlines. No icon boxes.',
+    html: `<ul class="features" role="list">
+  <li>${i('truck')}<b>Free delivery</b><span class="muted small">On orders over £250</span></li>
+  <li>${i('return')}<b>30 day returns</b><span class="muted small">Free and easy</span></li>
+  <li>${i('lock')}<b>Secure checkout</b><span class="muted small">Card, Apple Pay, Klarna</span></li>
+</ul>`,
+  },
+  {
+    id: 'review',
+    name: 'Review',
+    group: 'Content',
+    note: 'Quotes use the display font.',
+    html: `<figure class="review">
+  <p class="rating"><span class="stars" role="img" aria-label="5 out of 5 stars" style="--rating: 5"></span></p>
+  <blockquote><p>"It does one thing and does it beautifully. The dial has the nicest click."</p></blockquote>
+  <figcaption class="muted small">Hana, verified buyer</figcaption>
+</figure>`,
+  },
+  {
+    id: 'accordion',
+    name: 'Accordion',
+    group: 'Content',
+    note: 'Questions and details. The plus turns into a minus, and the panel eases open where browsers allow.',
+    html: `<div class="accordion">
+  <details open><summary>Delivery</summary><div class="accordion-body"><p>Free on orders over £250, otherwise £6. Most orders arrive in 3 to 5 working days.</p></div></details>
+  <details><summary>Returns</summary><div class="accordion-body"><p>Send it back within 30 days for a full refund.</p></div></details>
+  <details><summary>Care</summary><div class="accordion-body"><p>Wipe with a dry cloth.</p></div></details>
+</div>`,
+  },
+  {
+    id: 'newsletter',
+    name: 'Newsletter sign-up',
+    group: 'Content',
+    note: 'One field, one button.',
+    html: `<form class="newsletter" data-demo="form">
+  <label class="label" for="ex-nl">New things, once a month</label>
+  <div class="input-group"><input class="input" id="ex-nl" type="email" placeholder="Email" /><button class="button" type="submit">${i('arrow-right')}<span class="sr-only">Sign up</span></button></div>
+</form>`,
+  },
+  {
+    id: 'table',
+    name: 'Table',
+    group: 'Content',
+    note: 'For specs and order history. Numbers align right.',
+    html: `<table class="table">
+  <thead><tr><th>Order</th><th>Date</th><th>Status</th><th class="numeric">Total</th></tr></thead>
+  <tbody>
+    <tr><td>#40118</td><td>12 Dec</td><td><span class="stock stock-in"><span class="dot"></span>Delivered</span></td><td class="numeric">£349.00</td></tr>
+    <tr><td>#40211</td><td>19 Dec</td><td><span class="stock stock-low"><span class="dot"></span>On its way</span></td><td class="numeric">£96.00</td></tr>
+  </tbody>
+</table>`,
+  },
+];

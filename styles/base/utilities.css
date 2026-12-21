@@ -1,0 +1,27 @@
+/* Accessibility helpers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.skip-link {
+  position: absolute;
+  left: var(--space-3);
+  top: var(--space-2);
+  z-index: var(--z-toast);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-inverse);
+  color: var(--color-on-inverse);
+  border-radius: var(--radius-control);
+  transform: translateY(-200%);
+  transition: transform var(--duration-fast) var(--ease);
+}
+.skip-link:focus {
+  transform: none;
+}

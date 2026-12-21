@@ -1,0 +1,221 @@
+/* Site header: brand, main navigation, and icon actions on the right.
+   <header class="site-header"><div class="site-header-inner container">
+   <a class="brand" href="/">Name</a><nav class="nav" aria-label="Main">…</nav>
+   <div class="site-header-actions">icon buttons</div></div></header>
+   The header gains a hairline once the page scrolls (add .is-scrolled). Below 1000px the nav
+   hides; put a menu icon button in the actions that opens a .drawer instead. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: var(--color-bg);
+  border-bottom: var(--border-width) solid transparent;
+  transition:
+    border-color var(--duration-medium) var(--ease),
+    background-color var(--duration-medium) var(--ease);
+}
+.site-header.is-scrolled {
+  border-bottom-color: var(--color-line);
+}
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: var(--header-h);
+}
+.brand {
+  font-family: var(--font-display);
+  font-size: var(--text-large);
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-display);
+  color: var(--color-text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: auto;
+}
+.nav {
+  display: none;
+  align-items: center;
+  gap: var(--space-4);
+}
+@media (min-width: 1000px) {
+  .nav {
+    display: flex;
+  }
+  .nav-toggle {
+    display: none;
+  }
+}
+/* Nav links: an underline draws in from the left on hover and stays on the current page. */
+.nav-link {
+  position: relative;
+  padding-block: var(--space-2);
+  font-size: var(--text-small);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-label);
+  text-transform: var(--label-case);
+  color: var(--color-text);
+  text-decoration: none;
+  background: none;
+  border: 0;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--border-width-strong);
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-medium) var(--ease);
+}
+.nav-link:hover::after,
+.nav-link[aria-current='page']::after,
+.nav-link[aria-expanded='true']::after {
+  transform: scaleX(1);
+}
+
+/* Mega menu: a full-width panel under the header with columns of links and one feature.
+   <div class="mega" data-open="true"><div class="container mega-inner"><div class="mega-col">
+   <p class="label muted">Audio</p><a>Speakers</a>…</div>…</div></div> */
+.mega {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  background: var(--color-surface-raised);
+  border-top: var(--border-width) solid var(--color-line);
+  box-shadow: var(--shadow-overlay);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(calc(var(--space-2) * -1));
+  transition:
+    opacity var(--duration-medium) var(--ease),
+    transform var(--duration-medium) var(--ease),
+    visibility 0s linear var(--duration-medium);
+}
+.mega[data-open='true'] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+.mega-inner {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 2fr;
+  gap: var(--space-5);
+  padding-block: var(--space-5);
+}
+.mega-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.mega-col a {
+  text-decoration: none;
+}
+.mega-col a:hover {
+  text-decoration: underline;
+}
+
+/* Breadcrumb: <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li>
+   <li><a aria-current="page">Speakers</a></li></ol></nav> */
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-small);
+  color: var(--color-text-muted);
+}
+.breadcrumb li + li::before {
+  content: '/';
+  margin-right: var(--space-2);
+  color: var(--color-line);
+}
+.breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+}
+.breadcrumb a:hover {
+  color: var(--color-text);
+}
+.breadcrumb [aria-current='page'] {
+  color: var(--color-text);
+}
+
+/* Tabs: <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true">…</button></div> */
+.tabs {
+  display: flex;
+  gap: var(--space-4);
+  border-bottom: var(--border-width) solid var(--color-line);
+  overflow-x: auto;
+}
+.tab {
+  position: relative;
+  padding: var(--space-3) 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-label);
+  text-transform: var(--label-case);
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease);
+}
+.tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--border-width) * -1);
+  height: var(--border-width-strong);
+  background: var(--color-text);
+  transform: scaleX(0);
+  transition: transform var(--duration-medium) var(--ease);
+}
+.tab:hover,
+.tab[aria-selected='true'] {
+  color: var(--color-text);
+}
+.tab[aria-selected='true']::after {
+  transform: scaleX(1);
+}
+
+/* Pagination: <nav class="pagination" aria-label="Pages"><a class="icon-button" aria-label="Previous">…</a>
+   <a class="page-link" aria-current="page">1</a><a class="page-link">2</a>…</nav> */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+}
+.page-link {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--control-m);
+  height: var(--control-m);
+  border-radius: var(--radius-control);
+  font-family: var(--font-numeric);
+  font-size: var(--text-small);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease);
+}
+.page-link:hover {
+  background: var(--color-surface-sunken);
+}
+.page-link[aria-current='page'] {
+  background: var(--color-inverse);
+  color: var(--color-on-inverse);
+}

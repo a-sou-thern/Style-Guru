@@ -1,0 +1,88 @@
+/* Layout: one container width, one gutter and one vertical rhythm for every page. */
+.container {
+  width: 100%;
+  max-width: calc(var(--page-max) + 2 * var(--space-4));
+  margin-inline: auto;
+  padding-inline: var(--space-3);
+}
+@media (min-width: 760px) {
+  .container {
+    padding-inline: var(--space-4);
+  }
+}
+
+/* Sections are separated by the same space everywhere. */
+.section {
+  padding-block: var(--space-6);
+}
+@media (min-width: 1000px) {
+  .section {
+    padding-block: var(--space-7);
+  }
+}
+/* A section heading row: title on the left, a link or control on the right. */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+/* Stack: children spaced vertically by one step. Add .stack-tight or .stack-loose to change it. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.stack-tight {
+  gap: var(--space-2);
+}
+.stack-loose {
+  gap: var(--space-5);
+}
+/* Cluster: children in a wrapping row. */
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.cluster-between {
+  justify-content: space-between;
+}
+
+/* Grid of equal tiles, each at least 15rem wide (or 11rem with .grid-dense). On phones it keeps
+   two columns, the usual shop layout. */
+.grid {
+  display: grid;
+  gap: var(--space-5) var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(calc(50% - var(--space-2)), 15rem), 1fr));
+}
+.grid-dense {
+  gap: var(--space-4) var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+}
+/* Split: the Swiss asymmetric layout, a narrow column beside a wide one. */
+.split {
+  display: grid;
+  gap: var(--space-5);
+}
+@media (min-width: 1000px) {
+  .split {
+    grid-template-columns: 5fr 7fr;
+    gap: var(--space-6);
+  }
+  .split-reverse {
+    grid-template-columns: 7fr 5fr;
+  }
+  .split-aside {
+    grid-template-columns: 3fr 9fr;
+  }
+}
+.sticky {
+  position: sticky;
+  top: calc(var(--header-h) + var(--space-4));
+  align-self: start;
+}
