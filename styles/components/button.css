@@ -1,0 +1,188 @@
+/* Buttons. Use on <button> or <a>.
+   .button                 primary: inverse fill (near-black in light mode)
+   .button-accent          the accent: one per screen, for the main action (Add to bag, Pay)
+   .button-outline         secondary action
+   .button-ghost           quiet action, no box until hovered
+   .button-danger          destructive action
+   .button-link            looks like a link, with an arrow that nudges forward on hover
+   Sizes: .button-s, (default M), .button-l. Width: .button-block.
+   States: :disabled or aria-disabled="true", .is-loading (add aria-busy="true").
+
+   Motion: on hover the hover colour slides in from the left; on press the button shrinks a little
+   (--press-scale); a trailing icon (.icon-trail) nudges forward. */
+.button {
+  --button-bg: var(--color-inverse);
+  --button-fg: var(--color-on-inverse);
+  --button-hover: var(--color-inverse-hover);
+  --button-line: var(--button-bg);
+  --button-h: var(--control-m);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--button-h);
+  padding: 0 var(--space-4);
+  border: var(--border-width) solid var(--button-line);
+  border-radius: var(--radius-control);
+  background: var(--button-bg);
+  color: var(--button-fg);
+  font-family: var(--font-text);
+  font-size: var(--text-body);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-label);
+  text-transform: var(--label-case);
+  line-height: var(--leading-tight);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform var(--duration-fast) var(--ease),
+    color var(--duration-fast) var(--ease),
+    border-color var(--duration-fast) var(--ease);
+}
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--button-hover);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-medium) var(--ease);
+}
+.button:hover::before {
+  transform: scaleX(1);
+}
+.button:active {
+  transform: scale(var(--press-scale));
+}
+.button .icon-trail {
+  transition: transform var(--duration-fast) var(--ease);
+}
+.button:hover .icon-trail {
+  transform: translateX(var(--space-1));
+}
+.button:disabled,
+.button[aria-disabled='true'] {
+  --button-bg: var(--color-surface-sunken);
+  --button-fg: var(--color-text-muted);
+  --button-line: var(--color-surface-sunken);
+  --button-hover: var(--color-surface-sunken);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.button-accent {
+  --button-bg: var(--color-accent);
+  --button-fg: var(--color-on-accent);
+  --button-hover: var(--color-accent-hover);
+}
+.button-outline {
+  --button-bg: transparent;
+  --button-fg: var(--color-text);
+  --button-line: var(--color-line-strong);
+  --button-hover: var(--color-surface-sunken);
+}
+.button-ghost {
+  --button-bg: transparent;
+  --button-fg: var(--color-text);
+  --button-line: transparent;
+  --button-hover: var(--color-surface-sunken);
+}
+.button-danger {
+  --button-bg: transparent;
+  --button-fg: var(--color-danger);
+  --button-line: var(--color-danger);
+  --button-hover: var(--color-danger-soft);
+}
+.button-link {
+  --button-bg: transparent;
+  --button-line: transparent;
+  --button-fg: var(--color-text);
+  --button-hover: transparent;
+  min-height: auto;
+  padding: 0;
+  border-bottom: var(--border-width) solid var(--color-line-strong);
+  border-radius: 0;
+}
+
+.button-s {
+  --button-h: var(--control-s);
+  padding: 0 var(--space-3);
+  font-size: var(--text-small);
+}
+.button-l {
+  --button-h: var(--control-l);
+  padding: 0 var(--space-5);
+}
+.button-block {
+  display: flex;
+  width: 100%;
+}
+
+/* Loading: the label stays for screen readers, a spinner replaces it on screen. */
+.button.is-loading {
+  color: transparent;
+  pointer-events: none;
+}
+.button.is-loading::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--space-3);
+  height: var(--space-3);
+  border: var(--border-width-strong) solid var(--button-fg);
+  border-right-color: transparent;
+  border-radius: var(--radius-round);
+  animation: sg-spin var(--duration-slow) linear infinite;
+  animation-duration: calc(var(--duration-slow) * 2);
+}
+@keyframes sg-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* A row of buttons. */
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Segmented control: two to four options in one pill, one pressed at a time.
+   <div class="segmented" role="group" aria-label="Theme"><button aria-pressed="true">Market</button>
+   <button aria-pressed="false">Atelier</button></div> */
+.segmented {
+  display: inline-flex;
+  padding: var(--space-1);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-sunken);
+}
+.segmented button {
+  min-height: var(--control-s);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-label);
+  text-transform: var(--label-case);
+  transition:
+    background-color var(--duration-medium) var(--ease),
+    color var(--duration-fast) var(--ease);
+}
+.segmented button:hover {
+  color: var(--color-text);
+}
+.segmented button[aria-pressed='true'] {
+  background: var(--color-surface);
+  color: var(--color-text);
+}

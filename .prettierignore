@@ -1,0 +1,7 @@
+package-lock.json
+dist/
+.angular/
+playwright-report/
+test-results/
+src/app/shared/build-info.generated.ts
+styles/icons/icons.svg

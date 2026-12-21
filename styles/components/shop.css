@@ -1,0 +1,147 @@
+/* Shop parts: price, rating, swatches and size picker.
+
+   Price: <p class="price"><span class="price-now">£120</span></p>
+   On sale: <p class="price"><span class="price-now price-sale">£96</span><s class="price-was">£120</s></p>
+
+   Rating: <p class="rating"><span class="stars" role="img" aria-label="4 out of 5 stars" style="--rating: 4"></span>
+   <span class="muted small">(128 reviews)</span></p>
+
+   Colour swatches: <div class="swatches" role="radiogroup" aria-label="Colour">
+   <button class="swatch" role="radio" aria-checked="true" aria-label="Black" style="--swatch: #1a1a1a"></button></div>
+   (The swatch colour is product data, so it's set inline, not in a theme.)
+
+   Sizes: <div class="sizes" role="radiogroup" aria-label="Size"><button class="size" role="radio" aria-checked="false">M</button>…</div>
+   Out of stock: aria-disabled="true". */
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
+}
+.price-now {
+  font-weight: var(--weight-strong);
+}
+.price-sale {
+  color: var(--color-sale);
+}
+.price-was {
+  font-size: var(--text-small);
+  color: var(--color-text-muted);
+}
+.price-l {
+  font-size: var(--text-large);
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+/* Five stars drawn with a mask, filled to --rating (0 to 5, halves allowed). */
+.stars {
+  --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.8l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z'/%3E%3C/svg%3E");
+  display: inline-block;
+  width: calc(var(--space-3) * 5);
+  height: var(--space-3);
+  background: linear-gradient(
+    90deg,
+    var(--color-rating) calc(var(--rating, 0) / 5 * 100%),
+    var(--color-line) 0
+  );
+  mask: var(--star) left / var(--space-3) repeat-x;
+}
+
+.swatches,
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.swatch {
+  width: var(--control-s);
+  height: var(--control-s);
+  padding: 0;
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-round);
+  background: var(--swatch, var(--color-surface-sunken));
+  box-shadow:
+    0 0 0 var(--space-1) var(--color-bg),
+    0 0 0 calc(var(--space-1) + var(--border-width)) transparent;
+  transition: box-shadow var(--duration-fast) var(--ease);
+}
+.swatch:hover {
+  box-shadow:
+    0 0 0 var(--space-1) var(--color-bg),
+    0 0 0 calc(var(--space-1) + var(--border-width)) var(--color-line);
+}
+.swatch[aria-checked='true'] {
+  box-shadow:
+    0 0 0 var(--space-1) var(--color-bg),
+    0 0 0 calc(var(--space-1) + var(--border-width-strong)) var(--color-line-strong);
+}
+.swatches-s .swatch {
+  width: var(--space-3);
+  height: var(--space-3);
+}
+.size {
+  min-width: var(--control-m);
+  height: var(--control-m);
+  padding: 0 var(--space-3);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-numeric);
+  font-size: var(--text-small);
+  transition:
+    border-color var(--duration-fast) var(--ease),
+    background-color var(--duration-fast) var(--ease),
+    color var(--duration-fast) var(--ease);
+}
+.size:hover {
+  border-color: var(--color-line-strong);
+}
+.size[aria-checked='true'] {
+  border-color: var(--color-inverse);
+  background: var(--color-inverse);
+  color: var(--color-on-inverse);
+}
+.size[aria-disabled='true'] {
+  color: var(--color-text-muted);
+  background: var(--color-surface-sunken);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+/* Stock line: <p class="stock stock-low"><span class="dot"></span>Only 3 left</p> */
+.stock {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-small);
+}
+.dot {
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-round);
+  background: currentColor;
+}
+.stock-in {
+  color: var(--color-success);
+}
+.stock-low {
+  color: var(--color-warning);
+}
+.stock-out {
+  color: var(--color-danger);
+}
+.stock-low .dot {
+  animation: sg-pulse calc(var(--duration-slow) * 4) var(--ease) infinite;
+}
+@keyframes sg-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}

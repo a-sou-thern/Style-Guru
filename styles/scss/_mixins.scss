@@ -1,0 +1,29 @@
+// Optional helpers for SCSS sites. Use: @use 'style-guru/styles/scss/mixins' as sg;
+// They only wrap tokens and breakpoints, so CSS sites lose nothing by not using them.
+@use 'sass:map';
+
+$breakpoints: (
+  phone: 560px,
+  tablet: 760px,
+  laptop: 1000px,
+);
+
+// @include sg.below(tablet) { … }
+@mixin below($name) {
+  @media (max-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+// The standard focus ring.
+@mixin focus-ring($color: var(--color-link)) {
+  outline: 3px solid $color;
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+// A tile: the base of cards, alerts and list links.
+@mixin tile($radius: var(--radius-l)) {
+  background: var(--color-surface);
+  border-radius: $radius;
+}

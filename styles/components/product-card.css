@@ -1,0 +1,90 @@
+/* Product card: the picture leads, the words stay short.
+   <article class="product-card">
+     <div class="product-card-media"><img src="…" alt="" /><span class="badge badge-sale">−20%</span>
+       <button class="icon-button product-card-save" aria-label="Save to wishlist" aria-pressed="false">♡</button>
+       <button class="icon-button icon-button-filled icon-button-expand product-card-add">…</button></div>
+     <div class="product-card-body"><h3 class="product-card-title"><a href="…">Name</a></h3>
+     <p class="muted small">Colour or short detail</p><p class="price">…</p></div>
+   </article>
+   The whole card is a link through its title (the link stretches over the card); the save and add
+   buttons sit above it. The add button slides up into view on hover or focus, and is always shown on
+   touch screens. */
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.product-card-media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-surface);
+  background: var(--color-surface-sunken);
+}
+.product-card-media > img,
+.product-card-media > svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-slow) var(--ease);
+}
+.product-card:hover .product-card-media > img,
+.product-card:hover .product-card-media > svg {
+  transform: scale(1.03);
+}
+.product-card-media .badge {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+}
+.product-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.product-card-title {
+  font-family: var(--font-text);
+  font-size: var(--text-body);
+  font-weight: var(--weight-strong);
+  letter-spacing: 0;
+}
+.product-card-title a {
+  text-decoration: none;
+}
+.product-card-title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.product-card-save,
+.product-card-add {
+  position: absolute;
+  z-index: 1;
+}
+.product-card-save {
+  top: var(--space-2);
+  right: var(--space-2);
+}
+.product-card-add {
+  right: var(--space-2);
+  bottom: var(--space-2);
+  opacity: 0;
+  transform: translateY(var(--space-2));
+  transition:
+    opacity var(--duration-medium) var(--ease),
+    transform var(--duration-medium) var(--ease),
+    background-color var(--duration-fast) var(--ease);
+}
+.product-card:hover .product-card-add,
+.product-card:focus-within .product-card-add {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: none) {
+  .product-card-add {
+    opacity: 1;
+    transform: none;
+  }
+}

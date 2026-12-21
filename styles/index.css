@@ -1,0 +1,21 @@
+/* Style-Guru: base and component styles. Load one theme from themes/ first, and put
+   data-theme="<name>" on <html>.
+   In angular.json: "styles": ["node_modules/style-guru/styles/themes/market.css",
+   "node_modules/style-guru/styles/index.css", "src/styles.css"] */
+
+@import './base/reset.css';
+@import './base/base.css';
+@import './base/layout.css';
+@import './base/utilities.css';
+
+@import './components/button.css';
+@import './components/icon-button.css';
+@import './components/form.css';
+@import './components/shop.css';
+@import './components/product-card.css';
+@import './components/commerce.css';
+@import './components/header.css';
+@import './components/footer.css';
+@import './components/overlay.css';
+@import './components/feedback.css';
+@import './components/content.css';

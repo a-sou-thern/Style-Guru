@@ -1,0 +1,160 @@
+/* Content blocks: hero, feature list, review, accordion, newsletter and table. */
+
+/* Hero: Swiss split, words on the left and the picture on the right. No centring, no gradients.
+   <section class="hero container"><div class="hero-text"><p class="label muted">New</p>
+   <h1 class="display">…</h1><p class="lead">…</p><div class="button-row">…</div></div>
+   <div class="hero-media">…</div></section> */
+.hero {
+  display: grid;
+  gap: var(--space-5);
+  align-items: end;
+  padding-block: var(--space-5) var(--space-6);
+}
+@media (min-width: 1000px) {
+  .hero {
+    grid-template-columns: 5fr 7fr;
+    gap: var(--space-6);
+  }
+}
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+.hero-media {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-surface);
+  background: var(--color-surface-sunken);
+}
+.hero-media > * {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Feature list: short facts with an icon, in a row separated by hairlines.
+   <ul class="features"><li><svg class="icon">…</svg><b>Free delivery</b><span class="muted small">Over £50</span></li></ul> */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--border-width) solid var(--color-line);
+}
+.features li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-4) var(--space-4) 0;
+}
+.features .icon {
+  margin-bottom: var(--space-2);
+}
+
+/* Review: <figure class="review"><p class="rating">…</p><blockquote><p>…</p></blockquote>
+   <figcaption class="muted small">Name, verified buyer</figcaption></figure> */
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: var(--border-width) solid var(--color-line);
+}
+.review blockquote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-large);
+  line-height: var(--leading-tight);
+}
+
+/* Accordion: <div class="accordion"><details><summary>Delivery</summary><div class="accordion-body">…</div></details></div> */
+.accordion {
+  border-top: var(--border-width) solid var(--color-line);
+}
+.accordion details {
+  border-bottom: var(--border-width) solid var(--color-line);
+}
+.accordion summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--control-l);
+  font-weight: var(--weight-strong);
+  list-style: none;
+  cursor: pointer;
+}
+.accordion summary::-webkit-details-marker {
+  display: none;
+}
+/* A plus that turns into a minus. */
+.accordion summary::after {
+  content: '';
+  flex: none;
+  width: var(--space-3);
+  height: var(--space-3);
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% var(--border-width-strong) no-repeat,
+    linear-gradient(currentColor, currentColor) center / var(--border-width-strong) 100% no-repeat;
+  transition: transform var(--duration-medium) var(--ease);
+}
+.accordion details[open] summary::after {
+  transform: rotate(180deg);
+  background: linear-gradient(currentColor, currentColor) center / 100% var(--border-width-strong)
+    no-repeat;
+}
+.accordion-body {
+  padding-bottom: var(--space-4);
+  color: var(--color-text-muted);
+}
+@supports (interpolate-size: allow-keywords) {
+  .accordion {
+    interpolate-size: allow-keywords;
+  }
+  .accordion details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height var(--duration-medium) var(--ease),
+      content-visibility var(--duration-medium) allow-discrete;
+  }
+  .accordion details[open]::details-content {
+    height: auto;
+  }
+}
+
+/* Newsletter: <form class="newsletter"><label class="label" for="nl">Newsletter</label>
+   <div class="input-group"><input class="input" id="nl" type="email" /><button class="button">…</button></div></form> */
+.newsletter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: var(--text-max);
+}
+
+/* Table: <table class="table"><thead>…</thead><tbody>…</tbody></table>. Add .numeric to number cells. */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-small);
+}
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-3) var(--space-2) 0;
+  border-bottom: var(--border-width) solid var(--color-line);
+  text-align: left;
+  vertical-align: top;
+}
+.table th {
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-label);
+  text-transform: var(--label-case);
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+}
+.table .numeric {
+  text-align: right;
+}

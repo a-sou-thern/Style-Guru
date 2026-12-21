@@ -1,0 +1,144 @@
+import { ChangeDetectionStrategy, Component, ElementRef, inject } from '@angular/core';
+import { DomSanitizer, type SafeHtml } from '@angular/platform-browser';
+import { EXAMPLES, type Example } from '../data/examples';
+import { Cart } from '../shared/cart';
+
+const GROUPS = [
+  'Actions',
+  'Forms',
+  'Shop',
+  'Navigation',
+  'Feedback',
+  'Overlays',
+  'Content',
+] as const;
+
+@Component({
+  selector: 'sg-components',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '(click)': 'onClick($event)', '(submit)': '$event.preventDefault()' },
+  template: `
+    <div class="container section">
+      <div class="split split-aside">
+        <nav class="sticky stack-tight stack toc" aria-label="Components">
+          @for (g of groups; track g.name) {
+            <p class="label muted">{{ g.name }}</p>
+            @for (e of g.items; track e.id) {
+              <a class="nav-link" [href]="'/components#' + e.id">{{ e.name }}</a>
+            }
+          }
+        </nav>
+        <div class="stack-loose stack">
+          <header class="stack">
+            <h1>Components</h1>
+            <p class="lead">
+              Plain HTML and Style-Guru classes. What you see is the code below it, so you can copy
+              it into any site.
+            </p>
+          </header>
+          @for (g of groups; track g.name) {
+            <section class="stack-loose stack">
+              <h2 class="label muted">{{ g.name }}</h2>
+              @for (e of g.items; track e.id) {
+                <article class="example" [id]="e.id">
+                  <div class="example-head">
+                    <h3>{{ e.name }}</h3>
+                    <p class="muted small">{{ e.note }}</p>
+                  </div>
+                  <div class="example-demo" [innerHTML]="html[e.id]"></div>
+                  <details class="example-code">
+                    <summary class="label">HTML</summary>
+                    <div class="code">
+                      <button
+                        class="button button-s button-outline code-copy"
+                        type="button"
+                        [attr.data-copy]="e.id"
+                      >
+                        Copy
+                      </button>
+                      <pre><code>{{ e.html }}</code></pre>
+                    </div>
+                  </details>
+                </article>
+              }
+            </section>
+          }
+        </div>
+      </div>
+    </div>
+  `,
+})
+export class ComponentsPage {
+  private readonly cart = inject(Cart);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  protected readonly groups = GROUPS.map((name) => ({
+    name,
+    items: EXAMPLES.filter((e) => e.group === name),
+  }));
+  // The examples are this repo's own static HTML, written above; nothing from users goes in.
+  protected readonly html: Record<string, SafeHtml> = Object.fromEntries(
+    EXAMPLES.map((e: Example) => [e.id, inject(DomSanitizer).bypassSecurityTrustHtml(e.html)]),
+  );
+
+  /** Wires up the data-demo attributes in the examples. A real site does this in its components. */
+  protected onClick(event: MouseEvent): void {
+    const el = (event.target as HTMLElement).closest<HTMLElement>('[data-demo], [data-copy]');
+    if (!el) return;
+    const copy = el.dataset['copy'];
+    if (copy) {
+      const source = EXAMPLES.find((e) => e.id === copy)?.html ?? '';
+      navigator.clipboard?.writeText(source).then(() => {
+        el.textContent = 'Copied';
+        setTimeout(() => (el.textContent = 'Copy'), 1600);
+      });
+      return;
+    }
+    switch (el.dataset['demo']) {
+      case 'toggle':
+        el.setAttribute('aria-pressed', String(el.getAttribute('aria-pressed') !== 'true'));
+        break;
+      case 'single':
+        el.parentElement
+          ?.querySelectorAll('[aria-pressed]')
+          .forEach((b) => b.setAttribute('aria-pressed', String(b === el)));
+        break;
+      case 'radio':
+        el.closest('[role=radiogroup]')
+          ?.querySelectorAll('[role=radio]')
+          .forEach((b) => b.setAttribute('aria-checked', String(b === el)));
+        break;
+      case 'tab':
+        el.closest('[role=tablist]')
+          ?.querySelectorAll('[role=tab]')
+          .forEach((b) => b.setAttribute('aria-selected', String(b === el)));
+        break;
+      case 'loading':
+        el.classList.add('is-loading');
+        el.setAttribute('aria-busy', 'true');
+        setTimeout(() => {
+          el.classList.remove('is-loading');
+          el.removeAttribute('aria-busy');
+        }, 1800);
+        break;
+      case 'toast':
+        this.cart.toast('Added to your bag');
+        break;
+      case 'open':
+        this.host.nativeElement
+          .querySelector<HTMLDialogElement>('#' + el.dataset['target'])
+          ?.showModal();
+        break;
+      case 'close':
+        el.closest('dialog')?.close();
+        break;
+      case 'stepper': {
+        const button = (event.target as HTMLElement).closest('button');
+        const input = el.querySelector('input');
+        if (!button || !input) return;
+        const step = button === el.querySelector('button') ? -1 : 1;
+        input.value = String(Math.min(9, Math.max(1, Number(input.value) + step)));
+        break;
+      }
+    }
+  }
+}
