@@ -91,7 +91,8 @@ textarea.input {
   border-bottom-left-radius: 0;
 }
 
-/* Checkboxes and radios: native inputs in the theme's colours.
+/* Checkboxes, radios and switches all use the accent colour when on.
+   Checkboxes and radios are native inputs in the theme's colours.
    <label class="check"><input type="checkbox" /> Remember me</label> */
 .check {
   display: inline-flex;
@@ -104,7 +105,7 @@ textarea.input {
   width: var(--space-3);
   height: var(--space-3);
   margin: 0;
-  accent-color: var(--color-inverse);
+  accent-color: var(--color-accent-text);
 }
 
 /* Switch: <label class="switch"><input type="checkbox" role="switch" /> Gift wrap</label> */
@@ -137,7 +138,7 @@ textarea.input {
   transition: transform var(--duration-medium) var(--ease);
 }
 .switch input:checked {
-  background: var(--color-accent);
+  background: var(--color-accent-text);
 }
 .switch input:checked::after {
   transform: translateX(var(--space-3));
@@ -167,7 +168,7 @@ textarea.input {
 }
 .option input {
   margin: 0;
-  accent-color: var(--color-inverse);
+  accent-color: var(--color-accent-text);
 }
 .option-body {
   display: flex;
@@ -231,4 +232,27 @@ textarea.input {
 }
 .search .input {
   padding-left: calc(var(--space-3) + var(--icon-size) + var(--space-2));
+}
+
+/* Password field: an input with an icon button inside it that shows or hides what was typed.
+   <div class="input-reveal"><input class="input" id="pw" type="password" autocomplete="current-password" />
+   <button class="icon-button" type="button" aria-label="Show password"><svg class="icon">eye</svg></button></div>
+   Swap the type, the icon (eye, eye-off) and the label (Show password, Hide password) on click. */
+.input-reveal {
+  position: relative;
+}
+.input-reveal .input {
+  padding-right: calc(var(--control-s) + var(--space-2));
+}
+.input-reveal > .icon-button {
+  position: absolute;
+  top: 50%;
+  right: var(--space-1);
+  min-width: var(--control-s);
+  height: var(--control-s);
+  padding: 0;
+  transform: translateY(-50%);
+}
+.input-reveal > .icon-button:active {
+  transform: translateY(-50%) scale(var(--press-scale));
 }

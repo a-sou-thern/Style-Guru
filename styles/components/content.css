@@ -70,8 +70,16 @@
   line-height: var(--leading-tight);
 }
 
-/* Accordion: <div class="accordion"><details><summary>Delivery</summary><div class="accordion-body">…</div></details></div> */
+/* Accordion: a list of questions divided by hairlines. The plus is the button: an accent square
+   that fills on hover, shrinks when pressed, shows the focus ring on keyboard focus, and turns
+   into a minus when its panel is open.
+   <div class="accordion"><details><summary>Delivery</summary><div class="accordion-body">…</div></details></div>
+   aria-disabled="true" on a summary turns its button off. */
 .accordion {
+  /* The plus is drawn at the same proportions as the plus in the icon set (bars 14/24 of the icon,
+     strokes 1.5/24), so it matches every other icon on the site. */
+  --accordion-bar: calc(var(--icon-size) * 14 / 24);
+  --accordion-stroke: calc(var(--icon-size) * 1.5 / 24);
   border-top: var(--border-width) solid var(--color-line);
 }
 .accordion details {
@@ -82,7 +90,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  min-height: var(--control-l);
+  min-height: calc(var(--control-m) + var(--space-3));
   font-weight: var(--weight-strong);
   list-style: none;
   cursor: pointer;
@@ -90,21 +98,55 @@
 .accordion summary::-webkit-details-marker {
   display: none;
 }
-/* A plus that turns into a minus. */
+.accordion summary:focus-visible {
+  outline: none;
+}
 .accordion summary::after {
   content: '';
   flex: none;
-  width: var(--space-3);
-  height: var(--space-3);
-  background:
-    linear-gradient(currentColor, currentColor) center / 100% var(--border-width-strong) no-repeat,
-    linear-gradient(currentColor, currentColor) center / var(--border-width-strong) 100% no-repeat;
-  transition: transform var(--duration-medium) var(--ease);
+  width: var(--control-s);
+  height: var(--control-s);
+  border-radius: var(--radius-control);
+  background-color: var(--color-accent);
+  background-image:
+    linear-gradient(var(--color-on-accent), var(--color-on-accent)),
+    linear-gradient(var(--color-on-accent), var(--color-on-accent));
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size:
+    var(--accordion-bar) var(--accordion-stroke),
+    var(--accordion-stroke) var(--accordion-bar);
+  transition:
+    background-color var(--duration-fast) var(--ease),
+    background-size var(--duration-medium) var(--ease),
+    transform var(--duration-fast) var(--ease);
 }
-.accordion details[open] summary::after {
-  transform: rotate(180deg);
-  background: linear-gradient(currentColor, currentColor) center / 100% var(--border-width-strong)
-    no-repeat;
+.accordion summary:hover::after {
+  background-color: var(--color-accent-hover);
+}
+.accordion summary:active::after {
+  transform: scale(var(--press-scale));
+}
+.accordion summary:focus-visible::after {
+  outline: var(--border-width-strong) solid var(--color-focus);
+  outline-offset: var(--space-1);
+}
+/* Open: the upright bar shrinks away, leaving a minus. */
+.accordion details[open] > summary::after {
+  background-size:
+    var(--accordion-bar) var(--accordion-stroke),
+    var(--accordion-stroke) 0;
+}
+.accordion summary[aria-disabled='true'] {
+  color: var(--color-text-muted);
+  pointer-events: none;
+  cursor: not-allowed;
+}
+.accordion summary[aria-disabled='true']::after {
+  background-color: var(--color-surface-sunken);
+  background-image:
+    linear-gradient(var(--color-text-muted), var(--color-text-muted)),
+    linear-gradient(var(--color-text-muted), var(--color-text-muted));
 }
 .accordion-body {
   padding-bottom: var(--space-4);

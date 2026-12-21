@@ -27,7 +27,7 @@ export const EXAMPLES: Example[] = [
     html: `<div class="button-row">
   <button class="button button-accent">Add to bag</button>
   <button class="button">Checkout ${i('arrow-right', 'icon-trail')}</button>
-  <button class="button button-outline">Save for later</button>
+  <button class="button button-outline">${i('heart', 'icon-lead')} Save for later</button>
   <button class="button button-ghost">Cancel</button>
   <button class="button button-danger">Remove</button>
   <a class="button button-link" href="#buttons">View details ${i('arrow-right', 'icon-trail')}</a>
@@ -46,7 +46,7 @@ export const EXAMPLES: Example[] = [
   <button class="button button-accent" data-demo="loading">Pay £245.00</button>
 </div>
 <div style="margin-top: var(--space-3); max-width: 24rem">
-  <button class="button button-accent button-l button-block">${i('lock')} Pay securely</button>
+  <button class="button button-accent button-l button-block">${i('lock', 'icon-lead')} Pay securely</button>
 </div>`,
   },
   {
@@ -60,8 +60,8 @@ export const EXAMPLES: Example[] = [
   <button class="icon-button icon-button-expand">${i('user')}<span class="icon-button-label">Account</span></button>
   <button class="icon-button icon-button-expand">${i('bag')}<span class="icon-button-label">Bag</span><span class="count" aria-hidden="true">2</span></button>
   <button class="icon-button icon-button-filled icon-button-expand">${i('plus')}<span class="icon-button-label">Add to bag</span></button>
-  <button class="icon-button icon-button-accent icon-button-round" aria-label="Next">${i('arrow-right')}</button>
-  <button class="icon-button" aria-label="Close">${i('close')}</button>
+  <button class="icon-button icon-button-accent icon-button-round icon-button-expand">${i('arrow-right')}<span class="icon-button-label">Next</span></button>
+  <button class="icon-button icon-button-expand">${i('close')}<span class="icon-button-label">Close</span></button>
 </div>`,
   },
   {
@@ -69,13 +69,15 @@ export const EXAMPLES: Example[] = [
     name: 'Segmented control',
     group: 'Actions',
     note: 'Two to four options, one chosen.',
-    html: `<div class="segmented" role="group" aria-label="View">
+    html: `<div class="button-row">
+<div class="segmented" role="group" aria-label="View">
   <button aria-pressed="true" data-demo="single">${i('grid')}<span class="sr-only">Grid</span></button>
   <button aria-pressed="false" data-demo="single">${i('list')}<span class="sr-only">List</span></button>
 </div>
-<div class="segmented" role="group" aria-label="Delivery" style="margin-left: var(--space-3)">
+<div class="segmented" role="group" aria-label="Delivery">
   <button aria-pressed="true" data-demo="single">Delivery</button>
   <button aria-pressed="false" data-demo="single">Collect</button>
+</div>
 </div>`,
   },
 
@@ -128,6 +130,20 @@ export const EXAMPLES: Example[] = [
   <label class="option"><input type="radio" name="ex-d" checked /><span class="option-body"><b>Standard</b><span class="muted small">3 to 5 working days</span></span><span class="price">Free</span></label>
   <label class="option"><input type="radio" name="ex-d" /><span class="option-body"><b>Next day</b><span class="muted small">Order by 8pm</span></span><span class="price">£6.00</span></label>
 </fieldset>`,
+  },
+  {
+    id: 'password',
+    name: 'Password field',
+    group: 'Forms',
+    note: 'The eye shows or hides what was typed. Its label changes to match, for screen readers.',
+    html: `<div class="field" style="max-width: 24rem">
+  <label class="label" for="ex-pw">Password</label>
+  <div class="input-reveal">
+    <input class="input" id="ex-pw" type="password" value="correct horse" autocomplete="current-password" />
+    <button class="icon-button" type="button" aria-label="Show password" data-demo="reveal">${i('eye')}</button>
+  </div>
+  <p class="field-hint">At least 8 characters.</p>
+</div>`,
   },
   {
     id: 'search',
@@ -383,10 +399,32 @@ export const EXAMPLES: Example[] = [
 </figure>`,
   },
   {
+    id: 'section-header',
+    name: 'Section header',
+    group: 'Content',
+    note: 'A number or letter, then a title and subtitle. The marker is as tall as the two lines together, in any theme.',
+    html: `<div class="stack-loose stack">
+  <header class="section-header">
+    <span class="section-marker">1</span>
+    <div class="section-header-text">
+      <h2 class="section-title">Delivery</h2>
+      <p class="section-subtitle">Where should we send it?</p>
+    </div>
+  </header>
+  <header class="section-header">
+    <span class="section-marker">B</span>
+    <div class="section-header-text">
+      <h2 class="section-title">Forms</h2>
+      <p class="section-subtitle">Fields, choices and quantities.</p>
+    </div>
+  </header>
+</div>`,
+  },
+  {
     id: 'accordion',
     name: 'Accordion',
     group: 'Content',
-    note: 'Questions and details. The plus turns into a minus, and the panel eases open where browsers allow.',
+    note: 'Questions and details. The accent plus is the button: it brightens on hover, turns into a minus when open, and the panel eases open where browsers allow.',
     html: `<div class="accordion">
   <details open><summary>Delivery</summary><div class="accordion-body"><p>Free on orders over £250, otherwise £6. Most orders arrive in 3 to 5 working days.</p></div></details>
   <details><summary>Returns</summary><div class="accordion-body"><p>Send it back within 30 days for a full refund.</p></div></details>

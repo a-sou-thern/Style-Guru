@@ -3,14 +3,16 @@
 Shared design tokens, themes and components for shop websites, and a showcase site that shows them
 all in one place.
 
-Two themes to start:
+Four themes to start:
 
-| Theme       | Character                                                                            | Type                                      | Accent       |
-| ----------- | ------------------------------------------------------------------------------------ | ----------------------------------------- | ------------ |
-| **Market**  | Braun and Swiss: functional, crisp, near-square corners                              | Hanken Grotesk, IBM Plex Mono for numbers | Braun orange |
-| **Atelier** | Bang & Olufsen, Japanese and Scandinavian: warm, airy, square corners, slower motion | Cormorant Garamond headlines, Jost text   | Brass        |
+| Theme        | Character                                                                                                                | Type                                      | Accent                           |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------- | -------------------------------- |
+| **Market**   | Braun and Swiss: functional, crisp, near-square corners                                                                  | Hanken Grotesk, IBM Plex Mono for numbers | Braun orange                     |
+| **Terrain**  | Natural and calm: sage and forest greens, gentle corners, unhurried motion                                               | Source Sans 3                             | Clay                             |
+| **Concrete** | Raw and blunt, brutalist: hard black rules, square corners, abrupt motion                                                | JetBrains Mono                            | Acid yellow (a fill, never text) |
+| **Dieter**   | After Dieter Rams and Braun: quiet greys, small firm corners, lower-case labels, mechanical motion, bold geometric icons | Inter                                     | Signal green                     |
 
-Both have light and dark modes, and share every component and token: the difference comes only
+All have light and dark modes, and share every component and token: the difference comes only
 from the theme file.
 
 ## Principles
@@ -33,8 +35,8 @@ from the theme file.
 
 | Path                                                               | What it is                                                                            |
 | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
-| [`styles/tokens.json`](styles/tokens.json)                         | The token contract: 72 tokens every theme fills in                                    |
-| [`styles/themes/`](styles/themes/)                                 | `market.css` and `atelier.css`, light and dark                                        |
+| [`styles/tokens.json`](styles/tokens.json)                         | The token contract: 75 tokens every theme fills in                                    |
+| [`styles/themes/`](styles/themes/)                                 | `market.css`, `terrain.css`, `concrete.css` and `dieter.css`, light and dark          |
 | [`styles/base/`](styles/base/)                                     | Reset, type, layout and accessibility helpers                                         |
 | [`styles/components/`](styles/components/)                         | Component styles; each file starts with its markup                                    |
 | [`styles/index.css`](styles/index.css)                             | Imports base and components (load a theme first)                                      |
@@ -42,7 +44,7 @@ from the theme file.
 | [`styles/scss/`](styles/scss/)                                     | Optional mixins for SCSS sites                                                        |
 | [`tools/lint-tokens.mjs`](tools/lint-tokens.mjs)                   | Token lint: no colour, font, spacing, size or speed outside the tokens                |
 | [`src/`](src/)                                                     | The showcase site (Angular 22): overview, foundations, components and an example shop |
-| [`e2e/`](e2e/)                                                     | Accessibility (axe) and flow tests for every page in both themes and modes            |
+| [`e2e/`](e2e/)                                                     | Accessibility (axe) and flow tests for every page in every theme and mode             |
 | [`docs/using-style-guru.md`](docs/using-style-guru.md)             | How to use it in a site, add a theme or add a token                                   |
 
 ## Run the showcase

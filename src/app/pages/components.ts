@@ -2,20 +2,22 @@ import { ChangeDetectionStrategy, Component, ElementRef, inject } from '@angular
 import { DomSanitizer, type SafeHtml } from '@angular/platform-browser';
 import { EXAMPLES, type Example } from '../data/examples';
 import { Cart } from '../shared/cart';
+import { Icon } from '../shared/icon';
 
 const GROUPS = [
-  'Actions',
-  'Forms',
-  'Shop',
-  'Navigation',
-  'Feedback',
-  'Overlays',
-  'Content',
+  { name: 'Actions', note: 'Buttons and the things you press.' },
+  { name: 'Forms', note: 'Fields, choices and quantities.' },
+  { name: 'Shop', note: 'Cards, prices, pickers and the bag.' },
+  { name: 'Navigation', note: 'Getting around the site.' },
+  { name: 'Feedback', note: 'Alerts, badges and progress.' },
+  { name: 'Overlays', note: 'Drawers, dialogs and tooltips.' },
+  { name: 'Content', note: 'Words, pictures and tables.' },
 ] as const;
 
 @Component({
   selector: 'sg-components',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [Icon],
   host: { '(click)': 'onClick($event)', '(submit)': '$event.preventDefault()' },
   template: `
     <div class="container section">
@@ -36,9 +38,15 @@ const GROUPS = [
               it into any site.
             </p>
           </header>
-          @for (g of groups; track g.name) {
+          @for (g of groups; track g.name; let n = $index) {
             <section class="stack-loose stack">
-              <h2 class="label muted">{{ g.name }}</h2>
+              <header class="section-header">
+                <span class="section-marker">{{ letters[n] }}</span>
+                <div class="section-header-text">
+                  <h2 class="section-title">{{ g.name }}</h2>
+                  <p class="section-subtitle">{{ g.note }}</p>
+                </div>
+              </header>
               @for (e of g.items; track e.id) {
                 <article class="example" [id]="e.id">
                   <div class="example-head">
@@ -54,7 +62,7 @@ const GROUPS = [
                         type="button"
                         [attr.data-copy]="e.id"
                       >
-                        Copy
+                        <sg-icon name="copy" extra="icon-lead" /><span>Copy</span>
                       </button>
                       <pre><code>{{ e.html }}</code></pre>
                     </div>
@@ -71,9 +79,10 @@ const GROUPS = [
 export class ComponentsPage {
   private readonly cart = inject(Cart);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  protected readonly groups = GROUPS.map((name) => ({
-    name,
-    items: EXAMPLES.filter((e) => e.group === name),
+  protected readonly letters = 'ABCDEFGHIJ';
+  protected readonly groups = GROUPS.map((g) => ({
+    ...g,
+    items: EXAMPLES.filter((e) => e.group === g.name),
   }));
   // The examples are this repo's own static HTML, written above; nothing from users goes in.
   protected readonly html: Record<string, SafeHtml> = Object.fromEntries(
@@ -88,8 +97,14 @@ export class ComponentsPage {
     if (copy) {
       const source = EXAMPLES.find((e) => e.id === copy)?.html ?? '';
       navigator.clipboard?.writeText(source).then(() => {
-        el.textContent = 'Copied';
-        setTimeout(() => (el.textContent = 'Copy'), 1600);
+        const label = el.querySelector('span');
+        const icon = el.querySelector('use');
+        if (label) label.textContent = 'Copied';
+        icon?.setAttribute('href', 'icons.svg#check');
+        setTimeout(() => {
+          if (label) label.textContent = 'Copy';
+          icon?.setAttribute('href', 'icons.svg#copy');
+        }, 1600);
       });
       return;
     }
@@ -97,6 +112,15 @@ export class ComponentsPage {
       case 'toggle':
         el.setAttribute('aria-pressed', String(el.getAttribute('aria-pressed') !== 'true'));
         break;
+      case 'reveal': {
+        const input = el.parentElement?.querySelector('input');
+        if (!input) return;
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        el.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        el.querySelector('use')?.setAttribute('href', 'icons.svg#' + (show ? 'eye-off' : 'eye'));
+        break;
+      }
       case 'single':
         el.parentElement
           ?.querySelectorAll('[aria-pressed]')

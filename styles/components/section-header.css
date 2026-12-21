@@ -1,0 +1,61 @@
+/* Section header: a marker (number or letter) on the left, a title and a subtitle to its right.
+   <header class="section-header">
+     <span class="section-marker">1</span>
+     <div class="section-header-text">
+       <h2 class="section-title">Colour</h2>
+       <p class="section-subtitle">Every colour comes from a token.</p>
+     </div>
+   </header>
+   The marker is a square as tall as the title line plus the gap plus the subtitle line, all worked
+   out from the theme's own type tokens, so the three always line up and match in height in any
+   theme and at any screen size. The number or letter is drawn in the accent colour. Use a number
+   for steps and a letter for groups. */
+.section-header {
+  --section-title-h: calc(var(--text-title) * var(--leading-tight));
+  --section-subtitle-h: calc(var(--text-body) * var(--leading-body));
+  --section-h: calc(var(--section-title-h) + var(--space-1) + var(--section-subtitle-h));
+  display: grid;
+  grid-template-columns: var(--section-h) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-3);
+}
+@media (min-width: 760px) {
+  .section-header {
+    gap: var(--space-4);
+  }
+}
+.section-marker {
+  display: grid;
+  place-items: center;
+  width: var(--section-h);
+  height: var(--section-h);
+  border: var(--border-width) solid var(--color-line-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-bg);
+  color: var(--color-accent-text);
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: var(--weight-display);
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+}
+.section-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: var(--weight-display);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+}
+.section-subtitle {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-text-muted);
+}

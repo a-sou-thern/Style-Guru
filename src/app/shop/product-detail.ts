@@ -214,10 +214,12 @@ import { ProductCard } from './product-card';
         </section>
       </div>
     } @else {
-      <div class="container empty">
-        <sg-icon name="search" />
-        <h1 class="title">We can't find that product</h1>
-        <a class="button" routerLink="/shop/products">See all products</a>
+      <div class="container section">
+        <div class="empty">
+          <sg-icon name="search" />
+          <h1 class="title">We can't find that product</h1>
+          <a class="button" routerLink="/shop/products">See all products</a>
+        </div>
       </div>
     }
   `,

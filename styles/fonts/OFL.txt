@@ -1,4 +1,4 @@
-Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type/Jost) Jost-Italic[wght].ttf: Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type/Jost)
+Each font in this folder is licensed under the SIL Open Font License, Version 1.1. The copyright holder of each font is named in the font file itself.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

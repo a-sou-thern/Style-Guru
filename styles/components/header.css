@@ -35,7 +35,7 @@
 .site-header-actions {
   display: flex;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--space-2);
   margin-left: auto;
 }
 .nav {
@@ -198,7 +198,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-1);
+  gap: var(--space-2);
 }
 .page-link {
   display: inline-grid;

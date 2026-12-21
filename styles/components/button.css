@@ -1,7 +1,7 @@
 /* Buttons. Use on <button> or <a>.
    .button                 primary: inverse fill (near-black in light mode)
    .button-accent          the accent: one per screen, for the main action (Add to bag, Pay)
-   .button-outline         secondary action
+   .button-outline         secondary action; fills with ink on hover
    .button-ghost           quiet action, no box until hovered
    .button-danger          destructive action
    .button-link            looks like a link, with an arrow that nudges forward on hover
@@ -9,13 +9,15 @@
    States: :disabled or aria-disabled="true", .is-loading (add aria-busy="true").
 
    Motion: on hover the hover colour slides in from the left; on press the button shrinks a little
-   (--press-scale); a trailing icon (.icon-trail) nudges forward. */
+   (--press-scale); a trailing icon (.icon-trail) nudges forward. Give an icon before the label the
+   class .icon-lead and one after it .icon-trail, so the padding looks even around it. */
 .button {
   --button-bg: var(--color-inverse);
   --button-fg: var(--color-on-inverse);
   --button-hover: var(--color-inverse-hover);
   --button-line: var(--button-bg);
   --button-h: var(--control-m);
+  --button-pad: var(--space-4);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -24,7 +26,7 @@
   justify-content: center;
   gap: var(--space-2);
   min-height: var(--button-h);
-  padding: 0 var(--space-4);
+  padding: 0 var(--button-pad);
   border: var(--border-width) solid var(--button-line);
   border-radius: var(--radius-control);
   background: var(--button-bg);
@@ -42,6 +44,14 @@
     transform var(--duration-fast) var(--ease),
     color var(--duration-fast) var(--ease),
     border-color var(--duration-fast) var(--ease);
+}
+/* An icon has empty space inside its drawing, so a button with an icon at either end takes a
+   little less padding on that side to look even. */
+.button:has(.icon-lead) {
+  padding-left: calc(var(--button-pad) - var(--space-1));
+}
+.button:has(.icon-trail) {
+  padding-right: calc(var(--button-pad) - var(--space-1));
 }
 .button::before {
   content: '';
@@ -84,7 +94,10 @@
   --button-bg: transparent;
   --button-fg: var(--color-text);
   --button-line: var(--color-line-strong);
-  --button-hover: var(--color-surface-sunken);
+  --button-hover: var(--color-inverse);
+}
+.button-outline:hover:not(:disabled, [aria-disabled='true']) {
+  color: var(--color-on-inverse);
 }
 .button-ghost {
   --button-bg: transparent;
@@ -103,20 +116,24 @@
   --button-line: transparent;
   --button-fg: var(--color-text);
   --button-hover: transparent;
+  --button-pad: 0px;
   min-height: auto;
   padding: 0;
   border-bottom: var(--border-width) solid var(--color-line-strong);
   border-radius: 0;
 }
 
+.button-link:has(.icon-lead, .icon-trail) {
+  padding: 0;
+}
 .button-s {
   --button-h: var(--control-s);
-  padding: 0 var(--space-3);
+  --button-pad: var(--space-3);
   font-size: var(--text-small);
 }
 .button-l {
   --button-h: var(--control-l);
-  padding: 0 var(--space-5);
+  --button-pad: var(--space-5);
 }
 .button-block {
   display: flex;
@@ -157,14 +174,20 @@
 
 /* Segmented control: two to four options in one pill, one pressed at a time.
    <div class="segmented" role="group" aria-label="Theme"><button aria-pressed="true">Market</button>
-   <button aria-pressed="false">Atelier</button></div> */
+   <button aria-pressed="false">Terrain</button></div> */
 .segmented {
   display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
   padding: var(--space-1);
   border-radius: var(--radius-control);
   background: var(--color-surface-sunken);
 }
 .segmented button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
   min-height: var(--control-s);
   padding: 0 var(--space-3);
   border: 0;

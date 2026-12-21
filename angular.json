@@ -31,7 +31,9 @@
             ],
             "styles": [
               "styles/themes/market.css",
-              "styles/themes/atelier.css",
+              "styles/themes/terrain.css",
+              "styles/themes/concrete.css",
+              "styles/themes/dieter.css",
               "styles/index.css",
               "src/styles.css"
             ]

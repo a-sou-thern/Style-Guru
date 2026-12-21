@@ -1,0 +1,140 @@
+/* Terrain theme
+   Natural and calm: sage and forest greens with a clay accent, a humanist sans for everything,
+   gentle corners and unhurried motion. Suits plants, wellness, homeware and goods made with care.
+
+   A theme is the only place colour, font and size values may appear (tools/lint-tokens.mjs checks this).
+   It fills in every token in styles/tokens.json, for light and dark mode.
+
+   Use: <html data-theme="terrain"> (add data-mode="dark" for dark mode). Any element with
+   data-theme="terrain" gets the theme too, so themes can sit side by side on one page. */
+
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url('../fonts/source-sans-3-latin-wght-normal.woff2') format('woff2');
+}
+
+[data-theme='terrain'] {
+  /* ---------- spacing: 8px grid ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-6: 64px;
+  --space-7: 104px;
+
+  /* ---------- type: Source Sans 3 throughout ---------- */
+  --font-text: 'Source Sans 3', 'Optima', 'Gill Sans', Candara, sans-serif;
+  --font-display: 'Source Sans 3', 'Optima', 'Gill Sans', Candara, sans-serif;
+  --font-numeric: 'Source Sans 3', 'Optima', 'Gill Sans', Candara, sans-serif;
+  --text-caption: 0.75rem;
+  --text-small: 0.875rem;
+  --text-body: 1rem;
+  --text-large: 1.25rem;
+  --text-title: clamp(1.875rem, 1.3rem + 2.2vw, 2.75rem);
+  --text-display: clamp(2.75rem, 1.5rem + 4.6vw, 4.75rem);
+  --weight-regular: 400;
+  --weight-strong: 600;
+  --weight-display: 600;
+  --leading-tight: 1.12;
+  --leading-body: 1.6;
+  --tracking-display: -0.015em;
+  --tracking-label: 0.01em;
+  --label-case: none;
+
+  /* ---------- shape: gentle corners, thin lines ---------- */
+  --radius-control: 6px;
+  --radius-surface: 8px;
+  --radius-round: 999px;
+  --border-width: 1px;
+  --border-width-strong: 2px;
+
+  /* ---------- motion: unhurried ---------- */
+  --duration-fast: 160ms;
+  --duration-medium: 320ms;
+  --duration-slow: 520ms;
+  --ease: cubic-bezier(0.3, 0.1, 0.2, 1);
+  --press-scale: 0.98;
+
+  /* ---------- sizes, layout and layers ---------- */
+  --control-s: 32px;
+  --control-m: 44px;
+  --control-l: 56px;
+  --icon-size: 20px;
+  --icon-stroke: 1.5;
+  --icon-cap: round;
+  --icon-join: round;
+  --page-max: 80rem;
+  --text-max: 36rem;
+  --header-h: 64px;
+  --z-header: 20;
+  --z-toast: 60;
+
+  /* ---------- colour: light ---------- */
+  --color-bg: #eef1e8;
+  --color-surface: #f9fbf5;
+  --color-surface-sunken: #dfe5d4;
+  --color-surface-raised: #f9fbf5;
+  --color-inverse: #25382d;
+  --color-inverse-hover: #34503f;
+  --color-on-inverse: #eef1e8;
+  --color-scrim: rgba(37, 56, 45, 0.45);
+  --color-text: #25382d;
+  --color-text-muted: #55685a;
+  --color-line: #d0d8c4;
+  --color-line-strong: #25382d;
+  --color-focus: #25382d;
+  --color-accent: #b4572e;
+  --color-accent-hover: #9a4823;
+  --color-on-accent: #ffffff;
+  --color-accent-text: #a64f27;
+  --color-accent-soft: #f1ddd0;
+  --color-success: #3a6b45;
+  --color-success-soft: #dfeadb;
+  --color-warning: #7d5a14;
+  --color-warning-soft: #f1e6c9;
+  --color-danger: #a53b2a;
+  --color-danger-soft: #f3dcd5;
+  --color-info: #3f6074;
+  --color-info-soft: #dce6ea;
+  --color-sale: #a53b2a;
+  --color-rating: #a64f27;
+  --shadow-overlay: 0 16px 40px rgba(37, 56, 45, 0.16);
+  color-scheme: light;
+}
+
+[data-theme='terrain'][data-mode='dark'] {
+  --color-bg: #141c17;
+  --color-surface: #1b2620;
+  --color-surface-sunken: #0e1410;
+  --color-surface-raised: #222e27;
+  --color-inverse: #eef1e8;
+  --color-inverse-hover: #ffffff;
+  --color-on-inverse: #141c17;
+  --color-scrim: rgba(0, 0, 0, 0.6);
+  --color-text: #e7ece0;
+  --color-text-muted: #9db0a1;
+  --color-line: #2f3d34;
+  --color-line-strong: #e7ece0;
+  --color-focus: #e7ece0;
+  --color-accent: #d98a5f;
+  --color-accent-hover: #e69c73;
+  --color-on-accent: #141c17;
+  --color-accent-text: #d98a5f;
+  --color-accent-soft: #3a261b;
+  --color-success: #8fcf9b;
+  --color-success-soft: #1b2e20;
+  --color-warning: #e0b866;
+  --color-warning-soft: #33290f;
+  --color-danger: #ef8f7d;
+  --color-danger-soft: #3a1c16;
+  --color-info: #8fb7cc;
+  --color-info-soft: #17262f;
+  --color-sale: #ef8f7d;
+  --color-rating: #d98a5f;
+  --shadow-overlay: 0 16px 40px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}

@@ -4,10 +4,10 @@ test('the theme switch changes the whole page and is remembered', async ({ page 
   await page.goto('/');
   const html = page.locator('html');
   await expect(html).toHaveAttribute('data-theme', 'market');
-  await page.getByRole('group', { name: 'Theme' }).getByRole('button', { name: 'Atelier' }).click();
-  await expect(html).toHaveAttribute('data-theme', 'atelier');
+  await page.getByRole('group', { name: 'Theme' }).getByRole('button', { name: 'Terrain' }).click();
+  await expect(html).toHaveAttribute('data-theme', 'terrain');
   await page.reload();
-  await expect(html).toHaveAttribute('data-theme', 'atelier');
+  await expect(html).toHaveAttribute('data-theme', 'terrain');
 });
 
 test('a product can be added to the bag', async ({ page }) => {
@@ -30,6 +30,6 @@ test('a size must be chosen before a shirt goes in the bag', async ({ page }) =>
 
 test('every component example renders', async ({ page }) => {
   await page.goto('/components');
-  await expect(page.locator('.example')).toHaveCount(26);
+  await expect(page.locator('.example')).toHaveCount(28);
   await expect(page.locator('.example-demo:empty')).toHaveCount(0);
 });

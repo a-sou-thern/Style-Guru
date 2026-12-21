@@ -72,11 +72,13 @@
   --control-m: 44px;
   --control-l: 56px;
   --icon-size: 20px;
+  --icon-stroke: 1.5;
+  --icon-cap: round;
+  --icon-join: round;
   --page-max: 80rem;
-  --text-max: 38rem;
+  --text-max: 36rem;
   --header-h: 64px;
   --z-header: 20;
-  --z-overlay: 40;
   --z-toast: 60;
 
   /* ---------- colour: light ---------- */
@@ -94,6 +96,7 @@
   --color-line-strong: #1a1a1a;
   --color-focus: #1a1a1a;
   --color-accent: #e2571b;
+  --color-accent-text: #e2571b;
   --color-accent-hover: #f06a2e;
   --color-on-accent: #1a1a1a;
   --color-accent-soft: #fbe3d6;
@@ -126,6 +129,7 @@
   --color-line-strong: #f4f3ef;
   --color-focus: #f4f3ef;
   --color-accent: #f0662a;
+  --color-accent-text: #f0662a;
   --color-accent-hover: #ff7b42;
   --color-on-accent: #141414;
   --color-accent-soft: #3a2216;
