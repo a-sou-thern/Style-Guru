@@ -40,7 +40,7 @@ Add the icons to `assets` so `icons.svg#bag` works:
 ```
 
 Add `data-mode="dark"` for dark mode. Any element can carry its own `data-theme`, so a page can show
-both themes side by side.
+any number of themes side by side.
 
 ## 4. Build with the classes
 

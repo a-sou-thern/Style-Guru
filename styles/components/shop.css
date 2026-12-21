@@ -59,6 +59,18 @@
   flex-wrap: wrap;
   gap: var(--space-2);
 }
+/* Swatches wear a ring (--space-1 gap plus the line), so they sit further apart than sizes and
+   keep clear of the label above and the row below. */
+.swatches {
+  gap: var(--space-3);
+  padding: var(--space-2);
+  margin-inline: calc(var(--space-2) * -1);
+}
+.swatches-s {
+  gap: var(--space-2);
+  padding: 0;
+  margin-inline: 0;
+}
 .swatch {
   width: var(--control-s);
   height: var(--control-s);

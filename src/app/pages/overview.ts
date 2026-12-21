@@ -13,7 +13,7 @@ import { PRODUCTS, money } from '../data/products';
     <section class="hero container">
       <div class="hero-text">
         <p class="label muted">Style-Guru 0.1</p>
-        <h1 class="display">One system. Two characters.</h1>
+        <h1 class="display">One system. Four characters.</h1>
         <p class="lead">
           Tokens, themes and components for shop websites. Every page here is built from the same
           parts. Change the theme above and the whole site changes with it.
@@ -70,7 +70,7 @@ import { PRODUCTS, money } from '../data/products';
       <ul class="features" role="list">
         <li>
           <sg-icon name="grid" />
-          <b>72 tokens</b>
+          <b>75 tokens</b>
           <span class="muted small"
             >Colour, spacing, type, shape and motion. One list for every theme.</span
           >

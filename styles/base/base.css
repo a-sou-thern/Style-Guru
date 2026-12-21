@@ -62,7 +62,7 @@ b {
   font-weight: var(--weight-strong);
 }
 
-/* Small labels: Market writes them as they are, Atelier in tracked capitals (--label-case). */
+/* Small labels: Market and Terrain write them as they are, Concrete in tracked capitals and Dieter in lower case (--label-case). */
 .label {
   font-size: var(--text-caption);
   font-weight: var(--weight-strong);
@@ -100,8 +100,7 @@ a:hover {
   color: var(--color-text);
 }
 
-hr,
-.rule {
+hr {
   border: 0;
   border-top: var(--border-width) solid var(--color-line);
   margin: 0;
@@ -118,4 +117,7 @@ kbd {
   width: var(--icon-size);
   height: var(--icon-size);
   flex: none;
+  stroke-width: var(--icon-stroke);
+  stroke-linecap: var(--icon-cap);
+  stroke-linejoin: var(--icon-join);
 }

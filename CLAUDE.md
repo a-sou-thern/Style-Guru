@@ -22,5 +22,5 @@ Read README.md for the principles and docs/using-style-guru.md for how sites use
 
 ```sh
 npm run lint:tokens && npm run lint && npm run format:check && npm run build
-npm run test:e2e   # axe on every page in both themes and modes, plus the shop flows
+npm run test:e2e   # axe on every page in every theme and mode, plus the shop flows
 ```

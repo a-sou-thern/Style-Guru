@@ -44,6 +44,46 @@ const ICONS = [
   'lock',
   'tag',
   'mail',
+  'arrow-up',
+  'arrow-down',
+  'chevron-up',
+  'chevron-left',
+  'external-link',
+  'refresh',
+  'home',
+  'credit-card',
+  'gift',
+  'package',
+  'receipt',
+  'store',
+  'percent',
+  'ruler',
+  'shield',
+  'settings',
+  'edit',
+  'copy',
+  'share',
+  'link',
+  'download',
+  'upload',
+  'help',
+  'phone',
+  'chat',
+  'send',
+  'bell',
+  'bookmark',
+  'dots',
+  'check-circle',
+  'x-circle',
+  'clock',
+  'eye',
+  'eye-off',
+  'map-pin',
+  'calendar',
+  'globe',
+  'image',
+  'play',
+  'zoom-in',
 ];
 
 @Component({
@@ -68,25 +108,41 @@ const ICONS = [
             </p>
           </header>
 
-          @for (group of colourGroups; track group.name) {
-            <section class="stack" [id]="group.name === 'Surfaces' ? 'colour' : null">
-              <h2 class="label">{{ group.name }}</h2>
-              <div class="grid grid-dense">
-                @for (t of group.tokens; track t.name) {
-                  <div class="token-swatch">
-                    <div class="token-chip" [style.background]="'var(' + t.name + ')'"></div>
-                    <code>{{ t.name }}</code>
-                    <span class="numeric small muted">{{ values()[t.name] }}</span>
-                    <span class="small">{{ t.use }}</span>
-                  </div>
-                }
+          <section class="stack-loose stack" id="colour">
+            <header class="section-header">
+              <span class="section-marker">1</span>
+              <div class="section-header-text">
+                <h2 class="section-title">Colour</h2>
+                <p class="section-subtitle">Every colour is a token, filled in by the theme.</p>
               </div>
-            </section>
-          }
+            </header>
+            @for (group of colourGroups; track group.name) {
+              <div class="stack">
+                <h3 class="label muted">{{ group.name }}</h3>
+                <div class="grid grid-dense">
+                  @for (t of group.tokens; track t.name) {
+                    <div class="token-swatch">
+                      <div class="token-chip" [style.background]="'var(' + t.name + ')'"></div>
+                      <code>{{ t.name }}</code>
+                      <span class="numeric small muted">{{ values()[t.name] }}</span>
+                      <span class="small">{{ t.use }}</span>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          </section>
 
-          <section class="stack" id="type">
-            <h2>Type</h2>
-            <p class="muted">Six sizes and two weights. Headings use the display font.</p>
+          <section class="stack-loose stack" id="type">
+            <header class="section-header">
+              <span class="section-marker">2</span>
+              <div class="section-header-text">
+                <h2 class="section-title">Type</h2>
+                <p class="section-subtitle">
+                  Six sizes and two weights. Headings use the display font.
+                </p>
+              </div>
+            </header>
             <div class="type-specimen">
               @for (t of typeSizes; track t.token) {
                 <div class="type-row">
@@ -107,9 +163,16 @@ const ICONS = [
             </div>
           </section>
 
-          <section class="stack" id="space">
-            <h2>Spacing</h2>
-            <p class="muted">Seven steps on an 8px grid. Every gap, margin and padding uses one.</p>
+          <section class="stack-loose stack" id="space">
+            <header class="section-header">
+              <span class="section-marker">3</span>
+              <div class="section-header-text">
+                <h2 class="section-title">Spacing</h2>
+                <p class="section-subtitle">
+                  Seven steps on an 8px grid. Every gap, margin and padding uses one.
+                </p>
+              </div>
+            </header>
             <div class="stack-tight stack">
               @for (s of spaces; track s) {
                 <div class="space-row">
@@ -121,8 +184,16 @@ const ICONS = [
             </div>
           </section>
 
-          <section class="stack" id="shape">
-            <h2>Shape and depth</h2>
+          <section class="stack-loose stack" id="shape">
+            <header class="section-header">
+              <span class="section-marker">4</span>
+              <div class="section-header-text">
+                <h2 class="section-title">Shape and depth</h2>
+                <p class="section-subtitle">
+                  Square corners, hairlines and one shadow, for overlays only.
+                </p>
+              </div>
+            </header>
             <div class="grid grid-dense">
               <div class="shape-demo" style="border-radius: var(--radius-control)">
                 <code>--radius-control</code
@@ -138,9 +209,16 @@ const ICONS = [
             </div>
           </section>
 
-          <section class="stack" id="motion">
-            <h2>Motion</h2>
-            <p class="muted">Three speeds and one easing curve. Hover a track to see each speed.</p>
+          <section class="stack-loose stack" id="motion">
+            <header class="section-header">
+              <span class="section-marker">5</span>
+              <div class="section-header-text">
+                <h2 class="section-title">Motion</h2>
+                <p class="section-subtitle">
+                  Three speeds and one easing curve. Hover a track to see each speed.
+                </p>
+              </div>
+            </header>
             <div class="stack-tight stack">
               @for (d of durations; track d) {
                 <div class="motion-row" tabindex="0">
@@ -154,9 +232,17 @@ const ICONS = [
             </div>
           </section>
 
-          <section class="stack" id="icons">
-            <h2>Icons</h2>
-            <p class="muted">24px grid, 1.5px strokes, drawn in the text colour.</p>
+          <section class="stack-loose stack" id="icons">
+            <header class="section-header">
+              <span class="section-marker">6</span>
+              <div class="section-header-text">
+                <h2 class="section-title">Icons</h2>
+                <p class="section-subtitle">
+                  24px grid, drawn in the text colour. The theme sets the line weight and the line
+                  ends.
+                </p>
+              </div>
+            </header>
             <ul class="icon-grid" role="list">
               @for (i of icons; track i) {
                 <li>

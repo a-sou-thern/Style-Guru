@@ -15,8 +15,12 @@ const pages = [
 const looks = [
   'theme=market&mode=light',
   'theme=market&mode=dark',
-  'theme=atelier&mode=light',
-  'theme=atelier&mode=dark',
+  'theme=terrain&mode=light',
+  'theme=terrain&mode=dark',
+  'theme=concrete&mode=light',
+  'theme=concrete&mode=dark',
+  'theme=dieter&mode=light',
+  'theme=dieter&mode=dark',
 ];
 
 for (const path of pages) {
@@ -24,6 +28,15 @@ for (const path of pages) {
     test(`${path} (${look}) has no accessibility problems`, async ({ page }) => {
       await page.goto(`${path}?${look}`);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      // The page fades its colours when the theme is applied; axe must not measure mid-fade.
+      await page.evaluate(() =>
+        Promise.all(
+          document
+            .getAnimations()
+            .filter((a) => a.effect?.getComputedTiming().iterations !== Infinity)
+            .map((a) => a.finished),
+        ),
+      );
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
         .analyze();
