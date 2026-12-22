@@ -70,7 +70,7 @@ import { PRODUCTS, money } from '../data/products';
       <ul class="features" role="list">
         <li>
           <sg-icon name="grid" />
-          <b>75 tokens</b>
+          <b>76 tokens</b>
           <span class="muted small"
             >Colour, spacing, type, shape and motion. One list for every theme.</span
           >

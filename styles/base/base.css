@@ -108,7 +108,7 @@ hr {
 
 code,
 kbd {
-  font-family: var(--font-numeric);
+  font-family: var(--font-mono);
   font-size: var(--text-small);
 }
 
