@@ -33,6 +33,7 @@
   --font-text: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-display: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-numeric: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --text-caption: 0.75rem;
   --text-small: 0.875rem;
   --text-body: 1rem;

@@ -152,6 +152,31 @@ export const EXAMPLES: Example[] = [
 </fieldset>`,
   },
   {
+    id: 'validation',
+    name: 'Valid and invalid states',
+    group: 'Forms',
+    note: 'A field or a choice can be right as well as wrong: a checked promo code, a quiz answer. Both say so in words, not only colour.',
+    html: `<div class="stack">
+  <div class="grid">
+    <div class="field">
+      <label class="label" for="ex-promo-ok">Promo code</label>
+      <input class="input" id="ex-promo-ok" value="WINTER10" data-valid="true" aria-describedby="ex-promo-ok-msg" />
+      <p class="field-success" id="ex-promo-ok-msg">${i('check-circle')} 10% off applied</p>
+    </div>
+    <div class="field">
+      <label class="label" for="ex-promo-bad">Promo code</label>
+      <input class="input" id="ex-promo-bad" value="WINTER1" aria-invalid="true" aria-describedby="ex-promo-bad-msg" />
+      <p class="field-error" id="ex-promo-bad-msg">${i('alert')} That code has expired</p>
+    </div>
+  </div>
+  <fieldset class="stack-tight stack" style="border: 0; padding: 0; margin: 0">
+    <legend class="label" style="margin-bottom: var(--space-2)">Which file holds the words on the page?</legend>
+    <label class="option" data-valid="true"><input type="radio" name="ex-q" checked /><span class="option-body"><b>home.json</b><span class="field-success">${i('check-circle')} Correct</span></span></label>
+    <label class="option" data-valid="false"><input type="radio" name="ex-q" /><span class="option-body"><b>style.json</b><span class="field-error">${i('x-circle')} That one holds the colours</span></span></label>
+  </fieldset>
+</div>`,
+  },
+  {
     id: 'password',
     name: 'Password field',
     group: 'Forms',
@@ -340,6 +365,22 @@ export const EXAMPLES: Example[] = [
   </nav>
 </div>`,
   },
+  {
+    id: 'prev-next',
+    name: 'Previous and next',
+    group: 'Navigation',
+    note: 'Two big links at the end of an article, a guide or a gallery. When there is no earlier or later page, the link is shown as unavailable.',
+    html: `<div class="stack">
+  <nav class="prev-next" aria-label="More guides">
+    <a class="prev-next-link" href="#prev-next" rel="prev"><span class="label muted">${i('arrow-left')} Previous</span><span class="prev-next-title">Choosing a lamp</span></a>
+    <a class="prev-next-link prev-next-forward" href="#prev-next" rel="next"><span class="label muted">Next ${i('arrow-right')}</span><span class="prev-next-title">Caring for brass</span></a>
+  </nav>
+  <nav class="prev-next" aria-label="First guide">
+    <span class="prev-next-link" aria-disabled="true"><span class="label muted">${i('arrow-left')} Previous</span><span class="prev-next-title">This is the first guide</span></span>
+    <a class="prev-next-link prev-next-forward" href="#prev-next" rel="next"><span class="label muted">Next ${i('arrow-right')}</span><span class="prev-next-title">Choosing a lamp</span></a>
+  </nav>
+</div>`,
+  },
 
   // ---------- Feedback ----------
   {
@@ -466,6 +507,65 @@ export const EXAMPLES: Example[] = [
   <details open><summary>Delivery</summary><div class="accordion-body"><p>Free on orders over £250, otherwise £6. Most orders arrive in 3 to 5 working days.</p></div></details>
   <details><summary>Returns</summary><div class="accordion-body"><p>Send it back within 30 days for a full refund.</p></div></details>
   <details><summary>Care</summary><div class="accordion-body"><p>Wipe with a dry cloth.</p></div></details>
+</div>`,
+  },
+  {
+    id: 'callout',
+    name: 'Callouts',
+    group: 'Content',
+    note: 'A note beside the text it explains. Alerts report what just happened; callouts explain.',
+    html: `<div class="stack">
+  <aside class="callout"><p class="label">Note</p><p>Orders placed before 2pm leave the same day.</p></aside>
+  <aside class="callout callout-info"><p class="label">Good to know</p><p>You can change the delivery address until the order ships.</p></aside>
+  <aside class="callout callout-success"><p class="label">What you should see</p><p>A green tick next to your order number.</p></aside>
+  <aside class="callout callout-warning"><p class="label">Before you start</p><p>Engraved items can't be returned.</p></aside>
+  <aside class="callout callout-tip"><p class="label">Tip</p><p>Wipe brass with a dry cloth, never a damp one.</p></aside>
+</div>`,
+  },
+  {
+    id: 'eyebrow',
+    name: 'Eyebrow',
+    group: 'Content',
+    note: 'A short overline above a heading: a category, a date or "New". An accent square leads it, in the mono font.',
+    html: `<div class="stack-tight stack">
+  <p class="eyebrow">Guides</p>
+  <h3>Looking after a lamp</h3>
+  <p class="muted">Five minutes a year keeps the finish as it was.</p>
+</div>`,
+  },
+  {
+    id: 'code-block',
+    name: 'Code block',
+    group: 'Content',
+    note: 'A file or a command, with its name and a Copy button. Diff lines show what changed, with a sign as well as a colour.',
+    html: `<figure class="code-block">
+  <figcaption class="code-block-head"><span class="code-block-name">src/content/home.json</span>
+    <button class="button button-s button-ghost" type="button" data-demo="copy-code">${i('copy', 'icon-lead')}<span>Copy</span></button></figcaption>
+  <pre class="code-block-body" tabindex="0"><code><span class="code-line">{</span><span class="code-line code-del"><span class="sr-only">Removed: </span>  "heading": "A friendly website"</span><span class="code-line code-add"><span class="sr-only">Added: </span>  "heading": "Fresh bread every morning"</span><span class="code-line">}</span></code></pre>
+</figure>`,
+  },
+  {
+    id: 'status-list',
+    name: 'Status list',
+    group: 'Content',
+    note: 'Where each step stands: done, current, upcoming or locked. For order tracking, checklists and roadmaps. A title can be a link.',
+    html: `<ol class="status-list">
+  <li class="status-item is-done"><span class="status-marker">${i('check')}</span><div class="status-body"><p class="status-title">Order placed</p><p class="status-note">Mon 12 Dec</p></div></li>
+  <li class="status-item is-done"><span class="status-marker">${i('check')}</span><div class="status-body"><p class="status-title">Packed</p><p class="status-note">Tue 13 Dec</p></div></li>
+  <li class="status-item" aria-current="step"><span class="status-marker">3</span><div class="status-body"><p class="status-title"><a href="#status-list">On its way</a></p><p class="status-note">Tracking updates every few hours</p></div></li>
+  <li class="status-item"><span class="status-marker">4</span><div class="status-body"><p class="status-title">Delivered</p></div></li>
+  <li class="status-item is-locked" aria-disabled="true"><span class="status-marker">${i('lock')}</span><div class="status-body"><p class="status-title">Leave a review</p><p class="status-note">Opens once it arrives</p></div></li>
+</ol>`,
+  },
+  {
+    id: 'content-card',
+    name: 'Content cards',
+    group: 'Content',
+    note: 'A box for one self-contained piece: a guide, a plan, an article. Hover a link card; the other two show selected and unavailable.',
+    html: `<div class="grid">
+  <a class="card card-link" href="#content-card"><p class="eyebrow">Guide</p><h3 class="card-title">Looking after a lamp</h3><p class="muted">Five minutes a year keeps the finish as it was.</p><div class="card-foot"><span class="muted small">4 min read</span>${i('arrow-right')}</div></a>
+  <article class="card" aria-current="true"><p class="eyebrow">Plan</p><h3 class="card-title">Care and repair</h3><p class="muted">Free servicing for five years.</p><div class="card-foot"><span class="muted small">Selected</span>${i('check')}</div></article>
+  <article class="card" aria-disabled="true"><p class="eyebrow">Plan</p><h3 class="card-title">Trade account</h3><p class="muted">Opens after your third order.</p><div class="card-foot"><span class="muted small">Locked</span>${i('lock')}</div></article>
 </div>`,
   },
   {

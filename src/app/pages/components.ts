@@ -89,6 +89,18 @@ export class ComponentsPage {
     EXAMPLES.map((e: Example) => [e.id, inject(DomSanitizer).bypassSecurityTrustHtml(e.html)]),
   );
 
+  /** Shows "Copied" and a tick on a Copy button for a moment. */
+  private flashCopied(el: HTMLElement): void {
+    const label = el.querySelector('span');
+    const icon = el.querySelector('use');
+    if (label) label.textContent = 'Copied';
+    icon?.setAttribute('href', 'icons.svg#check');
+    setTimeout(() => {
+      if (label) label.textContent = 'Copy';
+      icon?.setAttribute('href', 'icons.svg#copy');
+    }, 1600);
+  }
+
   /** Wires up the data-demo attributes in the examples. A real site does this in its components. */
   protected onClick(event: MouseEvent): void {
     const el = (event.target as HTMLElement).closest<HTMLElement>('[data-demo], [data-copy]');
@@ -96,19 +108,25 @@ export class ComponentsPage {
     const copy = el.dataset['copy'];
     if (copy) {
       const source = EXAMPLES.find((e) => e.id === copy)?.html ?? '';
-      navigator.clipboard?.writeText(source).then(() => {
-        const label = el.querySelector('span');
-        const icon = el.querySelector('use');
-        if (label) label.textContent = 'Copied';
-        icon?.setAttribute('href', 'icons.svg#check');
-        setTimeout(() => {
-          if (label) label.textContent = 'Copy';
-          icon?.setAttribute('href', 'icons.svg#copy');
-        }, 1600);
-      });
+      navigator.clipboard?.writeText(source).then(() => this.flashCopied(el));
       return;
     }
     switch (el.dataset['demo']) {
+      case 'copy-code': {
+        // Copy the result: one line per .code-line, leaving out the lines a diff removes.
+        const lines = Array.from(
+          el.closest('.code-block')?.querySelectorAll('.code-line:not(.code-del)') ?? [],
+        );
+        const text = lines
+          .map((line) => {
+            const copy = line.cloneNode(true) as HTMLElement;
+            copy.querySelectorAll('.sr-only').forEach((n) => n.remove());
+            return copy.textContent ?? '';
+          })
+          .join('\n');
+        navigator.clipboard?.writeText(text).then(() => this.flashCopied(el));
+        break;
+      }
       case 'toggle':
         el.setAttribute('aria-pressed', String(el.getAttribute('aria-pressed') !== 'true'));
         break;

@@ -30,6 +30,6 @@ test('a size must be chosen before a shirt goes in the bag', async ({ page }) =>
 
 test('every component example renders', async ({ page }) => {
   await page.goto('/components');
-  await expect(page.locator('.example')).toHaveCount(30);
+  await expect(page.locator('.example')).toHaveCount(37);
   await expect(page.locator('.example-demo:empty')).toHaveCount(0);
 });

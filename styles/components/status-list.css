@@ -1,0 +1,120 @@
+/* Status list: a vertical list where every item shows where it stands. Use it for order tracking, an
+   onboarding checklist, a roadmap or a course path. Items can be plain text or links.
+   <ol class="status-list">
+     <li class="status-item is-done"><span class="status-marker"><svg class="icon">check</svg></span>
+       <div class="status-body"><p class="status-title">Order placed</p><p class="status-note">12 Nov</p></div></li>
+     <li class="status-item" aria-current="step"><span class="status-marker">2</span>…</li>
+     <li class="status-item">upcoming: just the number</li>
+     <li class="status-item is-locked" aria-disabled="true"><span class="status-marker"><svg class="icon">lock</svg></span>…</li>
+   </ol>
+   To make an item a link, put <a href="…"> inside its .status-title. The marker then answers the link's
+   hover, focus and press. A locked item keeps the link out: leave the <a> off and add aria-disabled. */
+.status-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.status-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--control-s) 1fr;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  color: var(--color-text-muted);
+}
+.status-item:last-child {
+  padding-bottom: 0;
+}
+/* The line that joins one marker to the next. */
+.status-item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: var(--control-s);
+  bottom: 0;
+  left: calc(var(--control-s) / 2);
+  border-left: var(--border-width) solid var(--color-line);
+}
+.status-item.is-done:not(:last-child)::before {
+  border-left-color: var(--color-line-strong);
+}
+.status-marker {
+  display: grid;
+  place-items: center;
+  width: var(--control-s);
+  height: var(--control-s);
+  border: var(--border-width) solid var(--color-line-strong);
+  border-radius: var(--radius-round);
+  background: var(--color-bg);
+  font-family: var(--font-numeric);
+  font-size: var(--text-small);
+  font-weight: var(--weight-strong);
+  color: var(--color-text);
+  transition:
+    background-color var(--duration-fast) var(--ease),
+    color var(--duration-fast) var(--ease),
+    transform var(--duration-fast) var(--ease);
+}
+.status-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-height: var(--control-s);
+  justify-content: center;
+}
+.status-body > * {
+  margin: 0;
+  max-width: none;
+}
+.status-title {
+  font-weight: var(--weight-strong);
+  color: var(--color-text);
+}
+.status-note {
+  font-size: var(--text-small);
+}
+.status-item.is-done .status-marker {
+  background: var(--color-inverse);
+  border-color: var(--color-inverse);
+  color: var(--color-on-inverse);
+}
+.status-item[aria-current='step'] .status-marker {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+.status-item.is-locked .status-marker {
+  border-style: dashed;
+  border-color: var(--color-line);
+  color: var(--color-text-muted);
+}
+.status-item.is-locked .status-title {
+  color: var(--color-text-muted);
+}
+.status-item.is-locked,
+.status-item.is-locked a {
+  cursor: not-allowed;
+}
+/* Links inside the body: the marker answers when the link is hovered, focused or pressed. */
+.status-title a {
+  color: inherit;
+  text-decoration: none;
+}
+.status-title a:hover {
+  text-decoration: underline;
+}
+.status-item:has(.status-title a:hover) .status-marker,
+.status-item:has(.status-title a:focus-visible) .status-marker {
+  background: var(--color-inverse);
+  border-color: var(--color-inverse);
+  color: var(--color-on-inverse);
+}
+.status-item:has(.status-title a:active) .status-marker {
+  transform: scale(var(--press-scale));
+}
+.status-item.is-locked:has(.status-title a:hover) .status-marker {
+  background: var(--color-bg);
+  border-color: var(--color-line);
+  color: var(--color-text-muted);
+}

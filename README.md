@@ -35,7 +35,7 @@ from the theme file.
 
 | Path                                                               | What it is                                                                            |
 | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
-| [`styles/tokens.json`](styles/tokens.json)                         | The token contract: 75 tokens every theme fills in                                    |
+| [`styles/tokens.json`](styles/tokens.json)                         | The token contract: 76 tokens every theme fills in                                    |
 | [`styles/themes/`](styles/themes/)                                 | `market.css`, `terrain.css`, `concrete.css` and `dieter.css`, light and dark          |
 | [`styles/base/`](styles/base/)                                     | Reset, type, layout and accessibility helpers                                         |
 | [`styles/components/`](styles/components/)                         | Component styles; each file starts with its markup                                    |

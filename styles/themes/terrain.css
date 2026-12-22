@@ -30,6 +30,7 @@
   --font-text: 'Source Sans 3', 'Optima', 'Gill Sans', Candara, sans-serif;
   --font-display: 'Source Sans 3', 'Optima', 'Gill Sans', Candara, sans-serif;
   --font-numeric: 'Source Sans 3', 'Optima', 'Gill Sans', Candara, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --text-caption: 0.75rem;
   --text-small: 0.875rem;
   --text-body: 1rem;
