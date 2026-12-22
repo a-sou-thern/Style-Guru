@@ -109,6 +109,26 @@ export const EXAMPLES: Example[] = [
 </div>`,
   },
   {
+    id: 'input-sizes',
+    name: 'Text field sizes',
+    group: 'Forms',
+    note: 'Small 32px for dense filters, default 44px, large 56px for a main search or sign-up.',
+    html: `<div class="stack">
+  <div class="field">
+    <label class="label" for="ex-size-s">Small</label>
+    <input class="input input-s" id="ex-size-s" placeholder="Promo code" />
+  </div>
+  <div class="field">
+    <label class="label" for="ex-size-m">Default</label>
+    <input class="input" id="ex-size-m" placeholder="Email address" />
+  </div>
+  <div class="field">
+    <label class="label" for="ex-size-l">Large</label>
+    <input class="input input-l" id="ex-size-l" placeholder="Search the shop" />
+  </div>
+</div>`,
+  },
+  {
     id: 'choices',
     name: 'Checkboxes, radios and switches',
     group: 'Forms',
@@ -272,6 +292,23 @@ export const EXAMPLES: Example[] = [
   </nav>
   <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="#nav">Home</a></li><li><a href="#nav">Audio</a></li><li><a aria-current="page">Column speaker</a></li></ol></nav>
 </div>`,
+  },
+  {
+    id: 'mega',
+    name: 'Mega menu',
+    group: 'Navigation',
+    note: 'A full-width panel under the header: columns of links and a space for one feature. Click Audio to open it.',
+    html: `<div style="min-height: 20rem"><div style="position: relative">
+  <nav class="cluster" style="gap: var(--space-4)" aria-label="Example">
+    <button class="nav-link" aria-expanded="true" aria-controls="ex-mega" data-demo="mega">Audio</button><a class="nav-link" href="#mega">Home</a><a class="nav-link" href="#mega">Kitchen</a>
+  </nav>
+  <div class="mega" id="ex-mega" data-open="true"><div class="container mega-inner">
+    <div class="mega-col"><p class="label muted">Audio</p><a href="#mega">Speakers</a><a href="#mega">Radios</a><a href="#mega">Headphones</a></div>
+    <div class="mega-col"><p class="label muted">Lighting</p><a href="#mega">Desk lamps</a><a href="#mega">Floor lamps</a></div>
+    <div class="mega-col"><p class="label muted">Care</p><a href="#mega">Cables</a><a href="#mega">Cleaning</a></div>
+    <div class="mega-col"><p class="label muted">New in</p><a href="#mega">Column speaker</a><p class="muted">Room-filling sound from a slim case.</p></div>
+  </div></div>
+</div></div>`,
   },
   {
     id: 'tabs',

@@ -121,6 +121,14 @@ export class ComponentsPage {
         el.querySelector('use')?.setAttribute('href', 'icons.svg#' + (show ? 'eye-off' : 'eye'));
         break;
       }
+      case 'mega': {
+        const open = el.getAttribute('aria-expanded') !== 'true';
+        el.setAttribute('aria-expanded', String(open));
+        el.parentElement?.parentElement
+          ?.querySelector('.mega')
+          ?.setAttribute('data-open', String(open));
+        break;
+      }
       case 'single':
         el.parentElement
           ?.querySelectorAll('[aria-pressed]')
