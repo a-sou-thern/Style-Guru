@@ -1,0 +1,148 @@
+/* Dashboards and reports: the page layouts that hold metrics, charts and tables.
+   Dashboard: <div class="dashboard"><section class="panel-chart">…</section><section class="panel-chart is-wide">…</section></div>
+   Report, which also prints on A4: <article class="report"><header class="report-head">…</header>
+     <section class="report-section">…</section></article>
+   Add .no-print to anything that should stay off paper, and .print-only to anything only for paper. */
+.dashboard {
+  display: grid;
+  gap: var(--space-4);
+}
+@media (min-width: 1000px) {
+  .dashboard {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .dashboard > .is-wide {
+    grid-column: span 2;
+  }
+  .dashboard > .is-full {
+    grid-column: 1 / -1;
+  }
+}
+.panel-chart {
+  /* Charts read this, so edges round dots and labels match the panel. */
+  --chart-bg: var(--color-surface);
+  min-width: 0;
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-surface);
+  background: var(--color-surface);
+}
+
+.report {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: 60rem;
+}
+.report-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.report-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.report-pair {
+  display: grid;
+  gap: var(--space-5);
+}
+@media (min-width: 760px) {
+  .report-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media screen {
+  .print-only {
+    display: none;
+  }
+}
+
+/* ---------- on paper ---------- */
+@page {
+  margin: 16mm;
+}
+@media print {
+  /* Colours switch to the light theme at once: a fade would be caught half way. */
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  html,
+  body {
+    background: none;
+  }
+  .no-print,
+  .skip-link,
+  .promo-bar,
+  .site-header,
+  .site-footer,
+  .toasts,
+  .chart-toggle,
+  .chart-tooltip,
+  .chart-cross,
+  .chart-band {
+    display: none !important;
+  }
+  .container {
+    max-width: none;
+    padding-inline: 0;
+  }
+  .section {
+    padding-block: 0;
+  }
+  .report {
+    gap: var(--space-4);
+    max-width: none;
+  }
+  /* The drawing scales to the paper and takes only the height it needs. */
+  .chart-plot,
+  .chart-svg {
+    height: auto;
+  }
+  .report-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+  .metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+  /* Keep each section, chart, tile and row whole, and keep headings with what follows them. A section
+     longer than a page still runs on to the next. */
+  .report-section,
+  .chart,
+  .metric,
+  .ring,
+  .panel-chart,
+  .data-table tr {
+    break-inside: avoid;
+  }
+  h1,
+  h2,
+  h3,
+  .chart-head {
+    break-after: avoid;
+  }
+  /* Show every row, and repeat the headings on each page. */
+  .data-table-scroll,
+  .data-table-scroll.is-capped {
+    max-height: none;
+    overflow: visible;
+  }
+  .data-table thead th {
+    position: static;
+  }
+  .data-table thead {
+    display: table-header-group;
+  }
+  /* A total belongs at the end, not at the foot of every page. */
+  .data-table tfoot {
+    display: table-row-group;
+  }
+}

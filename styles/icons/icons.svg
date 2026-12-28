@@ -70,5 +70,8 @@
     <symbol id="image" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><circle cx="9" cy="10" r="1.5"/><path d="M4 18l5-5 4 4 3-3 4 4"/></symbol>
     <symbol id="play" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 5.5v13l11-6.5z"/></symbol>
     <symbol id="zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></symbol>
+    <symbol id="chart" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 20h16M7 16v-5M12 16V5M17 16V9"/></symbol>
+    <symbol id="table" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 5h16v14H4zM4 10h16M10 10v9"/></symbol>
+    <symbol id="printer" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z"/></symbol>
   </defs>
 </svg>

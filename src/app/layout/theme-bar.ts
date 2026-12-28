@@ -8,7 +8,7 @@ import { Icon } from '../shared/icon';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Icon],
   template: `
-    <div class="theme-bar container">
+    <div class="theme-bar container no-print">
       <span class="label muted">Theme</span>
       <div class="segmented" role="group" aria-label="Theme">
         @for (t of themes; track t.id) {

@@ -21,6 +21,11 @@ import { BUILD_INFO } from '../shared/build-info.generated';
             <a routerLink="/foundations">Foundations</a>
             <a routerLink="/components">Components</a>
           </nav>
+          <nav aria-label="Reporting">
+            <p class="label">Reporting</p>
+            <a routerLink="/dashboard">Example dashboard</a>
+            <a routerLink="/report">Example report</a>
+          </nav>
           <nav aria-label="Example shop">
             <p class="label">Example shop</p>
             <a routerLink="/shop/products">Products</a>
@@ -33,7 +38,7 @@ import { BUILD_INFO } from '../shared/build-info.generated';
           </nav>
         </div>
         <div class="footer-base small">
-          <span>Products and prices in the example shop are made up.</span>
+          <span>The products, prices and figures in the examples are made up.</span>
           <span>
             @if (build.tag) {
               Version {{ build.version }}, {{ build.date }}

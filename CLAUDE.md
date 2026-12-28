@@ -13,6 +13,8 @@ Read README.md for the principles and docs/using-style-guru.md for how sites use
   imported from `styles/index.css`, and an entry in `src/app/data/examples.ts` so it shows on the
   Components page. Give it hover, focus, active and disabled states, and motion on the shared
   `--duration-*` and `--ease` tokens.
+- Charts, metrics and tables are Angular components in `angular/charts/`; read docs/charts.md before
+  using, changing or adding one. They must not import from `src/`.
 - Avoid the generic AI-site look: no gradients, glass, glows, emoji, centred hero with three icon
   cards, or shadows outside overlays. Keep copy short; prefer icons that open out to show a label.
 - Spacing only from `--space-1` to `--space-7`; type only from the six `--text-*` sizes and the

@@ -9,7 +9,7 @@ npm install --save-dev github:a-sou-thern/Style-Guru#v0.1.0
 ```
 
 The package has no dependencies of its own (the showcase app's packages are all dev dependencies),
-so this only adds the `styles/`, `docs/` and the token lint.
+so this only adds the `styles/`, the `angular/` chart components, `docs/` and the token lint.
 
 > While Style-Guru is a private repository, the Amplify build needs read access to it. Either make
 > the repository public (it holds no secrets), or add a read-only GitHub token to the Amplify app
@@ -48,6 +48,8 @@ Every component is plain HTML and CSS classes. The [Components page](../src/app/
 of the showcase shows each one live, with its HTML to copy. Each CSS file in `styles/components/`
 starts with a comment that shows its markup.
 
+Charts, metric tiles and data tables are Angular components: see [charts.md](charts.md).
+
 ## 5. Keep to the tokens
 
 Run the token lint over your own code, for example in CI:
@@ -64,7 +66,8 @@ in `styles/tokens.json`. A line that really needs a literal value can end with t
 
 1. Copy `styles/themes/market.css` to `styles/themes/<name>.css` and change the selector to
    `[data-theme='<name>']`.
-2. Fill in every token, for light and dark. `npm run lint:tokens` lists any you missed.
+2. Fill in every token, for light and dark. `npm run lint:tokens` lists any you missed, and any chart
+   colours that are too alike. Keep the dark block inside `@media screen`, so dark pages print light.
 3. Check contrast: run `npm run test:e2e`, which checks every page in every theme with axe.
 4. Add it to `THEMES` in `src/app/shared/theme.ts` so the showcase can switch to it.
 

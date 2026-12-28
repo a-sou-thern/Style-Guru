@@ -33,19 +33,22 @@ from the theme file.
 
 ## What's in here
 
-| Path                                                               | What it is                                                                            |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
-| [`styles/tokens.json`](styles/tokens.json)                         | The token contract: 76 tokens every theme fills in                                    |
-| [`styles/themes/`](styles/themes/)                                 | `market.css`, `terrain.css`, `concrete.css` and `dieter.css`, light and dark          |
-| [`styles/base/`](styles/base/)                                     | Reset, type, layout and accessibility helpers                                         |
-| [`styles/components/`](styles/components/)                         | Component styles; each file starts with its markup                                    |
-| [`styles/index.css`](styles/index.css)                             | Imports base and components (load a theme first)                                      |
-| [`styles/fonts/`](styles/fonts/), [`styles/icons/`](styles/icons/) | Self-hosted fonts (SIL OFL) and the icon sprite                                       |
-| [`styles/scss/`](styles/scss/)                                     | Optional mixins for SCSS sites                                                        |
-| [`tools/lint-tokens.mjs`](tools/lint-tokens.mjs)                   | Token lint: no colour, font, spacing, size or speed outside the tokens                |
-| [`src/`](src/)                                                     | The showcase site (Angular 22): overview, foundations, components and an example shop |
-| [`e2e/`](e2e/)                                                     | Accessibility (axe) and flow tests for every page in every theme and mode             |
-| [`docs/using-style-guru.md`](docs/using-style-guru.md)             | How to use it in a site, add a theme or add a token                                   |
+| Path                                                               | What it is                                                                                                              |
+| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| [`styles/tokens.json`](styles/tokens.json)                         | The token contract: 86 tokens every theme fills in                                                                      |
+| [`styles/themes/`](styles/themes/)                                 | `market.css`, `terrain.css`, `concrete.css` and `dieter.css`, light and dark                                            |
+| [`styles/base/`](styles/base/)                                     | Reset, type, layout and accessibility helpers                                                                           |
+| [`styles/components/`](styles/components/)                         | Component styles; each file starts with its markup                                                                      |
+| [`styles/index.css`](styles/index.css)                             | Imports base and components (load a theme first)                                                                        |
+| [`styles/fonts/`](styles/fonts/), [`styles/icons/`](styles/icons/) | Self-hosted fonts (SIL OFL) and the icon sprite                                                                         |
+| [`styles/scss/`](styles/scss/)                                     | Optional mixins for SCSS sites                                                                                          |
+| [`angular/charts/`](angular/charts/)                               | Angular components for metrics, charts and data tables                                                                  |
+| [`docs/charts.md`](docs/charts.md)                                 | Which chart to use, sizes, colour, words, dashboards and printed reports                                                |
+| [`tools/check-chart-colours.mjs`](tools/check-chart-colours.mjs)   | Checks chart colours for colour-blind readers and contrast, in every theme                                              |
+| [`tools/lint-tokens.mjs`](tools/lint-tokens.mjs)                   | Token lint: no colour, font, spacing, size or speed outside the tokens                                                  |
+| [`src/`](src/)                                                     | The showcase site (Angular 22): overview, foundations, components, an example dashboard and report, and an example shop |
+| [`e2e/`](e2e/)                                                     | Accessibility (axe) and flow tests for every page in every theme and mode                                               |
+| [`docs/using-style-guru.md`](docs/using-style-guru.md)             | How to use it in a site, add a theme or add a token                                                                     |
 
 ## Run the showcase
 
