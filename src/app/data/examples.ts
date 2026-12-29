@@ -55,7 +55,7 @@ export const EXAMPLES: Example[] = [
   // ---------- Buttons ----------
   {
     id: 'buttons',
-    name: 'Buttons',
+    name: 'Button styles',
     group: 'Buttons',
     note: 'Hover to see the fill slide in, press to feel it give. One accent button per screen.',
     html: `<div class="button-row">
