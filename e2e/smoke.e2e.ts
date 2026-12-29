@@ -30,7 +30,9 @@ test('a size must be chosen before a shirt goes in the bag', async ({ page }) =>
 });
 
 for (const [path, groups] of [
-  ['/components', { actions: 4, forms: 7, shop: 5, navigation: 7, feedback: 5, content: 11 }],
+  ['/components', { actions: 4, forms: 7, navigation: 7, feedback: 5 }],
+  ['/shop-components', { products: 3, 'bag-and-checkout': 2 }],
+  ['/content', { 'page-sections': 6, 'reading-and-reference': 5 }],
   ['/charts', { numbers: 4, 'over-time': 3, 'side-by-side': 4, 'patterns-and-links': 3 }],
 ] as const) {
   test(`every example under ${path} has a preview and a place on its group's page`, async ({
@@ -53,9 +55,9 @@ for (const [path, groups] of [
 }
 
 test('a preview opens its example, clear of the header', async ({ page }) => {
-  await page.goto('/components');
+  await page.goto('/shop-components');
   await page.getByRole('link', { name: 'Checkout steps' }).click();
-  await expect(page).toHaveURL(/\/components\/shop#steps$/);
+  await expect(page).toHaveURL(/\/shop-components\/bag-and-checkout#steps$/);
   await expect(page.locator('#steps')).toBeInViewport();
   const header = await page.locator('.site-header').boundingBox();
   await expect
@@ -68,6 +70,10 @@ test('old links to an example still find it', async ({ page }) => {
   await expect(page).toHaveURL('/components/forms?theme=dieter#password');
   await page.goto('/components#line-chart');
   await expect(page).toHaveURL('/charts/over-time#line-chart');
+  await page.goto('/components/shop#steps');
+  await expect(page).toHaveURL('/shop-components/bag-and-checkout#steps');
+  await page.goto('/components/content');
+  await expect(page).toHaveURL('/content');
   await page.goto('/charts/no-such-group');
   await expect(page).toHaveURL('/charts');
 });
@@ -113,4 +119,14 @@ test('search and the bag show only in the example shop', async ({ page }) => {
   await page.goto('/shop');
   await expect(page.locator('.promo-bar')).toBeVisible();
   await expect(page.locator('.site-header').getByRole('button', { name: /^Bag/ })).toBeVisible();
+});
+
+test('the header fits in the shop just before the menu becomes a drawer', async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 800 });
+  await page.goto('/shop?theme=concrete&mode=light');
+  await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
+  const extra = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(extra).toBeLessThanOrEqual(0);
 });

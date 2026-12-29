@@ -175,6 +175,8 @@ export class SiteHeader {
   protected readonly links = [
     { path: '/foundations', label: 'Foundations', under: ['/foundations'] },
     { path: '/components', label: 'Components', under: ['/components'] },
+    { path: '/shop-components', label: 'Shop', under: ['/shop-components'] },
+    { path: '/content', label: 'Content', under: ['/content'] },
     { path: '/charts', label: 'Charts', under: ['/charts'] },
     {
       path: '/examples',

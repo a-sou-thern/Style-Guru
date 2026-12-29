@@ -1,6 +1,6 @@
 /**
  * The component catalogue: each entry is plain HTML that uses only Style-Guru classes. The
- * Components pages show it live and print the same HTML to copy. Interactive bits use data-demo
+ * Components, Shop and Content pages show it live and print the same HTML to copy. Interactive bits use data-demo
  * attributes, which the page wires up for the demo; a real site does that in its own components.
  */
 export type ChartDemoName =
@@ -25,10 +25,12 @@ export interface Example {
   group:
     | 'Actions'
     | 'Forms'
-    | 'Shop'
     | 'Navigation'
     | 'Feedback'
-    | 'Content'
+    | 'Products'
+    | 'Bag and checkout'
+    | 'Page sections'
+    | 'Reading and reference'
     | 'Numbers'
     | 'Over time'
     | 'Side by side'
@@ -235,7 +237,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'product-cards',
     name: 'Product cards',
-    group: 'Shop',
+    group: 'Products',
     note: 'The picture leads. Hover a card: the picture eases in and the add button rises.',
     html: `<div class="grid">
   <article class="product-card">
@@ -265,7 +267,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'price-rating',
     name: 'Price, rating and stock',
-    group: 'Shop',
+    group: 'Products',
     note: 'Numbers set in the numeric font so they line up. Low stock pulses gently.',
     html: `<div class="stack">
   <p class="price price-l"><span class="price-now">£1,290.00</span></p>
@@ -281,7 +283,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'pickers',
     name: 'Colour and size pickers',
-    group: 'Shop',
+    group: 'Products',
     note: 'The swatch colour is product data, set on each swatch. Sold-out sizes are struck through.',
     html: `<div class="stack">
   <div class="stack-tight stack"><p class="label">Colour: <span class="muted">Moss</span></p>
@@ -302,7 +304,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'cart-line',
     name: 'Cart lines and order summary',
-    group: 'Shop',
+    group: 'Bag and checkout',
     note: 'The bag, the mini cart and checkout all use these.',
     html: `<div class="split">
   <ul class="cart-lines" role="list">
@@ -324,7 +326,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'steps',
     name: 'Checkout steps',
-    group: 'Shop',
+    group: 'Bag and checkout',
     note: 'Where you are in checkout: done steps in ink, the current one in the accent.',
     html: `<ol class="steps">
   <li class="is-done">Bag</li>
@@ -538,7 +540,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'features',
     name: 'Feature list',
-    group: 'Content',
+    group: 'Page sections',
     note: 'Short facts in a row, separated by hairlines. No icon boxes.',
     html: `<ul class="features" role="list">
   <li>${i('truck')}<b>Free delivery</b><span class="muted small">On orders over £250</span></li>
@@ -549,7 +551,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'review',
     name: 'Review',
-    group: 'Content',
+    group: 'Page sections',
     note: 'Quotes use the display font.',
     html: `<figure class="review">
   <p class="rating"><span class="stars" role="img" aria-label="5 out of 5 stars" style="--rating: 5"></span></p>
@@ -560,7 +562,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'section-header',
     name: 'Section header',
-    group: 'Content',
+    group: 'Page sections',
     note: 'A number or letter, then a title and subtitle. The marker is as tall as the two lines together, in any theme.',
     html: `<div class="stack-loose stack">
   <header class="section-header">
@@ -582,7 +584,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'accordion',
     name: 'Accordion',
-    group: 'Content',
+    group: 'Reading and reference',
     note: 'Questions and details. The accent plus is the button: it brightens on hover, turns into a minus when open, and the panel eases open where browsers allow.',
     html: `<div class="accordion">
   <details open><summary>Delivery</summary><div class="accordion-body"><p>Free on orders over £250, otherwise £6. Most orders arrive in 3 to 5 working days.</p></div></details>
@@ -593,7 +595,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'callout',
     name: 'Callouts',
-    group: 'Content',
+    group: 'Reading and reference',
     note: 'A note beside the text it explains. Alerts report what just happened; callouts explain.',
     html: `<div class="stack">
   <aside class="callout"><p class="label">Note</p><p>Orders placed before 2pm leave the same day.</p></aside>
@@ -606,7 +608,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'eyebrow',
     name: 'Eyebrow',
-    group: 'Content',
+    group: 'Page sections',
     note: 'A short overline above a heading: a category, a date or "New". An accent square leads it, in the mono font.',
     html: `<div class="stack-tight stack">
   <p class="eyebrow">Guides</p>
@@ -617,7 +619,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'code-block',
     name: 'Code block',
-    group: 'Content',
+    group: 'Reading and reference',
     note: 'A file or a command, with its name and a Copy button. Diff lines show what changed, with a sign as well as a colour.',
     html: `<figure class="code-block">
   <figcaption class="code-block-head"><span class="code-block-name">src/content/home.json</span>
@@ -628,7 +630,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'status-list',
     name: 'Status list',
-    group: 'Content',
+    group: 'Reading and reference',
     note: 'Where each step stands: done, current, upcoming or locked. For order tracking, checklists and roadmaps. A title can be a link.',
     html: `<ol class="status-list">
   <li class="status-item is-done"><span class="status-marker">${i('check')}</span><div class="status-body"><p class="status-title">Order placed</p><p class="status-note">Mon 12 Dec</p></div></li>
@@ -641,7 +643,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'content-card',
     name: 'Content cards',
-    group: 'Content',
+    group: 'Page sections',
     note: 'A box for one self-contained piece: a guide, a plan, an article. Hover a link card; the other two show selected and unavailable.',
     html: `<div class="grid">
   <a class="card card-link" href="#content-card"><p class="eyebrow">Guide</p><h3 class="card-title">Looking after a lamp</h3><p class="muted">Five minutes a year keeps the finish as it was.</p><div class="card-foot"><span class="muted small">4 min read</span>${i('arrow-right')}</div></a>
@@ -652,7 +654,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'newsletter',
     name: 'Newsletter sign-up',
-    group: 'Content',
+    group: 'Page sections',
     note: 'One field, one button.',
     html: `<form class="newsletter" data-demo="form">
   <label class="label" for="ex-nl">New things, once a month</label>
@@ -662,7 +664,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'table',
     name: 'Table',
-    group: 'Content',
+    group: 'Reading and reference',
     note: 'For specs and order history. Numbers align right.',
     html: `<table class="table">
   <thead><tr><th>Order</th><th>Date</th><th>Status</th><th class="numeric">Total</th></tr></thead>

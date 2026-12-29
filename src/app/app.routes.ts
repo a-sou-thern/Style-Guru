@@ -1,5 +1,6 @@
 import { inject } from '@angular/core';
 import { type CanActivateFn, Router, Routes } from '@angular/router';
+import type { CataloguePage } from './data/catalogue';
 import { OverviewPage } from './pages/overview';
 import { FoundationsPage } from './pages/foundations';
 import { ShopHomePage } from './shop/shop-home';
@@ -16,7 +17,7 @@ const redirect: CanActivateFn = async (route) => {
 };
 
 /** A gallery, and a page for each of its groups. */
-const catalogue = (page: 'components' | 'charts', title: string): Routes => [
+const catalogue = (page: CataloguePage, title: string): Routes => [
   {
     path: page,
     loadComponent: () => import('./pages/catalogue').then((m) => m.CataloguePageView),
@@ -42,6 +43,8 @@ export const routes: Routes = [
   { path: '', component: OverviewPage, title: 'Style-Guru' },
   { path: 'foundations', component: FoundationsPage, title: 'Foundations | Style-Guru' },
   ...catalogue('components', 'Components'),
+  ...catalogue('shop-components', 'Shop'),
+  ...catalogue('content', 'Content'),
   ...catalogue('charts', 'Charts'),
   {
     path: 'examples',

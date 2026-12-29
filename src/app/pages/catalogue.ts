@@ -6,7 +6,7 @@ import { EXAMPLES } from '../data/examples';
 import { CatalogueNav } from '../layout/catalogue-nav';
 import { ChartDemo } from '../shared/chart-demo';
 
-/** The gallery that opens Components and Charts: a small live preview of every example. */
+/** The gallery that opens Components, Shop, Content and Charts: a small live preview of every example. */
 @Component({
   selector: 'sg-catalogue',
   changeDetection: ChangeDetectionStrategy.OnPush,

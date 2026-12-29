@@ -25,6 +25,16 @@ main:focus {
   }
 }
 
+/* Six links and the shop's icons are a close fit just before the menu turns into a drawer. */
+@media (min-width: 1000px) and (max-width: 1099px) {
+  .site-header :is(.site-header-inner, .nav) {
+    gap: var(--space-3);
+  }
+  .site-header .site-header-actions {
+    gap: var(--space-1);
+  }
+}
+
 /* Overview: the same card in each theme. */
 .compare {
   display: grid;
@@ -63,7 +73,7 @@ fieldset.plain > legend {
   padding: 0;
 }
 
-/* The list beside Foundations, Components and Charts. Small screens use the links in the page. */
+/* The list beside each section's pages. Small screens use the links in the page. */
 .toc {
   max-height: calc(100vh - var(--header-h) - var(--space-5));
   overflow-y: auto;

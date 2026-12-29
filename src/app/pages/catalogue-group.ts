@@ -15,7 +15,7 @@ import { Cart } from '../shared/cart';
 import { ChartDemo } from '../shared/chart-demo';
 import { Icon } from '../shared/icon';
 
-/** One group of the Components or Charts pages: each example live, with its code to copy. */
+/** One group of the Components, Shop, Content or Charts pages: each example live, with its code to copy. */
 @Component({
   selector: 'sg-catalogue-group',
   changeDetection: ChangeDetectionStrategy.OnPush,
