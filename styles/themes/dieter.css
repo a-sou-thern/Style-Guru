@@ -67,6 +67,9 @@
   --control-s: 32px;
   --control-m: 44px;
   --control-l: 56px;
+  --chart-s: 160px;
+  --chart-m: 240px;
+  --chart-l: 360px;
   --icon-size: 20px;
   --icon-stroke: 2;
   --icon-cap: square;
@@ -106,39 +109,56 @@
   --color-info-soft: #d9e3ed;
   --color-sale: #b3261e;
   --color-rating: #1d1d1c;
+  --color-chart-1: #2a7d4f;
+  --color-chart-2: #507fcd;
+  --color-chart-3: #773a10;
+  --color-chart-4: #984f92;
+  --color-chart-5: #424091;
+  --color-chart-muted: #83827b;
+  --color-chart-grid: #d0cfc8;
   --shadow-overlay: 0 10px 28px rgba(29, 29, 28, 0.14);
   color-scheme: light;
 }
 
-[data-theme='dieter'][data-mode='dark'] {
-  --color-bg: #1b1b1a;
-  --color-surface: #252524;
-  --color-surface-sunken: #121211;
-  --color-surface-raised: #2d2d2b;
-  --color-inverse: #e5e4df;
-  --color-inverse-hover: #ffffff;
-  --color-on-inverse: #1b1b1a;
-  --color-scrim: rgba(0, 0, 0, 0.6);
-  --color-text: #e8e7e2;
-  --color-text-muted: #a2a19b;
-  --color-line: #3a3a37;
-  --color-line-strong: #e8e7e2;
-  --color-focus: #e8e7e2;
-  --color-accent: #4fb97f;
-  --color-accent-hover: #66c993;
-  --color-on-accent: #0f1a14;
-  --color-accent-text: #4fb97f;
-  --color-accent-soft: #1c3326;
-  --color-success: #7cc68f;
-  --color-success-soft: #17301f;
-  --color-warning: #e5a64a;
-  --color-warning-soft: #33260f;
-  --color-danger: #f08a80;
-  --color-danger-soft: #3a1a17;
-  --color-info: #8db3dc;
-  --color-info-soft: #16253a;
-  --color-sale: #f08a80;
-  --color-rating: #e8e7e2;
-  --shadow-overlay: 0 10px 28px rgba(0, 0, 0, 0.5);
-  color-scheme: dark;
+/* Dark mode is for screens only, so a dark page still prints in the light colours. */
+@media screen {
+  [data-theme='dieter'][data-mode='dark'] {
+    --color-bg: #1b1b1a;
+    --color-surface: #252524;
+    --color-surface-sunken: #121211;
+    --color-surface-raised: #2d2d2b;
+    --color-inverse: #e5e4df;
+    --color-inverse-hover: #ffffff;
+    --color-on-inverse: #1b1b1a;
+    --color-scrim: rgba(0, 0, 0, 0.6);
+    --color-text: #e8e7e2;
+    --color-text-muted: #a2a19b;
+    --color-line: #3a3a37;
+    --color-line-strong: #e8e7e2;
+    --color-focus: #e8e7e2;
+    --color-accent: #4fb97f;
+    --color-accent-hover: #66c993;
+    --color-on-accent: #0f1a14;
+    --color-accent-text: #4fb97f;
+    --color-accent-soft: #1c3326;
+    --color-success: #7cc68f;
+    --color-success-soft: #17301f;
+    --color-warning: #e5a64a;
+    --color-warning-soft: #33260f;
+    --color-danger: #f08a80;
+    --color-danger-soft: #3a1a17;
+    --color-info: #8db3dc;
+    --color-info-soft: #16253a;
+    --color-sale: #f08a80;
+    --color-rating: #e8e7e2;
+    --color-chart-1: #4fb97f;
+    --color-chart-2: #4fc9fe;
+    --color-chart-3: #c06932;
+    --color-chart-4: #f997c6;
+    --color-chart-5: #7d82d9;
+    --color-chart-muted: #8a8983;
+    --color-chart-grid: #353532;
+    --shadow-overlay: 0 10px 28px rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
 }

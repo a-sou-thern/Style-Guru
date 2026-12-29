@@ -1,0 +1,411 @@
+/* Charts: line and bar charts, sparklines and progress rings. The Angular components in angular/charts
+   write this markup; docs/charts.md says which chart to use. Sizes: chart-s, chart-m, chart-l.
+   <figure class="chart chart-m">
+     <figcaption class="chart-head"><div class="chart-titles"><h3 class="chart-title">Visitors</h3>
+       <p class="chart-note">Thousands a month</p></div></figcaption>
+     <ul class="chart-legend" role="list"><li><span class="chart-key chart-key-line chart-c1"></span>2026</li></ul>
+     <div class="chart-plot"><svg class="chart-svg">…</svg></div>
+   </figure>
+   Colours: chart-c1 to chart-c5 for series, chart-c0 for the grey one you compare against.
+   Sparkline: <span class="sparkline sparkline-m"><svg viewBox="0 0 100 100" preserveAspectRatio="none">
+     <path class="sparkline-line" d="…" /></svg></span>
+   Ring: <div class="ring ring-m"><div class="ring-dial" role="progressbar" aria-label="…">
+     <svg viewBox="0 0 100 100"><circle class="ring-track" cx="50" cy="50" r="44" />
+     <circle class="ring-fill" cx="50" cy="50" r="44" pathLength="100" style="stroke-dasharray: 72 100" /></svg>
+     <span class="ring-value">72%</span></div><div class="ring-text"><p class="ring-label">Goal</p></div></div> */
+
+.chart-c0 {
+  --chart-color: var(--color-chart-muted);
+}
+.chart-c1 {
+  --chart-color: var(--color-chart-1);
+}
+.chart-c2 {
+  --chart-color: var(--color-chart-2);
+}
+.chart-c3 {
+  --chart-color: var(--color-chart-3);
+}
+.chart-c4 {
+  --chart-color: var(--color-chart-4);
+}
+.chart-c5 {
+  --chart-color: var(--color-chart-5);
+}
+
+sg-line-chart,
+sg-bar-chart,
+sg-data-table {
+  display: block;
+  min-width: 0;
+}
+
+/* ---------- the frame ---------- */
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+}
+.chart-s {
+  --chart-height: var(--chart-s);
+}
+.chart-m {
+  --chart-height: var(--chart-m);
+}
+.chart-l {
+  --chart-height: var(--chart-l);
+}
+.chart-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.chart-titles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.chart-title {
+  font-family: var(--font-text);
+  font-size: var(--text-body);
+  font-weight: var(--weight-strong);
+  letter-spacing: 0;
+  line-height: var(--leading-tight);
+}
+.chart-l .chart-title {
+  font-size: var(--text-large);
+}
+.chart-note {
+  font-size: var(--text-small);
+  color: var(--color-text-muted);
+}
+/* The button is taller than the title, so it hangs into the panel's own padding. */
+.chart-toggle {
+  flex: none;
+  margin: calc(var(--space-2) * -1);
+}
+.chart-empty {
+  display: grid;
+  place-items: center;
+  min-height: var(--chart-height);
+  max-width: none;
+  border: var(--border-width) dashed var(--color-line);
+  border-radius: var(--radius-surface);
+  color: var(--color-text-muted);
+}
+.chart[aria-busy='true'] > :not(.chart-head) {
+  opacity: 0.5;
+  transition: opacity var(--duration-medium) var(--ease);
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  font-size: var(--text-small);
+}
+.chart-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.chart-key {
+  flex: none;
+  width: var(--space-3);
+  height: var(--border-width-strong);
+  background: var(--chart-color);
+  print-color-adjust: exact;
+}
+.chart-key-bar {
+  width: var(--space-2);
+  height: var(--space-2);
+}
+.chart-ref-key {
+  height: 0;
+  border-top: var(--border-width-strong) dashed var(--color-text-muted);
+  background: none;
+}
+
+/* ---------- the drawing ---------- */
+.chart-plot {
+  position: relative;
+  height: var(--chart-height);
+  cursor: crosshair;
+  /* A finger can still scroll the page up and down from here. */
+  touch-action: pan-y;
+}
+.chart-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.chart-bars {
+  overflow: hidden;
+}
+.chart-text {
+  fill: var(--color-text-muted);
+  font-family: var(--font-numeric);
+  font-size: var(--text-caption);
+  font-variant-numeric: tabular-nums;
+}
+.chart-name,
+.chart-value {
+  fill: var(--color-text);
+}
+/* Text that crosses lines gets a thin edge in the background colour. */
+.chart-halo {
+  paint-order: stroke;
+  stroke: var(--chart-bg, var(--color-bg));
+  stroke-width: var(--space-1);
+  stroke-linejoin: round;
+}
+.chart-grid {
+  stroke: var(--color-chart-grid);
+  stroke-width: var(--border-width);
+}
+.chart-axis,
+.chart-cross {
+  stroke: var(--color-text-muted);
+  stroke-width: var(--border-width);
+}
+.chart-ref {
+  stroke: var(--color-text-muted);
+  stroke-width: calc(var(--border-width) * 1.5);
+  stroke-dasharray: 6 4;
+}
+.chart-line {
+  fill: none;
+  stroke: var(--chart-color);
+  stroke-width: var(--border-width-strong);
+  stroke-linecap: var(--icon-cap);
+  stroke-linejoin: round;
+  animation: sg-chart-draw calc(var(--duration-slow) * 2) var(--ease);
+}
+.chart-area {
+  fill: var(--chart-color);
+  opacity: 0.1;
+}
+.chart-dot {
+  fill: var(--chart-color);
+  stroke: var(--chart-bg, var(--color-bg));
+  stroke-width: var(--border-width-strong);
+}
+.chart-bar {
+  fill: var(--chart-color);
+  rx: var(--radius-control);
+  transition: fill var(--duration-fast) var(--ease);
+}
+.chart-bar.is-square {
+  rx: 0;
+}
+.chart-band {
+  fill: var(--color-chart-grid);
+  opacity: 0.5;
+}
+.chart-grow-up {
+  transform-origin: 0 100%;
+  animation: sg-chart-grow-y var(--duration-slow) var(--ease);
+}
+.chart-grow-down {
+  transform-origin: 0 0;
+  animation: sg-chart-grow-y var(--duration-slow) var(--ease);
+}
+.chart-grow-right {
+  transform-origin: 0 0;
+  animation: sg-chart-grow-x var(--duration-slow) var(--ease);
+}
+.chart-grow-left {
+  transform-origin: 100% 0;
+  animation: sg-chart-grow-x var(--duration-slow) var(--ease);
+}
+@keyframes sg-chart-draw {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes sg-chart-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes sg-chart-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ---------- the tooltip ---------- */
+.chart-tooltip {
+  position: absolute;
+  z-index: 1;
+  width: max-content;
+  max-width: calc(50% - var(--space-2));
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  box-shadow: var(--shadow-overlay);
+  font-size: var(--text-small);
+  line-height: var(--leading-body);
+  pointer-events: none;
+  transform: translate(var(--space-2), 0);
+}
+.chart-tooltip.is-left {
+  transform: translate(calc(-100% - var(--space-2)), 0);
+}
+.chart-tooltip.is-up {
+  transform: translate(var(--space-2), -100%);
+}
+.chart-tooltip.is-left.is-up {
+  transform: translate(calc(-100% - var(--space-2)), -100%);
+}
+.chart-tooltip-title {
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+}
+.chart-tooltip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-2);
+}
+.chart-tooltip-row b {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- sparkline ---------- */
+.sparkline {
+  position: relative;
+  display: block;
+  height: var(--space-5);
+  /* Room for the end dot, which sits half outside the line. */
+  margin-block: var(--space-1);
+  margin-right: var(--space-1);
+}
+.sparkline-s {
+  height: var(--space-4);
+}
+.sparkline-l {
+  height: var(--space-6);
+}
+.sparkline svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sparkline-line {
+  fill: none;
+  stroke: var(--color-chart-muted);
+  stroke-width: var(--border-width-strong);
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.sparkline-dot {
+  position: absolute;
+  left: 100%;
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-round);
+  background: var(--color-chart-1);
+  transform: translate(-50%, -50%);
+  print-color-adjust: exact;
+}
+
+/* ---------- progress ring ---------- */
+.ring {
+  --ring-size: var(--space-7);
+  --ring-width: 8;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+.ring-s {
+  --ring-size: var(--control-l);
+  --ring-width: 10;
+  flex-direction: row;
+  gap: var(--space-3);
+  text-align: left;
+}
+.ring-l {
+  --ring-size: var(--chart-s);
+  --ring-width: 7;
+}
+.ring-dial {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--ring-size);
+  height: var(--ring-size);
+}
+.ring-dial svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ring-track,
+.ring-fill {
+  fill: none;
+  stroke: var(--color-chart-grid);
+  stroke-width: var(--ring-width);
+}
+.ring-fill {
+  stroke: var(--color-chart-1);
+  /* Starts at twelve o'clock. */
+  transform: rotate(-90deg);
+  transform-origin: center;
+  transition: stroke-dasharray var(--duration-slow) var(--ease);
+  animation: sg-ring-fill calc(var(--duration-slow) * 2) var(--ease);
+}
+@keyframes sg-ring-fill {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}
+.ring-target {
+  stroke: var(--color-text);
+  stroke-width: 2;
+}
+.ring-value {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: var(--text-large);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-tight);
+}
+.ring-s .ring-value {
+  font-size: var(--text-caption);
+}
+.ring-l .ring-value {
+  font-size: var(--text-title);
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-display);
+}
+.ring-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.ring-label {
+  font-size: var(--text-small);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-tight);
+}
+.ring-note {
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+}

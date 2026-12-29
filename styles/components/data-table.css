@@ -1,0 +1,124 @@
+/* Data table: exact numbers, with sorting, a total row and headings that stay put. It builds on .table.
+   Sizes: data-table-s, data-table-m, data-table-l.
+   <div class="data-table data-table-m"><div class="data-table-scroll is-capped">
+     <table class="table"><caption>Channels</caption><thead><tr><th scope="col" aria-sort="descending">
+       <button class="data-table-sort">Visits <svg class="icon">chevron-down</svg></button></th></tr></thead>
+       <tbody>…</tbody><tfoot>…</tfoot></table></div></div> */
+.data-table {
+  --cell: var(--space-2);
+}
+.data-table-s {
+  --cell: var(--space-1);
+}
+.data-table-l {
+  --cell: var(--space-3);
+}
+.data-table-scroll {
+  overflow-x: auto;
+}
+.data-table-scroll.is-capped {
+  max-height: var(--chart-l);
+  overflow-y: auto;
+}
+.data-table caption:not(.sr-only) {
+  padding-bottom: var(--space-2);
+  text-align: left;
+  font-size: var(--text-body);
+  font-weight: var(--weight-strong);
+}
+.data-table .table th,
+.data-table .table td {
+  padding-block: var(--cell);
+  vertical-align: middle;
+}
+.data-table .table th:last-child,
+.data-table .table td:last-child {
+  padding-right: 0;
+}
+.data-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--chart-bg, var(--color-bg));
+  font-family: var(--font-text);
+  white-space: nowrap;
+}
+.data-table tbody th,
+.data-table tfoot th {
+  font-size: inherit;
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-text);
+}
+.data-table tfoot th,
+.data-table tfoot td {
+  border-top: var(--border-width) solid var(--color-line-strong);
+  border-bottom: 0;
+  font-weight: var(--weight-strong);
+}
+.data-table td.numeric {
+  white-space: nowrap;
+}
+.data-table tbody tr {
+  transition: background-color var(--duration-fast) var(--ease);
+}
+.data-table tbody tr:hover {
+  background: var(--color-surface-sunken);
+}
+.data-table .sparkline {
+  min-width: var(--space-7);
+}
+.data-table-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--space-4);
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+/* Over numbers the arrow goes on the left, so the heading ends where the numbers do. */
+.data-table .numeric .data-table-sort {
+  flex-direction: row-reverse;
+}
+.data-table-sort .icon {
+  width: var(--space-3);
+  height: var(--space-3);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease);
+}
+.data-table-sort:hover {
+  color: var(--color-text);
+}
+.data-table-sort:hover .icon,
+.data-table-sort:focus-visible .icon {
+  opacity: 0.5;
+}
+.data-table-sort:active {
+  transform: scale(var(--press-scale));
+}
+/* The focus ring sits inside, because the scrolling box would cut it off. */
+.data-table-sort:focus-visible {
+  outline-offset: calc(var(--border-width-strong) * -1);
+}
+[aria-sort='ascending'] .data-table-sort,
+[aria-sort='descending'] .data-table-sort {
+  color: var(--color-text);
+}
+[aria-sort='ascending'] .data-table-sort .icon,
+[aria-sort='descending'] .data-table-sort .icon {
+  opacity: 1;
+}
+/* On a touch screen there is no hover to reveal the arrows. */
+@media (hover: none) {
+  .data-table-sort {
+    min-height: var(--control-m);
+  }
+  .data-table-sort .icon {
+    opacity: 0.5;
+  }
+}

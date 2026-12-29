@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, ElementRef, inject } from '@angular
 import { DomSanitizer, type SafeHtml } from '@angular/platform-browser';
 import { EXAMPLES, type Example } from '../data/examples';
 import { Cart } from '../shared/cart';
+import { ChartDemo } from '../shared/chart-demo';
 import { Icon } from '../shared/icon';
 
 const GROUPS = [
@@ -12,12 +13,13 @@ const GROUPS = [
   { name: 'Feedback', note: 'Alerts, badges and progress.' },
   { name: 'Overlays', note: 'Drawers, dialogs and tooltips.' },
   { name: 'Content', note: 'Words, pictures and tables.' },
+  { name: 'Charts', note: 'Metrics, charts and data tables, as Angular components.' },
 ] as const;
 
 @Component({
   selector: 'sg-components',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Icon],
+  imports: [ChartDemo, Icon],
   host: { '(click)': 'onClick($event)', '(submit)': '$event.preventDefault()' },
   template: `
     <div class="container section">
@@ -34,8 +36,8 @@ const GROUPS = [
           <header class="stack">
             <h1>Components</h1>
             <p class="lead">
-              Plain HTML and Style-Guru classes. What you see is the code below it, so you can copy
-              it into any site.
+              Plain HTML and Style-Guru classes, and Angular components for charts. What you see is
+              the code below it, so you can copy it into any site.
             </p>
           </header>
           @for (g of groups; track g.name; let n = $index) {
@@ -53,9 +55,13 @@ const GROUPS = [
                     <h3>{{ e.name }}</h3>
                     <p class="muted small">{{ e.note }}</p>
                   </div>
-                  <div class="example-demo" [innerHTML]="html[e.id]"></div>
+                  @if (e.demo) {
+                    <div class="example-demo"><sg-chart-demo [name]="e.demo" /></div>
+                  } @else {
+                    <div class="example-demo" [innerHTML]="html[e.id]"></div>
+                  }
                   <details class="example-code">
-                    <summary class="label">HTML</summary>
+                    <summary class="label">{{ e.demo ? 'Angular' : 'HTML' }}</summary>
                     <div class="code">
                       <button
                         class="button button-s button-outline code-copy"

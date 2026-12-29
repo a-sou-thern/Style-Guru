@@ -70,15 +70,17 @@ import { PRODUCTS, money } from '../data/products';
       <ul class="features" role="list">
         <li>
           <sg-icon name="grid" />
-          <b>76 tokens</b>
+          <b>86 tokens</b>
           <span class="muted small"
             >Colour, spacing, type, shape and motion. One list for every theme.</span
           >
         </li>
         <li>
           <sg-icon name="tag" />
-          <b>40 components</b>
-          <span class="muted small">Plain CSS classes, so any Angular site can use them.</span>
+          <b>48 components</b>
+          <span class="muted small"
+            >Plain CSS classes, and Angular charts, for any Angular site.</span
+          >
         </li>
         <li>
           <sg-icon name="check" />

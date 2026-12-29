@@ -6,6 +6,8 @@ const pages = [
   '/',
   '/foundations',
   '/components',
+  '/dashboard',
+  '/report',
   '/shop',
   '/shop/products',
   '/shop/products/wool-overshirt',

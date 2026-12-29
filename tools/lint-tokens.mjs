@@ -38,7 +38,12 @@ for (let i = 0; i < args.length; i++) {
   else paths.push(args[i]);
 }
 if (self) {
-  paths.push(join(root, 'styles/base'), join(root, 'styles/components'), join(root, 'src'));
+  paths.push(
+    join(root, 'styles/base'),
+    join(root, 'styles/components'),
+    join(root, 'src'),
+    join(root, 'angular'),
+  );
   themesDir = join(root, 'styles/themes');
 } else if (paths.length === 0) {
   paths.push('src');

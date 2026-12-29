@@ -84,6 +84,9 @@ const ICONS = [
   'image',
   'play',
   'zoom-in',
+  'chart',
+  'table',
+  'printer',
 ];
 
 @Component({

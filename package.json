@@ -5,6 +5,7 @@
   "license": "MIT",
   "repository": "github:a-sou-thern/Style-Guru",
   "files": [
+    "angular/",
     "styles/",
     "docs/",
     "tools/lint-tokens.mjs"
@@ -20,7 +21,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "lint": "eslint .",
-    "lint:tokens": "node tools/lint-tokens.mjs --self",
+    "lint:tokens": "node tools/lint-tokens.mjs --self && node tools/check-chart-colours.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:e2e": "playwright test"

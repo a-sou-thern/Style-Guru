@@ -156,6 +156,7 @@ export class SiteHeader {
     { path: '/', label: 'Overview', exact: true },
     { path: '/foundations', label: 'Foundations', exact: false },
     { path: '/components', label: 'Components', exact: false },
+    { path: '/dashboard', label: 'Example dashboard', exact: false },
     { path: '/shop', label: 'Example shop', exact: false },
   ];
 

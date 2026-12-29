@@ -3,12 +3,19 @@
  * Components page shows it live and prints the same HTML to copy. Interactive bits use data-demo
  * attributes, which the page wires up for the demo; a real site does that in its own components.
  */
+export type ChartDemoName =
+  'metric' | 'sparkline' | 'line' | 'line-several' | 'bar' | 'bar-across' | 'ring' | 'data-table';
+
 export interface Example {
   id: string;
   name: string;
-  group: 'Actions' | 'Forms' | 'Shop' | 'Navigation' | 'Feedback' | 'Overlays' | 'Content';
+  group:
+    'Actions' | 'Forms' | 'Shop' | 'Navigation' | 'Feedback' | 'Overlays' | 'Content' | 'Charts';
   note: string;
+  /** The code to copy: HTML, or an Angular template for an example that has a demo. */
   html: string;
+  /** Shown by the ChartDemo component instead of as plain HTML. */
+  demo?: ChartDemoName;
 }
 
 const i = (name: string, extra = '') =>
@@ -590,5 +597,105 @@ export const EXAMPLES: Example[] = [
     <tr><td>#40211</td><td>19 Dec</td><td><span class="stock stock-low"><span class="dot"></span>On its way</span></td><td class="numeric">£96.00</td></tr>
   </tbody>
 </table>`,
+  },
+
+  // ---------- Charts: Angular components from angular/charts (see docs/charts.md) ----------
+  {
+    id: 'metric',
+    name: 'Metric tile',
+    group: 'Charts',
+    demo: 'metric',
+    note: 'One number, how it changed and its trend. A word says whether the change is good, not only the colour.',
+    html: `<div class="metrics">
+  <sg-metric size="s" label="Open requests" [value]="37" [change]="0" since="last week" />
+  <sg-metric label="Visitors" [value]="48210" [change]="12.4" since="last month" [trend]="visitors" />
+  <sg-metric label="Reply time" [value]="3.2" [format]="{ style: 'unit', unit: 'hour' }"
+    [change]="6.7" goodWhen="down" since="last month" [trend]="hours" />
+</div>`,
+  },
+  {
+    id: 'line-chart',
+    name: 'Line chart',
+    group: 'Charts',
+    demo: 'line',
+    note: 'Change over time. Point, tap, or tab to it and use the arrow keys to read each value. The button swaps it for a table.',
+    html: `<sg-line-chart heading="Visitors are ahead of last year" note="Visitors a month"
+  labelName="Month" [labels]="months" [reference]="{ name: 'Target', value: 40000 }"
+  [series]="[
+    { name: 'This year', values: thisYear },
+    { name: 'Last year', values: lastYear, compare: true }
+  ]" />`,
+  },
+  {
+    id: 'line-chart-sizes',
+    name: 'Line chart, comparing several',
+    group: 'Charts',
+    demo: 'line-several',
+    note: 'Up to five series, in colours that stay apart for colour-blind readers. This one is small: size="s".',
+    html: `<sg-line-chart size="s" heading="Visitors by channel" note="Thousands a month" labelName="Month"
+  [labels]="months"
+  [series]="[
+    { name: 'Search', values: search },
+    { name: 'Direct', values: direct },
+    { name: 'Email', values: email }
+  ]" />`,
+  },
+  {
+    id: 'bar-chart',
+    name: 'Bar chart',
+    group: 'Charts',
+    demo: 'bar',
+    note: 'Compares amounts. Stack the bars to show parts of a total. The scale always starts at zero.',
+    html: `<sg-bar-chart stacked heading="Requests by outcome" note="Requests a month" labelName="Month"
+  [labels]="months"
+  [series]="[
+    { name: 'Solved first time', values: solved },
+    { name: 'Needed a follow-up', values: followUp }
+  ]" />`,
+  },
+  {
+    id: 'bar-chart-across',
+    name: 'Bar chart, on its side',
+    group: 'Charts',
+    demo: 'bar-across',
+    note: 'For rankings and long names. Pick out one bar and the rest go grey.',
+    html: `<sg-bar-chart across values size="s" highlight="Email" heading="Email brings the most sign-ups"
+  note="Sign-ups this month" labelName="Channel"
+  [labels]="['Email', 'Search', 'Direct', 'Social', 'Partner sites']"
+  [series]="[{ name: 'Sign-ups', values: [412, 365, 240, 118, 64] }]" />`,
+  },
+  {
+    id: 'progress-ring',
+    name: 'Progress ring',
+    group: 'Charts',
+    demo: 'ring',
+    note: 'How much of one goal is done. The small mark is the target.',
+    html: `<sg-progress-ring size="s" label="Profile" note="4 of 5 steps" [value]="4" [max]="5" />
+<sg-progress-ring label="Storage" note="18 of 25 GB" [value]="18" [max]="25" />
+<sg-progress-ring size="l" label="Yearly goal" note="Target by now: 75%" [value]="68" [target]="75" />`,
+  },
+  {
+    id: 'sparkline',
+    name: 'Sparkline',
+    group: 'Charts',
+    demo: 'sparkline',
+    note: 'The shape of a trend, with no axes. Always next to the number it explains.',
+    html: `<sg-sparkline size="s" [values]="visitors" label="Rising over twelve months" />
+<sg-sparkline [values]="visitors" label="Rising over twelve months" />
+<sg-sparkline size="l" [values]="visitors" label="Rising over twelve months" />`,
+  },
+  {
+    id: 'data-table',
+    name: 'Data table',
+    group: 'Charts',
+    demo: 'data-table',
+    note: 'Exact numbers. Press a heading to sort. The total stays last, and the headings stay put when the rows scroll.',
+    html: `<sg-data-table sortable caption="Channels this month" [rows]="rows" [total]="total"
+  [columns]="[
+    { key: 'channel', label: 'Channel' },
+    { key: 'visits', label: 'Visits', kind: 'number' },
+    { key: 'change', label: 'On last month', kind: 'change' },
+    { key: 'trend', label: 'Twelve months', kind: 'trend' }
+  ]" />`,
   },
 ];
