@@ -36,6 +36,9 @@ main:focus {
 }
 
 /* Overview: the same card in each theme. */
+.overview-head {
+  margin-bottom: var(--space-5);
+}
 .compare {
   display: grid;
   gap: var(--space-4);
@@ -201,10 +204,6 @@ fieldset.plain > legend {
   padding: 0;
   list-style: none;
 }
-/* Fewer, larger previews. */
-.previews-l {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-}
 .preview-card {
   position: relative;
   display: flex;
@@ -253,6 +252,17 @@ fieldset.plain > legend {
   transform: scale(0.5);
   transform-origin: 0 0;
 }
+/* One preview as wide as the page, at its real size. */
+@media (min-width: 760px) {
+  .preview-wide {
+    aspect-ratio: 2 / 1;
+  }
+  .preview-wide .preview-inner {
+    width: 100%;
+    height: 100%;
+    transform: none;
+  }
+}
 /* Columns follow the screen, not the preview, so in here they stack. */
 .preview-inner .split {
   grid-template-columns: minmax(0, 1fr);
@@ -260,10 +270,6 @@ fieldset.plain > legend {
 }
 .preview-inner > .button {
   justify-self: start;
-}
-.previews-title,
-.example-head h2 {
-  font-size: var(--text-large);
 }
 .plain-link {
   color: inherit;
@@ -273,20 +279,10 @@ fieldset.plain > legend {
   text-decoration: underline;
 }
 
-/* Components */
-.example {
-  display: flex;
-  flex-direction: column;
+/* One example: a numbered heading, then a box with the example and its code. */
+.example-box {
   border: var(--border-width) solid var(--color-line);
   border-radius: var(--radius-surface);
-  scroll-margin-top: calc(var(--header-h) + var(--space-4));
-}
-.example-head {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--space-3) var(--space-4);
-  border-bottom: var(--border-width) solid var(--color-line);
 }
 .example-demo {
   padding: var(--space-5) var(--space-4);

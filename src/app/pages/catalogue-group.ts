@@ -41,29 +41,34 @@ import { Icon } from '../shared/icon';
             <p class="lead">{{ open().note }}</p>
           </header>
           @for (e of open().items; track e.id) {
-            <article class="example" [id]="e.id">
-              <div class="example-head">
-                <h2>{{ e.name }}</h2>
-                <p class="muted small">{{ e.note }}</p>
-              </div>
-              @if (e.demo) {
-                <div class="example-demo"><sg-chart-demo [name]="e.demo" /></div>
-              } @else {
-                <div class="example-demo" [innerHTML]="html[e.id]"></div>
-              }
-              <details class="example-code">
-                <summary class="label">{{ e.demo ? 'Angular' : 'HTML' }}</summary>
-                <div class="code">
-                  <button
-                    class="button button-s button-outline code-copy"
-                    type="button"
-                    [attr.data-copy]="e.id"
-                  >
-                    <sg-icon name="copy" extra="icon-lead" /><span>Copy</span>
-                  </button>
-                  <pre><code>{{ e.html }}</code></pre>
+            <article class="example stack-loose stack" [id]="e.id">
+              <header class="section-header">
+                <span class="section-marker" aria-hidden="true">{{ $index + 1 }}</span>
+                <div class="section-header-text">
+                  <h2 class="section-title">{{ e.name }}</h2>
+                  <p class="section-subtitle">{{ e.note }}</p>
                 </div>
-              </details>
+              </header>
+              <div class="example-box">
+                @if (e.demo) {
+                  <div class="example-demo"><sg-chart-demo [name]="e.demo" /></div>
+                } @else {
+                  <div class="example-demo" [innerHTML]="html[e.id]"></div>
+                }
+                <details class="example-code">
+                  <summary class="label">{{ e.demo ? 'Angular' : 'HTML' }}</summary>
+                  <div class="code">
+                    <button
+                      class="button button-s button-outline code-copy"
+                      type="button"
+                      [attr.data-copy]="e.id"
+                    >
+                      <sg-icon name="copy" extra="icon-lead" /><span>Copy</span>
+                    </button>
+                    <pre><code>{{ e.html }}</code></pre>
+                  </div>
+                </details>
+              </div>
             </article>
           }
           <nav class="prev-next" aria-label="More groups">

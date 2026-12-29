@@ -20,7 +20,7 @@ import { PRODUCTS, money } from '../data/products';
         </p>
         <div class="button-row">
           <a class="button button-accent" routerLink="/interface">
-            See the components <sg-icon name="arrow-right" extra="icon-trail" />
+            See the interface parts <sg-icon name="arrow-right" extra="icon-trail" />
           </a>
           <a class="button button-outline" routerLink="/shop">Open the example shop</a>
         </div>
@@ -31,9 +31,9 @@ import { PRODUCTS, money } from '../data/products';
     </section>
 
     <section class="section container">
-      <div class="section-head">
-        <h2>Side by side</h2>
-        <p class="muted">The same markup, in each theme.</p>
+      <div class="section-header-text overview-head">
+        <h2 class="section-title">Side by side</h2>
+        <p class="section-subtitle">The same markup, in each theme.</p>
       </div>
       <div class="compare">
         @for (t of themes; track t.id) {

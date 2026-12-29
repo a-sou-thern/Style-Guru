@@ -149,3 +149,28 @@ test('a drawer and a dialog open and close', async ({ page }) => {
     await expect(page.getByRole('dialog', { name })).toBeHidden();
   }
 });
+
+test('every section uses the same numbered headings', async ({ page }) => {
+  const seen = new Set<string>();
+  for (const path of ['foundations', 'interface', 'interface/forms', 'charts/trends', 'examples']) {
+    await page.goto(`/${path}?theme=market&mode=light`);
+    const headings = page.locator('main .stack-loose > .stack-loose > .section-header');
+    const markers = await headings.locator('.section-marker').allTextContents();
+    expect(markers).toEqual(markers.map((_, i) => String(i + 1)));
+    const title = headings.first().locator('.section-title');
+    seen.add(await title.evaluate((e) => getComputedStyle(e).font));
+  }
+  expect(seen.size).toBe(1);
+});
+
+test('a Foundations link stops clear of the header', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'the side list is for wide screens');
+  await page.goto('/foundations?theme=market&mode=light');
+  await page.getByRole('link', { name: 'Motion', exact: true }).click();
+  await expect(page).toHaveURL(/\/foundations.*#motion$/);
+  const header = await page.locator('.site-header').boundingBox();
+  await expect
+    .poll(async () => (await page.locator('#motion').boundingBox())!.y)
+    .toBeGreaterThanOrEqual(header!.height);
+  await expect(page.locator('#motion')).toBeInViewport();
+});

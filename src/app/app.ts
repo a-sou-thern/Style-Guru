@@ -36,9 +36,8 @@ export class App {
     // Links to a part of a page stop clear of the header, which stays at the top.
     const doc = inject(DOCUMENT);
     inject(ViewportScroller).setOffset(() => {
-      const target = doc.querySelector('.example');
-      const margin = target ? parseFloat(getComputedStyle(target).scrollMarginTop) : 0;
-      return [0, margin];
+      const top = parseFloat(getComputedStyle(doc.documentElement).scrollPaddingTop);
+      return [0, top || 0];
     });
   }
 

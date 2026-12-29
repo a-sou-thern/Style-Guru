@@ -21,12 +21,15 @@ import { ChartDemo } from '../shared/chart-demo';
             <p class="lead">{{ catalogue().lead }}</p>
           </header>
           @for (g of catalogue().groups; track g.slug) {
-            <section class="stack" [attr.aria-labelledby]="'group-' + g.slug">
-              <header>
-                <h2 class="previews-title" [id]="'group-' + g.slug">
-                  <a class="plain-link" [routerLink]="['/', page(), g.slug]">{{ g.name }}</a>
-                </h2>
-                <p class="muted small">{{ g.note }}</p>
+            <section class="stack-loose stack" [attr.aria-labelledby]="'group-' + g.slug">
+              <header class="section-header">
+                <span class="section-marker" aria-hidden="true">{{ $index + 1 }}</span>
+                <div class="section-header-text">
+                  <h2 class="section-title" [id]="'group-' + g.slug">
+                    <a class="plain-link" [routerLink]="['/', page(), g.slug]">{{ g.name }}</a>
+                  </h2>
+                  <p class="section-subtitle">{{ g.note }}</p>
+                </div>
               </header>
               <ul class="previews" role="list">
                 @for (e of g.items; track e.id) {

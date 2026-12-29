@@ -21,6 +21,7 @@ import {
   VISITORS_BEFORE,
   sum,
 } from '../data/metrics';
+import { RouterLink } from '@angular/router';
 import { Icon } from '../shared/icon';
 
 const HOURS: NumberFormat = {
@@ -35,13 +36,19 @@ const PERCENT: NumberFormat = { style: 'unit', unit: 'percent' };
 @Component({
   selector: 'sg-report',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [BarChart, DataTable, Icon, LineChart, Metric],
+  imports: [BarChart, DataTable, Icon, LineChart, Metric, RouterLink],
   template: `
     <div class="container section">
       <article class="report">
         <header class="report-head">
-          <div class="stack-tight stack">
-            <p class="label muted">Monthly report</p>
+          <div class="stack">
+            <nav class="breadcrumb no-print" aria-label="Breadcrumb">
+              <ol>
+                <li><a routerLink="/examples">Examples</a></li>
+                <li><a aria-current="page">Monthly report</a></li>
+              </ol>
+            </nav>
+            <p class="label muted print-only">Monthly report</p>
             <h1>December 2026</h1>
             <p class="lead">The busiest month so far. Replies slowed a little as requests grew.</p>
           </div>
