@@ -1,21 +1,44 @@
-/* Showcase-only styles: the theme bar and the specimen layouts on Foundations and Components.
+/* Showcase-only styles: the theme picker and the specimen layouts on Foundations and Components.
    Shop pages use only the kit (styles/). The same token lint applies here. */
 
 main {
   display: block;
   min-height: 60vh;
 }
+/* Takes the focus from the skip link only. */
+main:focus {
+  outline: none;
+}
 
-.theme-bar {
+.theme-picker {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-end;
-  gap: var(--space-2) var(--space-3);
-  padding-block: var(--space-2);
+  gap: var(--space-2);
+}
+.theme-picker .select {
+  width: auto;
+}
+/* On phones the theme moves into the menu. */
+@media (max-width: 759px) {
+  .site-header-actions .theme-picker {
+    display: none;
+  }
+}
+
+/* Six links and the shop's icons are a close fit just before the menu turns into a drawer. */
+@media (min-width: 1000px) and (max-width: 1099px) {
+  .site-header :is(.site-header-inner, .nav) {
+    gap: var(--space-3);
+  }
+  .site-header .site-header-actions {
+    gap: var(--space-1);
+  }
 }
 
 /* Overview: the same card in each theme. */
+.overview-head {
+  margin-bottom: var(--space-5);
+}
 .compare {
   display: grid;
   gap: var(--space-4);
@@ -53,19 +76,18 @@ fieldset.plain > legend {
   padding: 0;
 }
 
-/* Foundations */
-.toc .nav-link {
-  align-self: flex-start;
-  padding-block: var(--space-1);
-}
-.toc .label:not(:first-child) {
-  margin-top: var(--space-3);
+/* The list beside each section's pages. Small screens use the links in the page. */
+.toc {
+  max-height: calc(100vh - var(--header-h) - var(--space-5));
+  overflow-y: auto;
 }
 @media (max-width: 999px) {
   .toc {
     display: none;
   }
 }
+
+/* Foundations */
 .token-swatch {
   display: flex;
   flex-direction: column;
@@ -173,20 +195,94 @@ fieldset.plain > legend {
   color: var(--color-text-muted);
 }
 
-/* Components */
-.example {
-  display: flex;
-  flex-direction: column;
-  border: var(--border-width) solid var(--color-line);
-  border-radius: var(--radius-surface);
-  scroll-margin-top: calc(var(--header-h) + var(--space-4));
+/* A gallery of small live previews. The name is a link that covers the whole card. */
+.previews {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(calc(50% - var(--space-2)), 15rem), 1fr));
+  gap: var(--space-4) var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.example-head {
+.preview-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  padding: var(--space-3) var(--space-4);
-  border-bottom: var(--border-width) solid var(--color-line);
+}
+.preview-card > a {
+  font-size: var(--text-small);
+  font-weight: var(--weight-strong);
+  text-decoration: none;
+}
+.preview-card > a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.preview-card:hover > a {
+  text-decoration: underline;
+}
+.preview {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  margin-bottom: var(--space-1);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-surface);
+  transition: border-color var(--duration-fast) var(--ease);
+}
+.preview-card:hover .preview,
+.preview-card:focus-within .preview {
+  border-color: var(--color-line-strong);
+}
+.preview-card:active .preview {
+  background: var(--color-surface-sunken);
+}
+/* Drawn at twice the size, then halved. */
+.preview-inner {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: safe center;
+  width: 200%;
+  height: 200%;
+  padding: var(--space-4);
+  transform: scale(0.5);
+  transform-origin: 0 0;
+}
+/* One preview as wide as the page, at its real size. */
+@media (min-width: 760px) {
+  .preview-wide {
+    aspect-ratio: 2 / 1;
+  }
+  .preview-wide .preview-inner {
+    width: 100%;
+    height: 100%;
+    transform: none;
+  }
+}
+/* Columns follow the screen, not the preview, so in here they stack. */
+.preview-inner .split {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+.preview-inner > .button {
+  justify-self: start;
+}
+.plain-link {
+  color: inherit;
+  text-decoration: none;
+}
+.plain-link:hover {
+  text-decoration: underline;
+}
+
+/* One example: a numbered heading, then a box with the example and its code. */
+.example-box {
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-surface);
 }
 .example-demo {
   padding: var(--space-5) var(--space-4);

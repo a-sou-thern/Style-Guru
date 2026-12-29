@@ -36,9 +36,15 @@ import { Icon } from '../shared/icon';
   template: `
     <div class="container section stack-loose stack">
       <header class="report-head">
-        <div class="stack-tight stack">
+        <div class="stack">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a routerLink="/examples">Examples</a></li>
+              <li><a aria-current="page">Dashboard</a></li>
+            </ol>
+          </nav>
           <h1>Dashboard</h1>
-          <p class="muted">Example figures, {{ period() }} 2026</p>
+          <p class="lead">Example figures, {{ period() }} 2026</p>
         </div>
         <div class="button-row">
           <div class="segmented" role="group" aria-label="Period">

@@ -25,6 +25,7 @@
 @import './components/status-list.css';
 @import './components/card.css';
 @import './components/prev-next.css';
+@import './components/side-nav.css';
 @import './components/chart.css';
 @import './components/metric.css';
 @import './components/data-table.css';

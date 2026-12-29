@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import contract from '../../../styles/tokens.json';
 import { Theme } from '../shared/theme';
+import { RouterLink } from '@angular/router';
 import { Icon } from '../shared/icon';
 
 interface Token {
@@ -92,15 +93,23 @@ const ICONS = [
 @Component({
   selector: 'sg-foundations',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Icon],
+  imports: [Icon, RouterLink],
   template: `
     <div class="container section">
       <div class="split split-aside">
-        <nav class="sticky stack-tight stack" aria-label="On this page">
-          <p class="label muted">Foundations</p>
-          @for (s of sections; track s.id) {
-            <a class="nav-link" [href]="'/foundations#' + s.id">{{ s.label }}</a>
-          }
+        <nav class="side-nav sticky toc" aria-label="Foundations">
+          <ul class="side-nav-list" role="list">
+            <li>
+              <a class="side-nav-link" routerLink="/foundations" aria-current="page">Overview</a>
+            </li>
+            @for (s of sections; track s.id) {
+              <li>
+                <a class="side-nav-link" routerLink="/foundations" [fragment]="s.id">{{
+                  s.label
+                }}</a>
+              </li>
+            }
+          </ul>
         </nav>
         <div class="stack-loose stack">
           <header class="stack">
@@ -113,7 +122,7 @@ const ICONS = [
 
           <section class="stack-loose stack" id="colour">
             <header class="section-header">
-              <span class="section-marker">1</span>
+              <span class="section-marker" aria-hidden="true">1</span>
               <div class="section-header-text">
                 <h2 class="section-title">Colour</h2>
                 <p class="section-subtitle">Every colour is a token, filled in by the theme.</p>
@@ -138,7 +147,7 @@ const ICONS = [
 
           <section class="stack-loose stack" id="type">
             <header class="section-header">
-              <span class="section-marker">2</span>
+              <span class="section-marker" aria-hidden="true">2</span>
               <div class="section-header-text">
                 <h2 class="section-title">Type</h2>
                 <p class="section-subtitle">
@@ -168,7 +177,7 @@ const ICONS = [
 
           <section class="stack-loose stack" id="space">
             <header class="section-header">
-              <span class="section-marker">3</span>
+              <span class="section-marker" aria-hidden="true">3</span>
               <div class="section-header-text">
                 <h2 class="section-title">Spacing</h2>
                 <p class="section-subtitle">
@@ -189,7 +198,7 @@ const ICONS = [
 
           <section class="stack-loose stack" id="shape">
             <header class="section-header">
-              <span class="section-marker">4</span>
+              <span class="section-marker" aria-hidden="true">4</span>
               <div class="section-header-text">
                 <h2 class="section-title">Shape and depth</h2>
                 <p class="section-subtitle">
@@ -214,7 +223,7 @@ const ICONS = [
 
           <section class="stack-loose stack" id="motion">
             <header class="section-header">
-              <span class="section-marker">5</span>
+              <span class="section-marker" aria-hidden="true">5</span>
               <div class="section-header-text">
                 <h2 class="section-title">Motion</h2>
                 <p class="section-subtitle">
@@ -237,7 +246,7 @@ const ICONS = [
 
           <section class="stack-loose stack" id="icons">
             <header class="section-header">
-              <span class="section-marker">6</span>
+              <span class="section-marker" aria-hidden="true">6</span>
               <div class="section-header-text">
                 <h2 class="section-title">Icons</h2>
                 <p class="section-subtitle">
@@ -269,7 +278,7 @@ export class FoundationsPage {
     { id: 'colour', label: 'Colour' },
     { id: 'type', label: 'Type' },
     { id: 'space', label: 'Spacing' },
-    { id: 'shape', label: 'Shape' },
+    { id: 'shape', label: 'Shape and depth' },
     { id: 'motion', label: 'Motion' },
     { id: 'icons', label: 'Icons' },
   ];

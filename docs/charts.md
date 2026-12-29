@@ -3,7 +3,7 @@
 Small Angular components that draw SVG from your data. There is no chart library. They take their
 colours, type, corners and motion from the theme.
 
-See them live, with code to copy, on `/charts` in the showcase, and together on `/dashboard` and
+See them live, with code to copy, under `/charts` in the showcase, and together on `/dashboard` and
 `/report`.
 
 ## Use them in a site

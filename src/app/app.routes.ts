@@ -1,4 +1,6 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { type CanActivateFn, Router, Routes } from '@angular/router';
+import type { CataloguePage } from './data/catalogue';
 import { OverviewPage } from './pages/overview';
 import { FoundationsPage } from './pages/foundations';
 import { ShopHomePage } from './shop/shop-home';
@@ -7,21 +9,53 @@ import { ProductDetailPage } from './shop/product-detail';
 import { BagPage } from './shop/bag';
 import { CheckoutPage } from './shop/checkout';
 
+/** Sends old links to an example on to the page it is on now. */
+const redirect: CanActivateFn = async (route) => {
+  const router = inject(Router);
+  const { redirectFor } = await import('./data/catalogue');
+  return redirectFor(route, router);
+};
+
+/** A gallery, and a page for each of its groups. */
+const catalogue = (page: CataloguePage, title: string): Routes => [
+  {
+    path: page,
+    loadComponent: () => import('./pages/catalogue').then((m) => m.CataloguePageView),
+    canActivate: [redirect],
+    title: `${title} | Style-Guru`,
+    data: { page },
+  },
+  {
+    path: `${page}/:group`,
+    loadComponent: () => import('./pages/catalogue-group').then((m) => m.CatalogueGroupPage),
+    canActivate: [redirect],
+    title: async ({ params }) => {
+      const { groupName } = await import('./data/catalogue');
+      return `${groupName(page, params['group'])} | ${title} | Style-Guru`;
+    },
+    data: { page },
+  },
+];
+
 // The catalogue, dashboard and report load when opened, because the charts are not needed elsewhere.
 export const routes: Routes = [
   { path: '', component: OverviewPage, title: 'Style-Guru' },
   { path: 'foundations', component: FoundationsPage, title: 'Foundations | Style-Guru' },
+  ...catalogue('interface', 'Interface'),
+  ...catalogue('content', 'Content'),
+  ...catalogue('shop-components', 'Shop'),
+  ...catalogue('charts', 'Charts'),
+  // Interface was called Components.
+  ...['components', 'components/:group'].map((path) => ({
+    path,
+    children: [],
+    canActivate: [redirect],
+    data: { page: 'interface', moved: true },
+  })),
   {
-    path: 'components',
-    loadComponent: () => import('./pages/components').then((m) => m.ComponentsPage),
-    title: 'Components | Style-Guru',
-    data: { page: 'components' },
-  },
-  {
-    path: 'charts',
-    loadComponent: () => import('./pages/components').then((m) => m.ComponentsPage),
-    title: 'Charts | Style-Guru',
-    data: { page: 'charts' },
+    path: 'examples',
+    loadComponent: () => import('./pages/examples').then((m) => m.ExamplesPage),
+    title: 'Examples | Style-Guru',
   },
   {
     path: 'dashboard',

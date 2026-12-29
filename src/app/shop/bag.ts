@@ -11,7 +11,15 @@ import { ProductArt } from '../shared/product-art';
   imports: [RouterLink, Icon, ProductArt],
   template: `
     <div class="container section stack-loose stack">
-      <h1>Bag</h1>
+      <div class="stack">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a routerLink="/shop">Shop</a></li>
+            <li><a aria-current="page">Bag</a></li>
+          </ol>
+        </nav>
+        <h1>Bag</h1>
+      </div>
       @if (cart.lines().length) {
         <div class="split split-reverse">
           <ul class="cart-lines" role="list">

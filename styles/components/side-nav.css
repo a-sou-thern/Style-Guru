@@ -1,0 +1,272 @@
+/* Side navigation: links down the left of the page, in two styles. Both take the same list.
+   <div class="with-sidebar">
+     <nav class="side-nav" aria-label="Reports">
+       <ul class="side-nav-list" role="list">
+         <li><a class="side-nav-link" href="…">Overview</a></li>
+         <li><a class="side-nav-link" href="…">Reports</a>
+           <div class="side-nav-sub"><ul class="side-nav-list" role="list">
+             <li><a class="side-nav-link" href="…" aria-current="page">This year</a></li></ul></div></li>
+       </ul>
+     </nav>
+     <div>the page</div>
+   </div>
+   Put aria-current="page" on the page you are on. Its section opens by itself; no script needed.
+   Groups: wrap each list in <div class="side-nav-group"><p class="label muted">Work</p>…</div>.
+   After a name: <span class="side-nav-state">a tick, a lock or a count</span>.
+   Not ready yet: <a class="side-nav-link" aria-disabled="true"> with no href.
+
+   Rail: icons that open out to show their names on hover or keyboard focus. Add .side-nav-rail to
+   the nav, and give each link in the first list an icon and a name:
+     <a class="side-nav-link"><svg class="icon">…</svg><span class="side-nav-name">Reports</span></a>
+   Links in a sub-section need only the name. End with a button that keeps it open, and switch its
+   aria-pressed when it is pressed:
+     <button class="side-nav-link side-nav-pin" type="button" aria-pressed="false">
+       <svg class="icon">chevron-right</svg><span class="side-nav-name">Keep open</span></button>
+
+   Below 1000px a line sits above the page (use a drawer for a long one) and a rail stays beside it. */
+.with-sidebar {
+  display: grid;
+  gap: var(--space-5);
+}
+.with-sidebar > * {
+  min-width: 0;
+}
+.with-sidebar:has(> .side-nav-rail) {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-4);
+}
+@media (min-width: 1000px) {
+  .with-sidebar {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+  .with-sidebar > .side-nav:not(.side-nav-rail) {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-3));
+    max-height: calc(100vh - var(--header-h) - var(--space-5));
+    overflow-y: auto;
+  }
+}
+
+.side-nav,
+.side-nav-group {
+  display: flex;
+  flex-direction: column;
+}
+.side-nav {
+  gap: var(--space-4);
+}
+.side-nav-group {
+  gap: var(--space-2);
+}
+.side-nav-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.side-nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--control-m);
+  padding: var(--space-1) var(--space-3);
+  border: 0;
+  border-left: var(--border-width) solid var(--color-line);
+  background: none;
+  color: var(--color-text-muted);
+  font-family: var(--font-text);
+  font-size: var(--text-small);
+  line-height: var(--leading-tight);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease);
+}
+/* A bar on the line grows from the middle on hover, and stays on the page you are on. */
+.side-nav-link::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 calc(var(--border-width) * -1);
+  width: var(--border-width-strong);
+  background: var(--color-text);
+  transform: scaleY(0);
+  transition: transform var(--duration-medium) var(--ease);
+}
+.side-nav-link:hover {
+  color: var(--color-text);
+}
+.side-nav-link:hover::before {
+  transform: scaleY(0.5);
+}
+.side-nav-link:active::before {
+  transform: scaleY(0.75);
+}
+.side-nav-link:focus-visible {
+  outline-offset: calc(var(--border-width-strong) * -1);
+}
+.side-nav-link[aria-current='page'],
+li:has(> .side-nav-sub [aria-current='page']) > .side-nav-link {
+  color: var(--color-text);
+  font-weight: var(--weight-strong);
+}
+.side-nav-link[aria-current='page']::before {
+  background: var(--color-accent-text);
+  transform: scaleY(1);
+}
+.side-nav-link[aria-disabled='true'] {
+  border-left-style: dashed;
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+.side-nav-link[aria-disabled='true']::before {
+  content: none;
+}
+.side-nav-state {
+  display: inline-flex;
+  margin-left: auto;
+  font-family: var(--font-numeric);
+}
+.side-nav-state .icon {
+  width: var(--space-3);
+  height: var(--space-3);
+}
+
+/* A sub-section opens when you are in it. Its pages sit on the same line, set in. */
+.side-nav-sub {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--duration-medium) var(--ease),
+    visibility var(--duration-medium);
+}
+li:has([aria-current='page']) > .side-nav-sub {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+.side-nav-sub > .side-nav-list {
+  min-height: 0;
+  overflow: hidden;
+}
+.side-nav-sub .side-nav-link {
+  min-height: var(--control-s);
+  padding-left: var(--space-5);
+}
+
+/* Rail. It opens over the page, so the page doesn't move; "Keep open" makes room for it. */
+.side-nav-rail {
+  --side-nav-open: 14rem;
+  --side-nav-closed: calc(var(--control-m) + 2 * var(--space-2) + var(--border-width));
+  position: relative;
+  z-index: 1;
+  gap: var(--space-2);
+  width: var(--side-nav-closed);
+  min-height: 100%;
+  padding: var(--space-2);
+  overflow: hidden;
+  border-right: var(--border-width) solid var(--color-line);
+  background: var(--color-bg);
+  white-space: nowrap;
+  transition:
+    width var(--duration-medium) var(--ease),
+    margin var(--duration-medium) var(--ease);
+}
+.with-sidebar > .side-nav-rail {
+  min-width: var(--side-nav-closed);
+}
+.side-nav-rail:hover,
+.side-nav-rail:has(:focus-visible) {
+  width: var(--side-nav-open);
+  margin-right: calc(var(--side-nav-closed) - var(--side-nav-open));
+}
+.side-nav-rail:has(.side-nav-pin[aria-pressed='true']) {
+  width: var(--side-nav-open);
+  margin-right: 0;
+}
+.side-nav-name,
+.side-nav-rail .side-nav-state,
+.side-nav-rail .label {
+  transition: opacity var(--duration-medium) var(--ease);
+}
+.side-nav-rail:not(:hover, :has(:focus-visible), :has(.side-nav-pin[aria-pressed='true']))
+  :is(.side-nav-name, .side-nav-state, .label) {
+  opacity: 0;
+}
+/* Links with an icon are rows: the fill slides in from the left, as on icon buttons. */
+.side-nav-rail .side-nav-link {
+  isolation: isolate;
+  overflow: hidden;
+  min-height: var(--control-m);
+  margin-bottom: var(--space-1);
+  padding-inline: calc((var(--control-m) - var(--icon-size)) / 2);
+  border-left: 0;
+  border-radius: var(--radius-control);
+  color: var(--color-text);
+}
+.side-nav-rail .side-nav-link::before {
+  inset: 0;
+  z-index: -1;
+  width: auto;
+  background: var(--color-surface-sunken);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.side-nav-rail .side-nav-link:hover::before,
+.side-nav-rail .side-nav-link[aria-current='page']::before,
+.side-nav-rail li:has(> .side-nav-sub [aria-current='page']) > .side-nav-link::before {
+  transform: scaleX(1);
+}
+.side-nav-rail .side-nav-link[aria-current='page'] {
+  color: var(--color-on-inverse);
+}
+.side-nav-rail .side-nav-link[aria-current='page']::before {
+  background: var(--color-inverse);
+}
+.side-nav-rail .side-nav-link[aria-disabled='true'] {
+  color: var(--color-text-muted);
+}
+.side-nav-pin {
+  margin-top: auto;
+}
+.side-nav-pin .icon {
+  transition: transform var(--duration-medium) var(--ease);
+}
+.side-nav-pin[aria-pressed='true'] .icon {
+  transform: rotate(180deg);
+}
+/* A sub-section hangs its line from the middle of the icon. Closed, the line still marks your place. */
+.side-nav-rail .side-nav-sub > .side-nav-list {
+  padding-left: calc(var(--control-m) / 2);
+}
+.side-nav-rail .side-nav-sub .side-nav-link {
+  overflow: visible;
+  min-height: var(--control-s);
+  margin: 0;
+  padding-inline: calc(var(--icon-size) / 2 + var(--space-3)) var(--space-2);
+  border-left: var(--border-width) solid var(--color-line);
+  border-radius: 0;
+  color: var(--color-text-muted);
+}
+.side-nav-rail li:has([aria-current='page']) > .side-nav-sub {
+  margin-bottom: var(--space-1);
+}
+.side-nav-rail .side-nav-sub .side-nav-link::before {
+  inset: 0 auto 0 calc(var(--border-width) * -1);
+  width: var(--border-width-strong);
+  background: var(--color-text);
+  transform: scaleY(0);
+  transform-origin: center;
+}
+.side-nav-rail .side-nav-sub .side-nav-link:hover::before {
+  transform: scaleY(0.5);
+}
+.side-nav-rail .side-nav-sub .side-nav-link:is(:hover, [aria-current='page']) {
+  color: var(--color-text);
+}
+.side-nav-rail .side-nav-sub .side-nav-link[aria-current='page']::before {
+  background: var(--color-accent-text);
+  transform: scaleY(1);
+}

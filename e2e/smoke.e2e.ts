@@ -1,10 +1,11 @@
 import { expect, test } from '@playwright/test';
 
-test('the theme switch changes the whole page and is remembered', async ({ page }) => {
+test('the theme switch changes the whole page and is remembered', async ({ page, isMobile }) => {
   await page.goto('/');
   const html = page.locator('html');
   await expect(html).toHaveAttribute('data-theme', 'market');
-  await page.getByRole('group', { name: 'Theme' }).getByRole('button', { name: 'Terrain' }).click();
+  if (isMobile) await page.getByRole('button', { name: 'Menu' }).click();
+  await page.locator('select[aria-label=Theme]:visible').selectOption('Terrain');
   await expect(html).toHaveAttribute('data-theme', 'terrain');
   await page.reload();
   await expect(html).toHaveAttribute('data-theme', 'terrain');
@@ -28,13 +29,148 @@ test('a size must be chosen before a shirt goes in the bag', async ({ page }) =>
   ).toBeVisible();
 });
 
-test('every component example renders', async ({ page }) => {
-  for (const [path, count] of [
-    ['/components', 37],
-    ['/charts', 14],
-  ] as const) {
+for (const [path, groups] of [
+  [
+    '/interface',
+    { buttons: 4, forms: 9, menus: 4, 'page-links': 4, messages: 4, progress: 3, 'pop-ups': 3 },
+  ],
+  ['/content', { 'headings-and-cards': 4, 'articles-and-guides': 4 }],
+  ['/shop-components', { products: 5, 'bag-and-checkout': 4 }],
+  ['/charts', { 'key-figures': 4, trends: 3, comparisons: 4, relationships: 3 }],
+] as const) {
+  test(`every example under ${path} has a preview and a place on its group's page`, async ({
+    page,
+  }) => {
     await page.goto(path);
-    await expect(page.locator('.example')).toHaveCount(count);
-    await expect(page.locator('.example-demo:empty')).toHaveCount(0);
+    const total = Object.values(groups).reduce((a, b) => a + b, 0);
+    await expect(page.locator('.preview-card')).toHaveCount(total);
+    await expect(page.locator('.preview-inner:empty')).toHaveCount(0);
+    for (const [group, count] of Object.entries(groups)) {
+      await page.goto(`${path}/${group}`);
+      await expect(page.locator('.example')).toHaveCount(count);
+      await expect(page.locator('.example-demo:empty')).toHaveCount(0);
+      const extra = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(extra, `${group} scrolls sideways`).toBeLessThanOrEqual(0);
+    }
+  });
+}
+
+test('a preview opens its example, clear of the header', async ({ page }) => {
+  await page.goto('/shop-components');
+  await page.getByRole('link', { name: 'Checkout steps' }).click();
+  await expect(page).toHaveURL(/\/shop-components\/bag-and-checkout#steps$/);
+  await expect(page.locator('#steps')).toBeInViewport();
+  const header = await page.locator('.site-header').boundingBox();
+  await expect
+    .poll(async () => (await page.locator('#steps').boundingBox())!.y)
+    .toBeGreaterThanOrEqual(header!.height);
+});
+
+test('old links to an example still find it', async ({ page }) => {
+  for (const [from, to] of [
+    ['/components', '/interface'],
+    ['/components?theme=dieter#password', '/interface/forms?theme=dieter#password'],
+    ['/components#overlays', '/interface/pop-ups#drawer'],
+    ['/components#line-chart', '/charts/trends#line-chart'],
+    ['/components/forms#search', '/interface/forms#search'],
+    ['/components/shop#steps', '/shop-components/bag-and-checkout#steps'],
+  ]) {
+    await page.goto(from);
+    await expect(page).toHaveURL(to);
   }
+  await page.goto('/charts/no-such-group');
+  await expect(page).toHaveURL('/charts');
+});
+
+test('a side navigation opens the section you are in', async ({ page }) => {
+  await page.goto('/interface/menus?theme=market&mode=light');
+  const nav = page.getByRole('navigation', { name: 'Line example' });
+  await expect(nav.getByRole('link', { name: 'This year' })).toBeVisible();
+  await expect(nav.getByRole('link', { name: 'Teams' })).toBeHidden();
+  await nav.getByRole('link', { name: 'People' }).click();
+  await expect(nav.getByRole('link', { name: 'Teams' })).toBeVisible();
+  await expect(nav.getByRole('link', { name: 'This year' })).toBeHidden();
+});
+
+test('the rail opens for the keyboard, and stays open when asked', async ({ page }) => {
+  await page.goto('/interface/menus?theme=market&mode=light');
+  const rail = page.getByRole('navigation', { name: 'Rail example' });
+  const width = async () => (await rail.boundingBox())!.width;
+  const closed = await width();
+  expect(closed).toBeLessThan(80);
+  await rail.getByRole('link', { name: 'Overview' }).focus();
+  await page.keyboard.press('Tab');
+  await expect.poll(width).toBeGreaterThan(200);
+  await rail.getByRole('button', { name: 'Keep open' }).focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  await page.waitForTimeout(400);
+  expect(await width()).toBeGreaterThan(200);
+});
+
+test('the skip link goes to the page you are on', async ({ page }) => {
+  await page.goto('/interface/forms');
+  await page.locator('.skip-link').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('main')).toBeFocused();
+  await expect(page).toHaveURL(/\/interface\/forms$/);
+});
+
+test('search and the bag show only in the example shop', async ({ page }) => {
+  await page.goto('/interface');
+  await expect(page.locator('.promo-bar')).toHaveCount(0);
+  await expect(page.locator('.site-header').getByText('Bag')).toHaveCount(0);
+  await page.goto('/shop');
+  await expect(page.locator('.promo-bar')).toBeVisible();
+  await expect(page.locator('.site-header').getByRole('button', { name: /^Bag/ })).toBeVisible();
+});
+
+test('the header fits in the shop just before the menu becomes a drawer', async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 800 });
+  await page.goto('/shop?theme=concrete&mode=light');
+  await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
+  const extra = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(extra).toBeLessThanOrEqual(0);
+});
+
+test('a drawer and a dialog open and close', async ({ page }) => {
+  await page.goto('/interface/pop-ups');
+  for (const [button, name, close] of [
+    ['Open drawer', 'Filters', 'Show 24 results'],
+    ['Open dialog', 'Remove this item?', 'Keep it'],
+  ]) {
+    await page.getByRole('button', { name: button }).click();
+    await expect(page.getByRole('dialog', { name })).toBeVisible();
+    await page.getByRole('button', { name: close }).click();
+    await expect(page.getByRole('dialog', { name })).toBeHidden();
+  }
+});
+
+test('every section uses the same numbered headings', async ({ page }) => {
+  const seen = new Set<string>();
+  for (const path of ['foundations', 'interface', 'interface/forms', 'charts/trends', 'examples']) {
+    await page.goto(`/${path}?theme=market&mode=light`);
+    const headings = page.locator('main .stack-loose > .stack-loose > .section-header');
+    const markers = await headings.locator('.section-marker').allTextContents();
+    expect(markers).toEqual(markers.map((_, i) => String(i + 1)));
+    const title = headings.first().locator('.section-title');
+    seen.add(await title.evaluate((e) => getComputedStyle(e).font));
+  }
+  expect(seen.size).toBe(1);
+});
+
+test('a Foundations link stops clear of the header', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'the side list is for wide screens');
+  await page.goto('/foundations?theme=market&mode=light');
+  await page.getByRole('link', { name: 'Motion', exact: true }).click();
+  await expect(page).toHaveURL(/\/foundations.*#motion$/);
+  const header = await page.locator('.site-header').boundingBox();
+  await expect
+    .poll(async () => (await page.locator('#motion').boundingBox())!.y)
+    .toBeGreaterThanOrEqual(header!.height);
+  await expect(page.locator('#motion')).toBeInViewport();
 });

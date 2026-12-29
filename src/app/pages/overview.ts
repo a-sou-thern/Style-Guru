@@ -16,11 +16,11 @@ import { PRODUCTS, money } from '../data/products';
         <h1 class="display">One system. Four characters.</h1>
         <p class="lead">
           Tokens, themes and components for shop websites. Every page here is built from the same
-          parts. Change the theme above and the whole site changes with it.
+          parts. Change the theme and the whole site changes with it.
         </p>
         <div class="button-row">
-          <a class="button button-accent" routerLink="/components">
-            See the components <sg-icon name="arrow-right" extra="icon-trail" />
+          <a class="button button-accent" routerLink="/interface">
+            See the interface parts <sg-icon name="arrow-right" extra="icon-trail" />
           </a>
           <a class="button button-outline" routerLink="/shop">Open the example shop</a>
         </div>
@@ -31,9 +31,9 @@ import { PRODUCTS, money } from '../data/products';
     </section>
 
     <section class="section container">
-      <div class="section-head">
-        <h2>Side by side</h2>
-        <p class="muted">The same markup, in each theme.</p>
+      <div class="section-header-text overview-head">
+        <h2 class="section-title">Side by side</h2>
+        <p class="section-subtitle">The same markup, in each theme.</p>
       </div>
       <div class="compare">
         @for (t of themes; track t.id) {
@@ -77,7 +77,7 @@ import { PRODUCTS, money } from '../data/products';
         </li>
         <li>
           <sg-icon name="tag" />
-          <b>54 components</b>
+          <b>62 components</b>
           <span class="muted small"
             >Plain CSS classes, and Angular charts, for any Angular site.</span
           >

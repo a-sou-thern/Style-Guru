@@ -1,6 +1,6 @@
 /**
  * The component catalogue: each entry is plain HTML that uses only Style-Guru classes. The
- * Components page shows it live and prints the same HTML to copy. Interactive bits use data-demo
+ * Interface, Content and Shop pages show it live and print the same HTML to copy. Interactive bits use data-demo
  * attributes, which the page wires up for the demo; a real site does that in its own components.
  */
 export type ChartDemoName =
@@ -23,17 +23,21 @@ export interface Example {
   id: string;
   name: string;
   group:
-    | 'Actions'
+    | 'Buttons'
     | 'Forms'
-    | 'Shop'
-    | 'Navigation'
-    | 'Feedback'
-    | 'Overlays'
-    | 'Content'
-    | 'Numbers'
-    | 'Over time'
-    | 'Side by side'
-    | 'Patterns and links';
+    | 'Menus'
+    | 'Page links'
+    | 'Messages'
+    | 'Progress'
+    | 'Pop-ups'
+    | 'Headings and cards'
+    | 'Articles and guides'
+    | 'Products'
+    | 'Bag and checkout'
+    | 'Key figures'
+    | 'Trends'
+    | 'Comparisons'
+    | 'Relationships';
   note: string;
   /** The code to copy: HTML, or an Angular template for an example that has a demo. */
   html: string;
@@ -48,11 +52,11 @@ const art = (h = 'var(--color-surface)') =>
   `<div style="width:100%;height:100%;background:${h}"></div>`;
 
 export const EXAMPLES: Example[] = [
-  // ---------- Actions ----------
+  // ---------- Buttons ----------
   {
     id: 'buttons',
-    name: 'Buttons',
-    group: 'Actions',
+    name: 'Button styles',
+    group: 'Buttons',
     note: 'Hover to see the fill slide in, press to feel it give. One accent button per screen.',
     html: `<div class="button-row">
   <button class="button button-accent">Add to bag</button>
@@ -65,8 +69,8 @@ export const EXAMPLES: Example[] = [
   },
   {
     id: 'button-sizes',
-    name: 'Button sizes and states',
-    group: 'Actions',
+    name: 'Sizes and states',
+    group: 'Buttons',
     note: 'Small 32px, medium 44px (the minimum tap target), large 56px. Click "Pay" to see loading.',
     html: `<div class="button-row">
   <button class="button button-s">Small</button>
@@ -82,7 +86,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'icon-buttons',
     name: 'Icon buttons',
-    group: 'Actions',
+    group: 'Buttons',
     note: 'Icons first, words on hover: hover or tab to each to see its label open out. On touch screens the label shows.',
     html: `<div class="button-row">
   <button class="icon-button icon-button-expand">${i('search')}<span class="icon-button-label">Search</span></button>
@@ -97,7 +101,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'segmented',
     name: 'Segmented control',
-    group: 'Actions',
+    group: 'Buttons',
     note: 'Two to four options, one chosen.',
     html: `<div class="button-row">
 <div class="segmented" role="group" aria-label="View">
@@ -159,6 +163,34 @@ export const EXAMPLES: Example[] = [
 </div>`,
   },
   {
+    id: 'password',
+    name: 'Password field',
+    group: 'Forms',
+    note: 'The eye shows or hides what was typed. Its label changes to match, for screen readers.',
+    html: `<div class="field" style="max-width: 24rem">
+  <label class="label" for="ex-pw">Password</label>
+  <div class="input-reveal">
+    <input class="input" id="ex-pw" type="password" value="correct horse" autocomplete="current-password" />
+    <button class="icon-button" type="button" aria-label="Show password" data-demo="reveal">${i('eye')}</button>
+  </div>
+  <p class="field-hint">At least 8 characters.</p>
+</div>`,
+  },
+  {
+    id: 'search',
+    name: 'Search',
+    group: 'Forms',
+    note: 'A field with an icon in it.',
+    html: `<div class="search">${i('search')}<input class="input" type="search" placeholder="Search" aria-label="Search" /></div>`,
+  },
+  {
+    id: 'quantity',
+    name: 'Quantity',
+    group: 'Forms',
+    note: 'Buttons for one more or one less, or type a number.',
+    html: `<div class="stepper" data-demo="stepper"><button aria-label="Less">${i('minus')}</button><input type="number" value="1" min="1" max="9" aria-label="Quantity" /><button aria-label="More">${i('plus')}</button></div>`,
+  },
+  {
     id: 'choices',
     name: 'Checkboxes, radios and switches',
     group: 'Forms',
@@ -183,7 +215,7 @@ export const EXAMPLES: Example[] = [
   },
   {
     id: 'validation',
-    name: 'Valid and invalid states',
+    name: 'Valid and invalid',
     group: 'Forms',
     note: 'A field or a choice can be right as well as wrong: a checked promo code, a quiz answer. Both say so in words, not only colour.',
     html: `<div class="stack">
@@ -207,36 +239,362 @@ export const EXAMPLES: Example[] = [
 </div>`,
   },
   {
-    id: 'password',
-    name: 'Password field',
+    id: 'newsletter',
+    name: 'Newsletter sign-up',
     group: 'Forms',
-    note: 'The eye shows or hides what was typed. Its label changes to match, for screen readers.',
-    html: `<div class="field" style="max-width: 24rem">
-  <label class="label" for="ex-pw">Password</label>
-  <div class="input-reveal">
-    <input class="input" id="ex-pw" type="password" value="correct horse" autocomplete="current-password" />
-    <button class="icon-button" type="button" aria-label="Show password" data-demo="reveal">${i('eye')}</button>
-  </div>
-  <p class="field-hint">At least 8 characters.</p>
+    note: 'One field, one button.',
+    html: `<form class="newsletter" data-demo="form">
+  <label class="label" for="ex-nl">New things, once a month</label>
+  <div class="input-group"><input class="input" id="ex-nl" type="email" placeholder="Email" /><button class="button" type="submit">${i('arrow-right')}<span class="sr-only">Sign up</span></button></div>
+</form>`,
+  },
+
+  // ---------- Menus ----------
+  {
+    id: 'nav',
+    name: 'Header links',
+    group: 'Menus',
+    note: 'An underline draws in on hover and stays on the current page.',
+    html: `<nav class="cluster" style="gap: var(--space-4)" aria-label="Example">
+  <a class="nav-link" href="#nav" aria-current="page">Audio</a><a class="nav-link" href="#nav">Home</a><a class="nav-link" href="#nav">Kitchen</a><a class="nav-link" href="#nav">Wear</a>
+</nav>`,
+  },
+  {
+    id: 'mega',
+    name: 'Mega menu',
+    group: 'Menus',
+    note: 'A full-width panel under the header: columns of links and a space for one feature. Click Audio to open it.',
+    html: `<div style="min-height: 20rem"><div style="position: relative">
+  <nav class="cluster" style="gap: var(--space-4)" aria-label="Example">
+    <button class="nav-link" aria-expanded="true" aria-controls="ex-mega" data-demo="mega">Audio</button><a class="nav-link" href="#mega">Home</a><a class="nav-link" href="#mega">Kitchen</a>
+  </nav>
+  <div class="mega" id="ex-mega" data-open="true"><div class="container mega-inner">
+    <div class="mega-col"><p class="label muted">Audio</p><a href="#mega">Speakers</a><a href="#mega">Radios</a><a href="#mega">Headphones</a></div>
+    <div class="mega-col"><p class="label muted">Lighting</p><a href="#mega">Desk lamps</a><a href="#mega">Floor lamps</a></div>
+    <div class="mega-col"><p class="label muted">Care</p><a href="#mega">Cables</a><a href="#mega">Cleaning</a></div>
+    <div class="mega-col"><p class="label muted">New in</p><a href="#mega">Column speaker</a><p class="muted">Room-filling sound from a slim case.</p></div>
+  </div></div>
+</div></div>`,
+  },
+  {
+    id: 'side-nav',
+    name: 'Side navigation, line',
+    group: 'Menus',
+    note: 'For guides, help and account pages. A section opens when you are in it. Pick a page to see it.',
+    html: `<div class="with-sidebar">
+  <nav class="side-nav" aria-label="Line example" data-demo="side-nav">
+    <ul class="side-nav-list" role="list">
+      <li><a class="side-nav-link" href="#side-nav">Overview</a></li>
+      <li><a class="side-nav-link" href="#side-nav">Reports</a>
+        <div class="side-nav-sub"><ul class="side-nav-list" role="list">
+          <li><a class="side-nav-link" href="#side-nav">This month</a></li>
+          <li><a class="side-nav-link" href="#side-nav" aria-current="page">This year</a></li>
+          <li><a class="side-nav-link" href="#side-nav">By channel</a></li>
+        </ul></div></li>
+      <li><a class="side-nav-link" href="#side-nav">People <span class="side-nav-state">4</span></a>
+        <div class="side-nav-sub"><ul class="side-nav-list" role="list">
+          <li><a class="side-nav-link" href="#side-nav">Everyone</a></li>
+          <li><a class="side-nav-link" href="#side-nav">Teams</a></li>
+        </ul></div></li>
+      <li><a class="side-nav-link" aria-disabled="true">Billing <span class="side-nav-state">${i('lock')}</span></a></li>
+    </ul>
+  </nav>
+  <div class="stack"><p class="title">The page</p><p class="muted">It sits beside its navigation, or under it on a phone.</p></div>
 </div>`,
   },
   {
-    id: 'search',
-    name: 'Search, promo code and quantity',
-    group: 'Forms',
-    note: 'An input with an icon, an input joined to a button, and a quantity stepper.',
-    html: `<div class="grid">
-  <div class="search">${i('search')}<input class="input" type="search" placeholder="Search" aria-label="Search" /></div>
-  <div class="input-group"><input class="input" placeholder="Promo code" aria-label="Promo code" /><button class="button">Apply</button></div>
-  <div class="stepper" data-demo="stepper"><button aria-label="Less">${i('minus')}</button><input type="number" value="1" min="1" max="9" aria-label="Quantity" /><button aria-label="More">${i('plus')}</button></div>
+    id: 'side-nav-rail',
+    name: 'Side navigation, rail',
+    group: 'Menus',
+    note: 'For apps and dashboards. Icons open out to show their names. A line under an icon marks your place in its section.',
+    html: `<div class="with-sidebar">
+  <nav class="side-nav side-nav-rail" aria-label="Rail example" data-demo="side-nav">
+    <ul class="side-nav-list" role="list">
+      <li><a class="side-nav-link" href="#side-nav-rail">${i('home')}<span class="side-nav-name">Overview</span></a></li>
+      <li><a class="side-nav-link" href="#side-nav-rail">${i('chart')}<span class="side-nav-name">Reports</span></a>
+        <div class="side-nav-sub"><ul class="side-nav-list" role="list">
+          <li><a class="side-nav-link" href="#side-nav-rail"><span class="side-nav-name">This month</span></a></li>
+          <li><a class="side-nav-link" href="#side-nav-rail" aria-current="page"><span class="side-nav-name">This year</span></a></li>
+          <li><a class="side-nav-link" href="#side-nav-rail"><span class="side-nav-name">By channel</span></a></li>
+        </ul></div></li>
+      <li><a class="side-nav-link" href="#side-nav-rail">${i('user')}<span class="side-nav-name">People</span><span class="side-nav-state">4</span></a>
+        <div class="side-nav-sub"><ul class="side-nav-list" role="list">
+          <li><a class="side-nav-link" href="#side-nav-rail"><span class="side-nav-name">Everyone</span></a></li>
+          <li><a class="side-nav-link" href="#side-nav-rail"><span class="side-nav-name">Teams</span></a></li>
+        </ul></div></li>
+      <li><a class="side-nav-link" href="#side-nav-rail">${i('settings')}<span class="side-nav-name">Settings</span></a></li>
+    </ul>
+    <button class="side-nav-link side-nav-pin" type="button" aria-pressed="false" data-demo="toggle">${i('chevron-right')}<span class="side-nav-name">Keep open</span></button>
+  </nav>
+  <div class="stack"><p class="title">The page</p><p class="muted">It doesn't move when the rail opens, unless you keep it open.</p></div>
 </div>`,
   },
 
-  // ---------- Shop ----------
+  // ---------- Page links ----------
+  {
+    id: 'breadcrumb',
+    name: 'Breadcrumb',
+    group: 'Page links',
+    note: 'Where this page sits. The last step is the page you are on.',
+    html: `<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="#breadcrumb">Home</a></li><li><a href="#breadcrumb">Audio</a></li><li><a aria-current="page">Column speaker</a></li></ol></nav>`,
+  },
+  {
+    id: 'tabs',
+    name: 'Tabs',
+    group: 'Page links',
+    note: 'For switching between views of the same thing.',
+    html: `<div class="tabs" role="tablist" aria-label="Product information">
+  <button class="tab" role="tab" aria-selected="true" data-demo="tab">Details</button>
+  <button class="tab" role="tab" aria-selected="false" data-demo="tab">Delivery</button>
+  <button class="tab" role="tab" aria-selected="false" data-demo="tab">Reviews (42)</button>
+</div>`,
+  },
+  {
+    id: 'pagination',
+    name: 'Pagination',
+    group: 'Page links',
+    note: 'Page numbers use the numeric font, so they line up.',
+    html: `<nav class="pagination" aria-label="Pages">
+  <a class="icon-button" href="#pagination" aria-label="Previous page">${i('arrow-left')}</a>
+  <a class="page-link" href="#pagination" aria-current="page">1</a><a class="page-link" href="#pagination">2</a><a class="page-link" href="#pagination">3</a>
+  <a class="icon-button" href="#pagination" aria-label="Next page">${i('arrow-right')}</a>
+</nav>`,
+  },
+  {
+    id: 'prev-next',
+    name: 'Previous and next',
+    group: 'Page links',
+    note: 'Two big links at the end of an article, a guide or a gallery. When there is no earlier or later page, the link is shown as unavailable.',
+    html: `<div class="stack">
+  <nav class="prev-next" aria-label="More guides">
+    <a class="prev-next-link" href="#prev-next" rel="prev"><span class="label muted">${i('arrow-left')} Previous</span><span class="prev-next-title">Choosing a lamp</span></a>
+    <a class="prev-next-link prev-next-forward" href="#prev-next" rel="next"><span class="label muted">Next ${i('arrow-right')}</span><span class="prev-next-title">Caring for brass</span></a>
+  </nav>
+  <nav class="prev-next" aria-label="First guide">
+    <span class="prev-next-link" aria-disabled="true"><span class="label muted">${i('arrow-left')} Previous</span><span class="prev-next-title">This is the first guide</span></span>
+    <a class="prev-next-link prev-next-forward" href="#prev-next" rel="next"><span class="label muted">Next ${i('arrow-right')}</span><span class="prev-next-title">Choosing a lamp</span></a>
+  </nav>
+</div>`,
+  },
+
+  // ---------- Messages ----------
+  {
+    id: 'alerts',
+    name: 'Alerts',
+    group: 'Messages',
+    note: 'A coloured edge and a light wash. Words first, colour second.',
+    html: `<div class="stack-tight stack">
+  <div class="alert alert-info" role="status">${i('info')}<p>Orders placed after 8pm ship the next day.</p></div>
+  <div class="alert alert-success" role="status">${i('check')}<p><b>Saved.</b> Your address is updated.</p></div>
+  <div class="alert alert-warning" role="status">${i('alert')}<p>Only 3 left in this colour.</p></div>
+  <div class="alert alert-danger" role="alert">${i('alert')}<p>Your card was declined. Try another card.</p></div>
+</div>`,
+  },
+  {
+    id: 'toast',
+    name: 'Toast',
+    group: 'Messages',
+    note: 'A short message that rises in and leaves by itself. Click the button to try it.',
+    html: `<button class="button button-outline" data-demo="toast">${i('bag')} Add to bag</button>`,
+  },
+  {
+    id: 'badges',
+    name: 'Badges',
+    group: 'Messages',
+    note: 'One or two words that mark a card or a picture.',
+    html: `<div class="cluster"><span class="badge">Limited</span><span class="badge badge-new">New</span><span class="badge badge-sale">Sale</span><span class="badge badge-quiet">Made to order</span></div>`,
+  },
+  {
+    id: 'empty-state',
+    name: 'Empty state',
+    group: 'Messages',
+    note: 'Says what is missing, and what to do next.',
+    html: `<div class="empty">${i('bag')}<p class="title">Your bag is empty</p><p class="muted">Things you add will show here.</p><a class="button" href="#empty-state">Browse the shop</a></div>`,
+  },
+
+  // ---------- Progress ----------
+  {
+    id: 'loading',
+    name: 'Loading',
+    group: 'Progress',
+    note: 'Grey shapes hold the place while content loads. Use the spinner when the shape is not known.',
+    html: `<div class="grid">
+  <div class="stack-tight stack" aria-hidden="true">
+    <div class="skeleton" style="aspect-ratio: 4 / 5"></div>
+    <div class="skeleton" style="height: var(--space-3); width: 70%"></div>
+    <div class="skeleton" style="height: var(--space-3); width: 40%"></div>
+  </div>
+  <div class="empty"><span class="spinner" role="status" aria-label="Loading"></span><p class="muted small">Loading</p></div>
+</div>`,
+  },
+  {
+    id: 'progress-bar',
+    name: 'Progress bar',
+    group: 'Progress',
+    note: 'How close something is to done. Here, how close the bag is to free delivery.',
+    html: `<div class="stack-tight stack" style="max-width: 24rem">
+  <p class="small">£60.00 away from free delivery</p>
+  <div class="progress" role="progressbar" aria-valuenow="76" aria-valuemin="0" aria-valuemax="100" aria-label="Free delivery" style="--value: 76"></div>
+</div>`,
+  },
+  {
+    id: 'status-list',
+    name: 'Status list',
+    group: 'Progress',
+    note: 'Where each step stands: done, current, upcoming or locked. For order tracking, checklists and roadmaps. A title can be a link.',
+    html: `<ol class="status-list">
+  <li class="status-item is-done"><span class="status-marker">${i('check')}</span><div class="status-body"><p class="status-title">Order placed</p><p class="status-note">Mon 12 Dec</p></div></li>
+  <li class="status-item is-done"><span class="status-marker">${i('check')}</span><div class="status-body"><p class="status-title">Packed</p><p class="status-note">Tue 13 Dec</p></div></li>
+  <li class="status-item" aria-current="step"><span class="status-marker">3</span><div class="status-body"><p class="status-title"><a href="#status-list">On its way</a></p><p class="status-note">Tracking updates every few hours</p></div></li>
+  <li class="status-item"><span class="status-marker">4</span><div class="status-body"><p class="status-title">Delivered</p></div></li>
+  <li class="status-item is-locked" aria-disabled="true"><span class="status-marker">${i('lock')}</span><div class="status-body"><p class="status-title">Leave a review</p><p class="status-note">Opens once it arrives</p></div></li>
+</ol>`,
+  },
+
+  // ---------- Pop-ups ----------
+  {
+    id: 'drawer',
+    name: 'Drawer',
+    group: 'Pop-ups',
+    note: 'A panel from the side, for filters, a menu or the bag. Built on the native dialog element, so focus and Escape work for free.',
+    html: `<button class="button button-outline" data-demo="open" data-target="ex-drawer">Open drawer</button>
+<dialog class="drawer" id="ex-drawer" aria-labelledby="ex-drawer-t">
+  <div class="drawer-head"><h2 class="label" id="ex-drawer-t">Filters</h2><button class="icon-button" aria-label="Close" data-demo="close">${i('close')}</button></div>
+  <div class="drawer-body stack" style="padding-block: var(--space-4)"><label class="check"><input type="checkbox" /> In stock</label><label class="check"><input type="checkbox" /> On sale</label></div>
+  <div class="drawer-foot"><button class="button button-block" data-demo="close">Show 24 results</button></div>
+</dialog>`,
+  },
+  {
+    id: 'dialog',
+    name: 'Dialog',
+    group: 'Pop-ups',
+    note: 'Asks one question before going on. Built on the native dialog element, so focus and Escape work for free.',
+    html: `<button class="button button-outline" data-demo="open" data-target="ex-dialog">Open dialog</button>
+<dialog class="dialog" id="ex-dialog" aria-labelledby="ex-dialog-t">
+  <div class="dialog-body"><h2 class="title" id="ex-dialog-t">Remove this item?</h2><p class="muted">You can add it again later.</p>
+  <div class="button-row"><button class="button button-danger" data-demo="close">Remove</button><button class="button button-ghost" data-demo="close">Keep it</button></div></div>
+</dialog>`,
+  },
+  {
+    id: 'tooltip',
+    name: 'Tooltip',
+    group: 'Pop-ups',
+    note: 'A few words about an icon or a term, on hover or keyboard focus.',
+    html: `<span class="tooltip" data-tip="Free returns within 30 days"><button class="icon-button" aria-label="Returns">${i('return')}</button></span>`,
+  },
+
+  // ---------- Headings and cards ----------
+  {
+    id: 'section-header',
+    name: 'Section header',
+    group: 'Headings and cards',
+    note: 'A number or letter, then a title and subtitle. The marker is as tall as the two lines together, in any theme.',
+    html: `<div class="stack-loose stack">
+  <header class="section-header">
+    <span class="section-marker">1</span>
+    <div class="section-header-text">
+      <h2 class="section-title">Delivery</h2>
+      <p class="section-subtitle">Where should we send it?</p>
+    </div>
+  </header>
+  <header class="section-header">
+    <span class="section-marker">B</span>
+    <div class="section-header-text">
+      <h2 class="section-title">Forms</h2>
+      <p class="section-subtitle">Fields, choices and quantities.</p>
+    </div>
+  </header>
+</div>`,
+  },
+  {
+    id: 'eyebrow',
+    name: 'Eyebrow',
+    group: 'Headings and cards',
+    note: 'A short overline above a heading: a category, a date or "New". An accent square leads it, in the mono font.',
+    html: `<div class="stack-tight stack">
+  <p class="eyebrow">Guides</p>
+  <h3>Looking after a lamp</h3>
+  <p class="muted">Five minutes a year keeps the finish as it was.</p>
+</div>`,
+  },
+  {
+    id: 'content-card',
+    name: 'Content cards',
+    group: 'Headings and cards',
+    note: 'A box for one self-contained piece: a guide, a plan, an article. Hover a link card; the other two show selected and unavailable.',
+    html: `<div class="grid">
+  <a class="card card-link" href="#content-card"><p class="eyebrow">Guide</p><h3 class="card-title">Looking after a lamp</h3><p class="muted">Five minutes a year keeps the finish as it was.</p><div class="card-foot"><span class="muted small">4 min read</span>${i('arrow-right')}</div></a>
+  <article class="card" aria-current="true"><p class="eyebrow">Plan</p><h3 class="card-title">Care and repair</h3><p class="muted">Free servicing for five years.</p><div class="card-foot"><span class="muted small">Selected</span>${i('check')}</div></article>
+  <article class="card" aria-disabled="true"><p class="eyebrow">Plan</p><h3 class="card-title">Trade account</h3><p class="muted">Opens after your third order.</p><div class="card-foot"><span class="muted small">Locked</span>${i('lock')}</div></article>
+</div>`,
+  },
+  {
+    id: 'features',
+    name: 'Feature list',
+    group: 'Headings and cards',
+    note: 'Short facts in a row, separated by hairlines. No icon boxes.',
+    html: `<ul class="features" role="list">
+  <li>${i('truck')}<b>Free delivery</b><span class="muted small">On orders over £250</span></li>
+  <li>${i('return')}<b>30 day returns</b><span class="muted small">Free and easy</span></li>
+  <li>${i('lock')}<b>Secure checkout</b><span class="muted small">Card, Apple Pay, Klarna</span></li>
+</ul>`,
+  },
+
+  // ---------- Articles and guides ----------
+  {
+    id: 'accordion',
+    name: 'Accordion',
+    group: 'Articles and guides',
+    note: 'Questions and details. The accent plus is the button: it brightens on hover, turns into a minus when open, and the panel eases open where browsers allow.',
+    html: `<div class="accordion">
+  <details open><summary>Delivery</summary><div class="accordion-body"><p>Free on orders over £250, otherwise £6. Most orders arrive in 3 to 5 working days.</p></div></details>
+  <details><summary>Returns</summary><div class="accordion-body"><p>Send it back within 30 days for a full refund.</p></div></details>
+  <details><summary>Care</summary><div class="accordion-body"><p>Wipe with a dry cloth.</p></div></details>
+</div>`,
+  },
+  {
+    id: 'callout',
+    name: 'Callouts',
+    group: 'Articles and guides',
+    note: 'A note beside the text it explains. Alerts report what just happened; callouts explain.',
+    html: `<div class="stack">
+  <aside class="callout"><p class="label">Note</p><p>Orders placed before 2pm leave the same day.</p></aside>
+  <aside class="callout callout-info"><p class="label">Good to know</p><p>You can change the delivery address until the order ships.</p></aside>
+  <aside class="callout callout-success"><p class="label">What you should see</p><p>A green tick next to your order number.</p></aside>
+  <aside class="callout callout-warning"><p class="label">Before you start</p><p>Engraved items can't be returned.</p></aside>
+  <aside class="callout callout-tip"><p class="label">Tip</p><p>Wipe brass with a dry cloth, never a damp one.</p></aside>
+</div>`,
+  },
+  {
+    id: 'code-block',
+    name: 'Code block',
+    group: 'Articles and guides',
+    note: 'A file or a command, with its name and a Copy button. Diff lines show what changed, with a sign as well as a colour.',
+    html: `<figure class="code-block">
+  <figcaption class="code-block-head"><span class="code-block-name">src/content/home.json</span>
+    <button class="button button-s button-ghost" type="button" data-demo="copy-code">${i('copy', 'icon-lead')}<span>Copy</span></button></figcaption>
+  <pre class="code-block-body" tabindex="0"><code><span class="code-line">{</span><span class="code-line code-del"><span class="sr-only">Removed: </span>  "heading": "A friendly website"</span><span class="code-line code-add"><span class="sr-only">Added: </span>  "heading": "Fresh bread every morning"</span><span class="code-line">}</span></code></pre>
+</figure>`,
+  },
+  {
+    id: 'table',
+    name: 'Table',
+    group: 'Articles and guides',
+    note: 'For specs and order history. Numbers align right.',
+    html: `<table class="table">
+  <thead><tr><th>Order</th><th>Date</th><th>Status</th><th class="numeric">Total</th></tr></thead>
+  <tbody>
+    <tr><td>#40118</td><td>12 Dec</td><td><span class="stock stock-in"><span class="dot"></span>Delivered</span></td><td class="numeric">£349.00</td></tr>
+    <tr><td>#40211</td><td>19 Dec</td><td><span class="stock stock-low"><span class="dot"></span>On its way</span></td><td class="numeric">£96.00</td></tr>
+  </tbody>
+</table>`,
+  },
+
+  // ---------- Products ----------
   {
     id: 'product-cards',
     name: 'Product cards',
-    group: 'Shop',
+    group: 'Products',
     note: 'The picture leads. Hover a card: the picture eases in and the add button rises.',
     html: `<div class="grid">
   <article class="product-card">
@@ -266,7 +624,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'price-rating',
     name: 'Price, rating and stock',
-    group: 'Shop',
+    group: 'Products',
     note: 'Numbers set in the numeric font so they line up. Low stock pulses gently.',
     html: `<div class="stack">
   <p class="price price-l"><span class="price-now">£1,290.00</span></p>
@@ -282,7 +640,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'pickers',
     name: 'Colour and size pickers',
-    group: 'Shop',
+    group: 'Products',
     note: 'The swatch colour is product data, set on each swatch. Sold-out sizes are struck through.',
     html: `<div class="stack">
   <div class="stack-tight stack"><p class="label">Colour: <span class="muted">Moss</span></p>
@@ -301,31 +659,67 @@ export const EXAMPLES: Example[] = [
 </div>`,
   },
   {
-    id: 'cart-line',
-    name: 'Cart lines and order summary',
-    group: 'Shop',
-    note: 'The bag, the mini cart and checkout all use these.',
-    html: `<div class="split">
-  <ul class="cart-lines" role="list">
-    <li class="cart-line">
-      <div class="cart-line-media">${art()}</div>
-      <div class="cart-line-info"><h3 class="cart-line-title">Wool overshirt</h3><p class="muted small">Moss · M</p></div>
-      <div class="stepper stepper-s" data-demo="stepper"><button aria-label="Less">${i('minus')}</button><input type="number" value="1" min="1" max="9" aria-label="Quantity" /><button aria-label="More">${i('plus')}</button></div>
-      <p class="price"><span class="price-now">£160.00</span></p>
-      <button class="icon-button" aria-label="Remove Wool overshirt">${i('trash')}</button>
-    </li>
-  </ul>
-  <dl class="summary">
-    <div><dt>Subtotal</dt><dd>£349.00</dd></div>
-    <div><dt>Delivery</dt><dd>Free</dd></div>
-    <div class="summary-total"><dt>Total</dt><dd>£349.00</dd></div>
-  </dl>
+    id: 'filter-chips',
+    name: 'Filter chips',
+    group: 'Products',
+    note: 'Press one to turn a filter on or off.',
+    html: `<div class="chips">
+  <button class="chip" aria-pressed="true" data-demo="toggle">Audio</button>
+  <button class="chip" aria-pressed="false" data-demo="toggle">Under £200</button>
+  <button class="chip" aria-pressed="false" data-demo="toggle">In stock</button>
+  <button class="chip">Clear ${i('close')}</button>
 </div>`,
+  },
+  {
+    id: 'review',
+    name: 'Reviews',
+    group: 'Products',
+    note: 'Quotes use the display font.',
+    html: `<figure class="review">
+  <p class="rating"><span class="stars" role="img" aria-label="5 out of 5 stars" style="--rating: 5"></span></p>
+  <blockquote><p>"It does one thing and does it beautifully. The dial has the nicest click."</p></blockquote>
+  <figcaption class="muted small">Hana, verified buyer</figcaption>
+</figure>`,
+  },
+
+  // ---------- Bag and checkout ----------
+  {
+    id: 'cart-line',
+    name: 'Cart lines',
+    group: 'Bag and checkout',
+    note: 'What is in the bag. The bag, the mini cart and checkout all use these.',
+    html: `<ul class="cart-lines" role="list">
+  <li class="cart-line">
+    <div class="cart-line-media">${art()}</div>
+    <div class="cart-line-info"><h3 class="cart-line-title">Wool overshirt</h3><p class="muted small">Moss · M</p></div>
+    <div class="stepper stepper-s" data-demo="stepper"><button aria-label="Less">${i('minus')}</button><input type="number" value="1" min="1" max="9" aria-label="Quantity" /><button aria-label="More">${i('plus')}</button></div>
+    <p class="price"><span class="price-now">£160.00</span></p>
+    <button class="icon-button" aria-label="Remove Wool overshirt">${i('trash')}</button>
+  </li>
+</ul>`,
+  },
+  {
+    id: 'order-summary',
+    name: 'Order summary',
+    group: 'Bag and checkout',
+    note: 'What it costs, with the total last and largest.',
+    html: `<dl class="summary">
+  <div><dt>Subtotal</dt><dd>£349.00</dd></div>
+  <div><dt>Delivery</dt><dd>Free</dd></div>
+  <div class="summary-total"><dt>Total</dt><dd>£349.00</dd></div>
+</dl>`,
+  },
+  {
+    id: 'promo-code',
+    name: 'Promo code',
+    group: 'Bag and checkout',
+    note: 'A field joined to its button.',
+    html: `<div class="input-group"><input class="input" placeholder="Promo code" aria-label="Promo code" /><button class="button">Apply</button></div>`,
   },
   {
     id: 'steps',
     name: 'Checkout steps',
-    group: 'Shop',
+    group: 'Bag and checkout',
     note: 'Where you are in checkout: done steps in ink, the current one in the accent.',
     html: `<ol class="steps">
   <li class="is-done">Bag</li>
@@ -335,298 +729,12 @@ export const EXAMPLES: Example[] = [
 </ol>`,
   },
 
-  // ---------- Navigation ----------
-  {
-    id: 'nav',
-    name: 'Navigation links and breadcrumb',
-    group: 'Navigation',
-    note: 'An underline draws in on hover and stays on the current page.',
-    html: `<div class="stack">
-  <nav class="cluster" style="gap: var(--space-4)" aria-label="Example">
-    <a class="nav-link" href="#nav" aria-current="page">Audio</a><a class="nav-link" href="#nav">Home</a><a class="nav-link" href="#nav">Kitchen</a><a class="nav-link" href="#nav">Wear</a>
-  </nav>
-  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="#nav">Home</a></li><li><a href="#nav">Audio</a></li><li><a aria-current="page">Column speaker</a></li></ol></nav>
-</div>`,
-  },
-  {
-    id: 'mega',
-    name: 'Mega menu',
-    group: 'Navigation',
-    note: 'A full-width panel under the header: columns of links and a space for one feature. Click Audio to open it.',
-    html: `<div style="min-height: 20rem"><div style="position: relative">
-  <nav class="cluster" style="gap: var(--space-4)" aria-label="Example">
-    <button class="nav-link" aria-expanded="true" aria-controls="ex-mega" data-demo="mega">Audio</button><a class="nav-link" href="#mega">Home</a><a class="nav-link" href="#mega">Kitchen</a>
-  </nav>
-  <div class="mega" id="ex-mega" data-open="true"><div class="container mega-inner">
-    <div class="mega-col"><p class="label muted">Audio</p><a href="#mega">Speakers</a><a href="#mega">Radios</a><a href="#mega">Headphones</a></div>
-    <div class="mega-col"><p class="label muted">Lighting</p><a href="#mega">Desk lamps</a><a href="#mega">Floor lamps</a></div>
-    <div class="mega-col"><p class="label muted">Care</p><a href="#mega">Cables</a><a href="#mega">Cleaning</a></div>
-    <div class="mega-col"><p class="label muted">New in</p><a href="#mega">Column speaker</a><p class="muted">Room-filling sound from a slim case.</p></div>
-  </div></div>
-</div></div>`,
-  },
-  {
-    id: 'tabs',
-    name: 'Tabs',
-    group: 'Navigation',
-    note: 'For switching between views of the same thing.',
-    html: `<div class="tabs" role="tablist" aria-label="Product information">
-  <button class="tab" role="tab" aria-selected="true" data-demo="tab">Details</button>
-  <button class="tab" role="tab" aria-selected="false" data-demo="tab">Delivery</button>
-  <button class="tab" role="tab" aria-selected="false" data-demo="tab">Reviews (42)</button>
-</div>`,
-  },
-  {
-    id: 'pagination',
-    name: 'Pagination and filter chips',
-    group: 'Navigation',
-    note: 'Chips toggle filters; pages use the numeric font.',
-    html: `<div class="stack">
-  <div class="chips">
-    <button class="chip" aria-pressed="true" data-demo="toggle">Audio</button>
-    <button class="chip" aria-pressed="false" data-demo="toggle">Under £200</button>
-    <button class="chip" aria-pressed="false" data-demo="toggle">In stock</button>
-    <button class="chip">Clear ${i('close')}</button>
-  </div>
-  <nav class="pagination" aria-label="Pages">
-    <a class="icon-button" href="#pagination" aria-label="Previous page">${i('arrow-left')}</a>
-    <a class="page-link" href="#pagination" aria-current="page">1</a><a class="page-link" href="#pagination">2</a><a class="page-link" href="#pagination">3</a>
-    <a class="icon-button" href="#pagination" aria-label="Next page">${i('arrow-right')}</a>
-  </nav>
-</div>`,
-  },
-  {
-    id: 'prev-next',
-    name: 'Previous and next',
-    group: 'Navigation',
-    note: 'Two big links at the end of an article, a guide or a gallery. When there is no earlier or later page, the link is shown as unavailable.',
-    html: `<div class="stack">
-  <nav class="prev-next" aria-label="More guides">
-    <a class="prev-next-link" href="#prev-next" rel="prev"><span class="label muted">${i('arrow-left')} Previous</span><span class="prev-next-title">Choosing a lamp</span></a>
-    <a class="prev-next-link prev-next-forward" href="#prev-next" rel="next"><span class="label muted">Next ${i('arrow-right')}</span><span class="prev-next-title">Caring for brass</span></a>
-  </nav>
-  <nav class="prev-next" aria-label="First guide">
-    <span class="prev-next-link" aria-disabled="true"><span class="label muted">${i('arrow-left')} Previous</span><span class="prev-next-title">This is the first guide</span></span>
-    <a class="prev-next-link prev-next-forward" href="#prev-next" rel="next"><span class="label muted">Next ${i('arrow-right')}</span><span class="prev-next-title">Choosing a lamp</span></a>
-  </nav>
-</div>`,
-  },
-
-  // ---------- Feedback ----------
-  {
-    id: 'alerts',
-    name: 'Alerts',
-    group: 'Feedback',
-    note: 'A coloured edge and a light wash. Words first, colour second.',
-    html: `<div class="stack-tight stack">
-  <div class="alert alert-info" role="status">${i('info')}<p>Orders placed after 8pm ship the next day.</p></div>
-  <div class="alert alert-success" role="status">${i('check')}<p><b>Saved.</b> Your address is updated.</p></div>
-  <div class="alert alert-warning" role="status">${i('alert')}<p>Only 3 left in this colour.</p></div>
-  <div class="alert alert-danger" role="alert">${i('alert')}<p>Your card was declined. Try another card.</p></div>
-</div>`,
-  },
-  {
-    id: 'badges',
-    name: 'Badges and progress',
-    group: 'Feedback',
-    note: 'Badges sit on pictures. The bar shows how close the bag is to free delivery.',
-    html: `<div class="stack">
-  <div class="cluster"><span class="badge">Limited</span><span class="badge badge-new">New</span><span class="badge badge-sale">Sale</span><span class="badge badge-quiet">Made to order</span></div>
-  <div class="stack-tight stack" style="max-width: 24rem">
-    <p class="small">£60.00 away from free delivery</p>
-    <div class="progress" role="progressbar" aria-valuenow="76" aria-valuemin="0" aria-valuemax="100" aria-label="Free delivery" style="--value: 76"></div>
-  </div>
-</div>`,
-  },
-  {
-    id: 'toast',
-    name: 'Toast',
-    group: 'Feedback',
-    note: 'A short message that rises in and leaves by itself. Click the button to try it.',
-    html: `<button class="button button-outline" data-demo="toast">${i('bag')} Add to bag</button>`,
-  },
-  {
-    id: 'loading',
-    name: 'Loading and empty states',
-    group: 'Feedback',
-    note: 'Skeletons hold the shape while content loads. Empty states say what to do next.',
-    html: `<div class="grid">
-  <div class="stack-tight stack" aria-hidden="true">
-    <div class="skeleton" style="aspect-ratio: 4 / 5"></div>
-    <div class="skeleton" style="height: var(--space-3); width: 70%"></div>
-    <div class="skeleton" style="height: var(--space-3); width: 40%"></div>
-  </div>
-  <div class="empty">${i('bag')}<p class="title">Your bag is empty</p><p class="muted">Things you add will show here.</p><a class="button" href="#loading">Browse the shop</a></div>
-  <div class="empty"><span class="spinner" role="status" aria-label="Loading"></span><p class="muted small">Loading</p></div>
-</div>`,
-  },
-
-  // ---------- Overlays ----------
-  {
-    id: 'overlays',
-    name: 'Drawer, dialog and tooltip',
-    group: 'Overlays',
-    note: 'Built on the native dialog element, so focus and Escape work for free.',
-    html: `<div class="button-row">
-  <button class="button button-outline" data-demo="open" data-target="ex-drawer">Open drawer</button>
-  <button class="button button-outline" data-demo="open" data-target="ex-dialog">Open dialog</button>
-  <span class="tooltip" data-tip="Free returns within 30 days"><button class="icon-button" aria-label="Returns">${i('return')}</button></span>
-</div>
-<dialog class="drawer" id="ex-drawer" aria-labelledby="ex-drawer-t">
-  <div class="drawer-head"><h2 class="label" id="ex-drawer-t">Filters</h2><button class="icon-button" aria-label="Close" data-demo="close">${i('close')}</button></div>
-  <div class="drawer-body stack" style="padding-block: var(--space-4)"><label class="check"><input type="checkbox" /> In stock</label><label class="check"><input type="checkbox" /> On sale</label></div>
-  <div class="drawer-foot"><button class="button button-block" data-demo="close">Show 24 results</button></div>
-</dialog>
-<dialog class="dialog" id="ex-dialog" aria-labelledby="ex-dialog-t">
-  <div class="dialog-body"><h2 class="title" id="ex-dialog-t">Remove this item?</h2><p class="muted">You can add it again later.</p>
-  <div class="button-row"><button class="button button-danger" data-demo="close">Remove</button><button class="button button-ghost" data-demo="close">Keep it</button></div></div>
-</dialog>`,
-  },
-
-  // ---------- Content ----------
-  {
-    id: 'features',
-    name: 'Feature list',
-    group: 'Content',
-    note: 'Short facts in a row, separated by hairlines. No icon boxes.',
-    html: `<ul class="features" role="list">
-  <li>${i('truck')}<b>Free delivery</b><span class="muted small">On orders over £250</span></li>
-  <li>${i('return')}<b>30 day returns</b><span class="muted small">Free and easy</span></li>
-  <li>${i('lock')}<b>Secure checkout</b><span class="muted small">Card, Apple Pay, Klarna</span></li>
-</ul>`,
-  },
-  {
-    id: 'review',
-    name: 'Review',
-    group: 'Content',
-    note: 'Quotes use the display font.',
-    html: `<figure class="review">
-  <p class="rating"><span class="stars" role="img" aria-label="5 out of 5 stars" style="--rating: 5"></span></p>
-  <blockquote><p>"It does one thing and does it beautifully. The dial has the nicest click."</p></blockquote>
-  <figcaption class="muted small">Hana, verified buyer</figcaption>
-</figure>`,
-  },
-  {
-    id: 'section-header',
-    name: 'Section header',
-    group: 'Content',
-    note: 'A number or letter, then a title and subtitle. The marker is as tall as the two lines together, in any theme.',
-    html: `<div class="stack-loose stack">
-  <header class="section-header">
-    <span class="section-marker">1</span>
-    <div class="section-header-text">
-      <h2 class="section-title">Delivery</h2>
-      <p class="section-subtitle">Where should we send it?</p>
-    </div>
-  </header>
-  <header class="section-header">
-    <span class="section-marker">B</span>
-    <div class="section-header-text">
-      <h2 class="section-title">Forms</h2>
-      <p class="section-subtitle">Fields, choices and quantities.</p>
-    </div>
-  </header>
-</div>`,
-  },
-  {
-    id: 'accordion',
-    name: 'Accordion',
-    group: 'Content',
-    note: 'Questions and details. The accent plus is the button: it brightens on hover, turns into a minus when open, and the panel eases open where browsers allow.',
-    html: `<div class="accordion">
-  <details open><summary>Delivery</summary><div class="accordion-body"><p>Free on orders over £250, otherwise £6. Most orders arrive in 3 to 5 working days.</p></div></details>
-  <details><summary>Returns</summary><div class="accordion-body"><p>Send it back within 30 days for a full refund.</p></div></details>
-  <details><summary>Care</summary><div class="accordion-body"><p>Wipe with a dry cloth.</p></div></details>
-</div>`,
-  },
-  {
-    id: 'callout',
-    name: 'Callouts',
-    group: 'Content',
-    note: 'A note beside the text it explains. Alerts report what just happened; callouts explain.',
-    html: `<div class="stack">
-  <aside class="callout"><p class="label">Note</p><p>Orders placed before 2pm leave the same day.</p></aside>
-  <aside class="callout callout-info"><p class="label">Good to know</p><p>You can change the delivery address until the order ships.</p></aside>
-  <aside class="callout callout-success"><p class="label">What you should see</p><p>A green tick next to your order number.</p></aside>
-  <aside class="callout callout-warning"><p class="label">Before you start</p><p>Engraved items can't be returned.</p></aside>
-  <aside class="callout callout-tip"><p class="label">Tip</p><p>Wipe brass with a dry cloth, never a damp one.</p></aside>
-</div>`,
-  },
-  {
-    id: 'eyebrow',
-    name: 'Eyebrow',
-    group: 'Content',
-    note: 'A short overline above a heading: a category, a date or "New". An accent square leads it, in the mono font.',
-    html: `<div class="stack-tight stack">
-  <p class="eyebrow">Guides</p>
-  <h3>Looking after a lamp</h3>
-  <p class="muted">Five minutes a year keeps the finish as it was.</p>
-</div>`,
-  },
-  {
-    id: 'code-block',
-    name: 'Code block',
-    group: 'Content',
-    note: 'A file or a command, with its name and a Copy button. Diff lines show what changed, with a sign as well as a colour.',
-    html: `<figure class="code-block">
-  <figcaption class="code-block-head"><span class="code-block-name">src/content/home.json</span>
-    <button class="button button-s button-ghost" type="button" data-demo="copy-code">${i('copy', 'icon-lead')}<span>Copy</span></button></figcaption>
-  <pre class="code-block-body" tabindex="0"><code><span class="code-line">{</span><span class="code-line code-del"><span class="sr-only">Removed: </span>  "heading": "A friendly website"</span><span class="code-line code-add"><span class="sr-only">Added: </span>  "heading": "Fresh bread every morning"</span><span class="code-line">}</span></code></pre>
-</figure>`,
-  },
-  {
-    id: 'status-list',
-    name: 'Status list',
-    group: 'Content',
-    note: 'Where each step stands: done, current, upcoming or locked. For order tracking, checklists and roadmaps. A title can be a link.',
-    html: `<ol class="status-list">
-  <li class="status-item is-done"><span class="status-marker">${i('check')}</span><div class="status-body"><p class="status-title">Order placed</p><p class="status-note">Mon 12 Dec</p></div></li>
-  <li class="status-item is-done"><span class="status-marker">${i('check')}</span><div class="status-body"><p class="status-title">Packed</p><p class="status-note">Tue 13 Dec</p></div></li>
-  <li class="status-item" aria-current="step"><span class="status-marker">3</span><div class="status-body"><p class="status-title"><a href="#status-list">On its way</a></p><p class="status-note">Tracking updates every few hours</p></div></li>
-  <li class="status-item"><span class="status-marker">4</span><div class="status-body"><p class="status-title">Delivered</p></div></li>
-  <li class="status-item is-locked" aria-disabled="true"><span class="status-marker">${i('lock')}</span><div class="status-body"><p class="status-title">Leave a review</p><p class="status-note">Opens once it arrives</p></div></li>
-</ol>`,
-  },
-  {
-    id: 'content-card',
-    name: 'Content cards',
-    group: 'Content',
-    note: 'A box for one self-contained piece: a guide, a plan, an article. Hover a link card; the other two show selected and unavailable.',
-    html: `<div class="grid">
-  <a class="card card-link" href="#content-card"><p class="eyebrow">Guide</p><h3 class="card-title">Looking after a lamp</h3><p class="muted">Five minutes a year keeps the finish as it was.</p><div class="card-foot"><span class="muted small">4 min read</span>${i('arrow-right')}</div></a>
-  <article class="card" aria-current="true"><p class="eyebrow">Plan</p><h3 class="card-title">Care and repair</h3><p class="muted">Free servicing for five years.</p><div class="card-foot"><span class="muted small">Selected</span>${i('check')}</div></article>
-  <article class="card" aria-disabled="true"><p class="eyebrow">Plan</p><h3 class="card-title">Trade account</h3><p class="muted">Opens after your third order.</p><div class="card-foot"><span class="muted small">Locked</span>${i('lock')}</div></article>
-</div>`,
-  },
-  {
-    id: 'newsletter',
-    name: 'Newsletter sign-up',
-    group: 'Content',
-    note: 'One field, one button.',
-    html: `<form class="newsletter" data-demo="form">
-  <label class="label" for="ex-nl">New things, once a month</label>
-  <div class="input-group"><input class="input" id="ex-nl" type="email" placeholder="Email" /><button class="button" type="submit">${i('arrow-right')}<span class="sr-only">Sign up</span></button></div>
-</form>`,
-  },
-  {
-    id: 'table',
-    name: 'Table',
-    group: 'Content',
-    note: 'For specs and order history. Numbers align right.',
-    html: `<table class="table">
-  <thead><tr><th>Order</th><th>Date</th><th>Status</th><th class="numeric">Total</th></tr></thead>
-  <tbody>
-    <tr><td>#40118</td><td>12 Dec</td><td><span class="stock stock-in"><span class="dot"></span>Delivered</span></td><td class="numeric">£349.00</td></tr>
-    <tr><td>#40211</td><td>19 Dec</td><td><span class="stock stock-low"><span class="dot"></span>On its way</span></td><td class="numeric">£96.00</td></tr>
-  </tbody>
-</table>`,
-  },
-
-  // ---------- Charts: Angular components from angular/charts (see docs/charts.md) ----------
+  // Charts from here on: Angular components from angular/charts (see docs/charts.md)
+  // ---------- Key figures ----------
   {
     id: 'metric',
     name: 'Metric tile',
-    group: 'Numbers',
+    group: 'Key figures',
     demo: 'metric',
     note: 'One number, how it changed and its trend. A word says whether the change is good, not only the colour.',
     html: `<div class="metrics">
@@ -637,9 +745,45 @@ export const EXAMPLES: Example[] = [
 </div>`,
   },
   {
+    id: 'progress-ring',
+    name: 'Progress ring',
+    group: 'Key figures',
+    demo: 'ring',
+    note: 'How much of one goal is done. The small mark is the target.',
+    html: `<sg-progress-ring size="s" label="Profile" note="4 of 5 steps" [value]="4" [max]="5" />
+<sg-progress-ring label="Storage" note="18 of 25 GB" [value]="18" [max]="25" />
+<sg-progress-ring size="l" label="Yearly goal" note="Target by now: 75%" [value]="68" [target]="75" />`,
+  },
+  {
+    id: 'sparkline',
+    name: 'Sparkline',
+    group: 'Key figures',
+    demo: 'sparkline',
+    note: 'The shape of a trend, with no axes. Always next to the number it explains.',
+    html: `<sg-sparkline size="s" [values]="visitors" label="Rising over twelve months" />
+<sg-sparkline [values]="visitors" label="Rising over twelve months" />
+<sg-sparkline size="l" [values]="visitors" label="Rising over twelve months" />`,
+  },
+  {
+    id: 'data-table',
+    name: 'Data table',
+    group: 'Key figures',
+    demo: 'data-table',
+    note: 'Exact numbers. Press a heading to sort. The total stays last, and the headings stay put when the rows scroll.',
+    html: `<sg-data-table sortable caption="Channels this month" [rows]="rows" [total]="total"
+  [columns]="[
+    { key: 'channel', label: 'Channel' },
+    { key: 'visits', label: 'Visits', kind: 'number' },
+    { key: 'change', label: 'On last month', kind: 'change' },
+    { key: 'trend', label: 'Twelve months', kind: 'trend' }
+  ]" />`,
+  },
+
+  // ---------- Trends ----------
+  {
     id: 'line-chart',
     name: 'Line chart',
-    group: 'Over time',
+    group: 'Trends',
     demo: 'line',
     note: 'Change over time. Point, tap, or tab to it and use the arrow keys to read each value. The button swaps it for a table.',
     html: `<sg-line-chart heading="Visitors are ahead of last year" note="Visitors a month"
@@ -652,7 +796,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'line-chart-sizes',
     name: 'Line chart, comparing several',
-    group: 'Over time',
+    group: 'Trends',
     demo: 'line-several',
     note: 'Up to five series, in colours that stay apart for colour-blind readers. This one is small: size="s".',
     html: `<sg-line-chart size="s" heading="Visitors by channel" note="Thousands a month" labelName="Month"
@@ -664,9 +808,22 @@ export const EXAMPLES: Example[] = [
   ]" />`,
   },
   {
+    id: 'range-band',
+    name: 'Range band and forecast',
+    group: 'Trends',
+    demo: 'range',
+    note: 'A line chart with a range round it: what is normal, or how sure a forecast is. The forecast is dashed.',
+    html: `<sg-line-chart heading="On course for 44,000 visitors by December" note="Visitors a month"
+  labelName="Month" [labels]="months" forecastFrom="Jul"
+  [band]="{ name: 'Likely range', low: low, high: high }"
+  [series]="[{ name: 'Visitors', values: visitors }]" />`,
+  },
+
+  // ---------- Comparisons ----------
+  {
     id: 'bar-chart',
     name: 'Bar chart',
-    group: 'Side by side',
+    group: 'Comparisons',
     demo: 'bar',
     note: 'Compares amounts. Stack the bars to show parts of a total. The scale always starts at zero.',
     html: `<sg-bar-chart stacked heading="Requests by outcome" note="Requests a month" labelName="Month"
@@ -679,7 +836,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'bar-chart-across',
     name: 'Bar chart, on its side',
-    group: 'Side by side',
+    group: 'Comparisons',
     demo: 'bar-across',
     note: 'For rankings and long names. Pick out one bar and the rest go grey.',
     html: `<sg-bar-chart across values size="s" highlight="Email" heading="Email brings the most sign-ups"
@@ -688,54 +845,9 @@ export const EXAMPLES: Example[] = [
   [series]="[{ name: 'Sign-ups', values: [412, 365, 240, 118, 64] }]" />`,
   },
   {
-    id: 'progress-ring',
-    name: 'Progress ring',
-    group: 'Numbers',
-    demo: 'ring',
-    note: 'How much of one goal is done. The small mark is the target.',
-    html: `<sg-progress-ring size="s" label="Profile" note="4 of 5 steps" [value]="4" [max]="5" />
-<sg-progress-ring label="Storage" note="18 of 25 GB" [value]="18" [max]="25" />
-<sg-progress-ring size="l" label="Yearly goal" note="Target by now: 75%" [value]="68" [target]="75" />`,
-  },
-  {
-    id: 'sparkline',
-    name: 'Sparkline',
-    group: 'Numbers',
-    demo: 'sparkline',
-    note: 'The shape of a trend, with no axes. Always next to the number it explains.',
-    html: `<sg-sparkline size="s" [values]="visitors" label="Rising over twelve months" />
-<sg-sparkline [values]="visitors" label="Rising over twelve months" />
-<sg-sparkline size="l" [values]="visitors" label="Rising over twelve months" />`,
-  },
-  {
-    id: 'data-table',
-    name: 'Data table',
-    group: 'Numbers',
-    demo: 'data-table',
-    note: 'Exact numbers. Press a heading to sort. The total stays last, and the headings stay put when the rows scroll.',
-    html: `<sg-data-table sortable caption="Channels this month" [rows]="rows" [total]="total"
-  [columns]="[
-    { key: 'channel', label: 'Channel' },
-    { key: 'visits', label: 'Visits', kind: 'number' },
-    { key: 'change', label: 'On last month', kind: 'change' },
-    { key: 'trend', label: 'Twelve months', kind: 'trend' }
-  ]" />`,
-  },
-  {
-    id: 'range-band',
-    name: 'Range band and forecast',
-    group: 'Over time',
-    demo: 'range',
-    note: 'A line chart with a range round it: what is normal, or how sure a forecast is. The forecast is dashed.',
-    html: `<sg-line-chart heading="On course for 44,000 visitors by December" note="Visitors a month"
-  labelName="Month" [labels]="months" forecastFrom="Jul"
-  [band]="{ name: 'Likely range', low: low, high: high }"
-  [series]="[{ name: 'Visitors', values: visitors }]" />`,
-  },
-  {
     id: 'before-after',
     name: 'Before and after',
-    group: 'Side by side',
+    group: 'Comparisons',
     demo: 'before-after',
     note: 'The gap between two readings for each item. Grey is before, colour is after.',
     html: `<sg-before-after-chart values size="s" heading="Four of five pages load faster"
@@ -749,7 +861,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'share-bar',
     name: 'Share bar',
-    group: 'Side by side',
+    group: 'Comparisons',
     demo: 'share',
     note: 'The parts of one whole, where you might reach for a pie. Each share is written in the key.',
     html: `<sg-share-bar heading="People take the largest share" note="Yearly budget"
@@ -762,10 +874,12 @@ export const EXAMPLES: Example[] = [
     { name: 'Other', value: 22000, compare: true }
   ]" />`,
   },
+
+  // ---------- Relationships ----------
   {
     id: 'heatmap',
     name: 'Heatmap',
-    group: 'Patterns and links',
+    group: 'Relationships',
     demo: 'heatmap',
     note: 'A stronger colour means a higher number. For finding when or where things cluster. The arrow keys move over the grid.',
     html: `<sg-heatmap heading="Late mornings on weekdays are busiest" note="Visits an hour"
@@ -774,7 +888,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'quadrant',
     name: 'Quadrant',
-    group: 'Patterns and links',
+    group: 'Relationships',
     demo: 'quadrant',
     note: 'Ranks items on two measures. Name the corners, so the reader knows what each one means.',
     html: `<sg-quadrant-chart size="l" heading="Start with better search" note="Ideas scored from 0 to 10"
@@ -790,7 +904,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'node-graph',
     name: 'Node graph',
-    group: 'Patterns and links',
+    group: 'Relationships',
     demo: 'nodes',
     note: 'What connects to what. Point at a node to see its links. More links make a bigger node.',
     html: `<sg-node-graph size="l" heading="How the systems connect" nodeName="System"

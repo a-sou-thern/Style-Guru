@@ -6,118 +6,111 @@ import {
   inject,
   input,
 } from '@angular/core';
-import { DomSanitizer, type SafeHtml } from '@angular/platform-browser';
-import { EXAMPLES, type Example } from '../data/examples';
+import { DomSanitizer } from '@angular/platform-browser';
+import { RouterLink } from '@angular/router';
+import { CATALOGUES, type CataloguePage } from '../data/catalogue';
+import { EXAMPLES } from '../data/examples';
+import { CatalogueNav } from '../layout/catalogue-nav';
 import { Cart } from '../shared/cart';
 import { ChartDemo } from '../shared/chart-demo';
 import { Icon } from '../shared/icon';
 
-/** The two catalogue pages. They share everything but their words and their groups. */
-const CATALOGUES = {
-  components: {
-    title: 'Components',
-    lead: 'Plain HTML and Style-Guru classes. What you see is the code below it, so you can copy it into any site.',
-    groups: [
-      { name: 'Actions', note: 'Buttons and the things you press.' },
-      { name: 'Forms', note: 'Fields, choices and quantities.' },
-      { name: 'Shop', note: 'Cards, prices, pickers and the bag.' },
-      { name: 'Navigation', note: 'Getting around the site.' },
-      { name: 'Feedback', note: 'Alerts, badges and progress.' },
-      { name: 'Overlays', note: 'Drawers, dialogs and tooltips.' },
-      { name: 'Content', note: 'Words, pictures and tables.' },
-    ],
-  },
-  charts: {
-    title: 'Charts',
-    lead: 'Angular components that draw from your data, in three sizes. Point, tap or use the arrow keys to read a value, or swap a chart for its table.',
-    groups: [
-      { name: 'Numbers', note: 'Single figures, goals and exact values.' },
-      { name: 'Over time', note: 'What changed, and where it is heading.' },
-      { name: 'Side by side', note: 'Amounts, gaps and shares.' },
-      { name: 'Patterns and links', note: 'Where things cluster, rank and connect.' },
-    ],
-  },
-} as const;
-
+/** One group of the Interface, Content, Shop or Charts pages: each example live, with its code to copy. */
 @Component({
-  selector: 'sg-components',
+  selector: 'sg-catalogue-group',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ChartDemo, Icon],
+  imports: [CatalogueNav, ChartDemo, Icon, RouterLink],
   host: { '(click)': 'onClick($event)', '(submit)': '$event.preventDefault()' },
   template: `
     <div class="container section">
       <div class="split split-aside">
-        <nav class="sticky stack-tight stack toc" [attr.aria-label]="catalogue().title">
-          @for (g of groups(); track g.name) {
-            <p class="label muted">{{ g.name }}</p>
-            @for (e of g.items; track e.id) {
-              <a class="nav-link" [href]="'/' + page() + '#' + e.id">{{ e.name }}</a>
-            }
-          }
-        </nav>
+        <sg-catalogue-nav [page]="page()" [current]="group()" />
         <div class="stack-loose stack">
           <header class="stack">
-            <h1>{{ catalogue().title }}</h1>
-            <p class="lead">{{ catalogue().lead }}</p>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <ol>
+                <li>
+                  <a [routerLink]="['/', page()]">{{ catalogue().title }}</a>
+                </li>
+                <li>
+                  <a aria-current="page">{{ open().name }}</a>
+                </li>
+              </ol>
+            </nav>
+            <h1>{{ open().name }}</h1>
+            <p class="lead">{{ open().note }}</p>
           </header>
-          @for (g of groups(); track g.name; let n = $index) {
-            <section class="stack-loose stack">
+          @for (e of open().items; track e.id) {
+            <article class="example stack-loose stack" [id]="e.id">
               <header class="section-header">
-                <span class="section-marker">{{ letters[n] }}</span>
+                <span class="section-marker" aria-hidden="true">{{ $index + 1 }}</span>
                 <div class="section-header-text">
-                  <h2 class="section-title">{{ g.name }}</h2>
-                  <p class="section-subtitle">{{ g.note }}</p>
+                  <h2 class="section-title">{{ e.name }}</h2>
+                  <p class="section-subtitle">{{ e.note }}</p>
                 </div>
               </header>
-              @for (e of g.items; track e.id) {
-                <article class="example" [id]="e.id">
-                  <div class="example-head">
-                    <h3>{{ e.name }}</h3>
-                    <p class="muted small">{{ e.note }}</p>
+              <div class="example-box">
+                @if (e.demo) {
+                  <div class="example-demo"><sg-chart-demo [name]="e.demo" /></div>
+                } @else {
+                  <div class="example-demo" [innerHTML]="html[e.id]"></div>
+                }
+                <details class="example-code">
+                  <summary class="label">{{ e.demo ? 'Angular' : 'HTML' }}</summary>
+                  <div class="code">
+                    <button
+                      class="button button-s button-outline code-copy"
+                      type="button"
+                      [attr.data-copy]="e.id"
+                    >
+                      <sg-icon name="copy" extra="icon-lead" /><span>Copy</span>
+                    </button>
+                    <pre><code>{{ e.html }}</code></pre>
                   </div>
-                  @if (e.demo) {
-                    <div class="example-demo"><sg-chart-demo [name]="e.demo" /></div>
-                  } @else {
-                    <div class="example-demo" [innerHTML]="html[e.id]"></div>
-                  }
-                  <details class="example-code">
-                    <summary class="label">{{ e.demo ? 'Angular' : 'HTML' }}</summary>
-                    <div class="code">
-                      <button
-                        class="button button-s button-outline code-copy"
-                        type="button"
-                        [attr.data-copy]="e.id"
-                      >
-                        <sg-icon name="copy" extra="icon-lead" /><span>Copy</span>
-                      </button>
-                      <pre><code>{{ e.html }}</code></pre>
-                    </div>
-                  </details>
-                </article>
-              }
-            </section>
+                </details>
+              </div>
+            </article>
           }
+          <nav class="prev-next" aria-label="More groups">
+            @if (previous(); as g) {
+              <a class="prev-next-link" [routerLink]="['/', page(), g.slug]" rel="prev">
+                <span class="label muted"><sg-icon name="arrow-left" /> Previous</span>
+                <span class="prev-next-title">{{ g.name }}</span>
+              </a>
+            }
+            @if (next(); as g) {
+              <a
+                class="prev-next-link prev-next-forward"
+                [routerLink]="['/', page(), g.slug]"
+                rel="next"
+              >
+                <span class="label muted">Next <sg-icon name="arrow-right" /></span>
+                <span class="prev-next-title">{{ g.name }}</span>
+              </a>
+            }
+          </nav>
         </div>
       </div>
     </div>
   `,
 })
-export class ComponentsPage {
+export class CatalogueGroupPage {
   private readonly cart = inject(Cart);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  protected readonly letters = 'ABCDEFGHIJ';
-  /** Which catalogue to show. The route sets it. */
-  readonly page = input<keyof typeof CATALOGUES>('components');
+  private readonly sanitizer = inject(DomSanitizer);
+  /** Which catalogue, and the slug of the group to show. The route sets both. */
+  readonly page = input.required<CataloguePage>();
+  readonly group = input.required<string>();
   protected readonly catalogue = computed(() => CATALOGUES[this.page()]);
-  protected readonly groups = computed(() =>
-    this.catalogue().groups.map((g) => ({
-      ...g,
-      items: EXAMPLES.filter((e) => e.group === g.name),
-    })),
+  private readonly index = computed(() =>
+    this.catalogue().groups.findIndex((g) => g.slug === this.group()),
   );
-  // The examples are this repo's own static HTML, written above; nothing from users goes in.
-  protected readonly html: Record<string, SafeHtml> = Object.fromEntries(
-    EXAMPLES.map((e: Example) => [e.id, inject(DomSanitizer).bypassSecurityTrustHtml(e.html)]),
+  protected readonly open = computed(() => this.catalogue().groups[this.index()]);
+  protected readonly previous = computed(() => this.catalogue().groups[this.index() - 1]);
+  protected readonly next = computed(() => this.catalogue().groups[this.index() + 1]);
+  // The examples are this repo's own static HTML; nothing from users goes in.
+  protected readonly html = Object.fromEntries(
+    EXAMPLES.map((e) => [e.id, this.sanitizer.bypassSecurityTrustHtml(e.html)]),
   );
 
   /** Shows "Copied" and a tick on a Copy button for a moment. */
@@ -134,7 +127,10 @@ export class ComponentsPage {
 
   /** Wires up the data-demo attributes in the examples. A real site does this in its components. */
   protected onClick(event: MouseEvent): void {
-    const el = (event.target as HTMLElement).closest<HTMLElement>('[data-demo], [data-copy]');
+    const target = event.target as HTMLElement;
+    // The links in the examples go nowhere.
+    if (target.closest('.example-demo a[href^="#"]')) event.preventDefault();
+    const el = target.closest<HTMLElement>('[data-demo], [data-copy]');
     if (!el) return;
     const copy = el.dataset['copy'];
     if (copy) {
@@ -176,6 +172,13 @@ export class ComponentsPage {
         el.parentElement?.parentElement
           ?.querySelector('.mega')
           ?.setAttribute('data-open', String(open));
+        break;
+      }
+      case 'side-nav': {
+        const link = target.closest('a[href]');
+        if (!link) return;
+        el.querySelector('[aria-current]')?.removeAttribute('aria-current');
+        link.setAttribute('aria-current', 'page');
         break;
       }
       case 'single':
