@@ -16,7 +16,7 @@ import { CATALOGUES, type CataloguePage } from '../data/catalogue';
             class="side-nav-link"
             [routerLink]="['/', page()]"
             [attr.aria-current]="current() ? null : 'page'"
-            >All {{ catalogue().title.toLowerCase() }}</a
+            >Overview</a
           >
         </li>
         @for (g of catalogue().groups; track g.slug) {
