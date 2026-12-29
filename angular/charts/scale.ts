@@ -37,3 +37,102 @@ export const round = (n: number): number => Math.round(n * 100) / 100;
  * monospace), so labels never touch in any theme.
  */
 export const labelWidth = (text: string): number => text.length * 7.6;
+
+export interface Box {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+}
+const overlap = (a: Box, b: Box): boolean =>
+  a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+
+export interface Line {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+}
+/** Whether a line passes through a box: clip the line to the box and see if any is left. */
+function crosses({ x1, y1, x2, y2 }: Line, box: Box): boolean {
+  let from = 0;
+  let to = 1;
+  for (const [start, step, low, high] of [
+    [x1, x2 - x1, box.left, box.right],
+    [y1, y2 - y1, box.top, box.bottom],
+  ]) {
+    if (step === 0) {
+      if (start < low || start > high) return false;
+      continue;
+    }
+    const a = (low - start) / step;
+    const b = (high - start) / step;
+    from = Math.max(from, Math.min(a, b));
+    to = Math.min(to, Math.max(a, b));
+  }
+  return from <= to;
+}
+
+export interface PlacedLabel {
+  x: number;
+  y: number;
+  anchor: 'start' | 'middle' | 'end';
+}
+
+/**
+ * Finds a clear spot beside each dot for its name: right, left, above, then below. A name with no
+ * clear spot gets null and is left out, because the tooltip and the table still have it. The first
+ * dots are placed first, so put the important ones at the front. A name crosses a line only when every
+ * other spot is taken.
+ */
+export function placeLabels(
+  dots: readonly { x: number; y: number; r: number; text: string }[],
+  bounds: Box,
+  blocked: readonly Box[] = [],
+  lines: readonly Line[] = [],
+): (PlacedLabel | null)[] {
+  const around = (x: number, y: number, r: number): Box => ({
+    left: x - r,
+    right: x + r,
+    top: y - r,
+    bottom: y + r,
+  });
+  const taken = [...blocked, ...dots.map((d) => around(d.x, d.y, d.r))];
+  return dots.map(({ x, y, r, text }) => {
+    const w = labelWidth(text);
+    const gap = r + 6;
+    const spots: (PlacedLabel & { left: number })[] = [
+      { x: x + gap, y, anchor: 'start', left: x + gap },
+      { x: x - gap, y, anchor: 'end', left: x - gap - w },
+      { x, y: y - gap - 5, anchor: 'middle', left: x - w / 2 },
+      { x, y: y + gap + 5, anchor: 'middle', left: x - w / 2 },
+    ];
+    let second: { box: Box; spot: PlacedLabel } | null = null;
+    for (const { left, ...spot } of spots) {
+      const box = { left, right: left + w, top: spot.y - 7, bottom: spot.y + 7 };
+      const inside =
+        box.left >= bounds.left &&
+        box.right <= bounds.right &&
+        box.top >= bounds.top &&
+        box.bottom <= bounds.bottom;
+      if (inside && !taken.some((t) => overlap(t, box))) {
+        if (!lines.some((l) => crosses(l, box))) {
+          taken.push(box);
+          return spot;
+        }
+        second ??= { box, spot };
+      }
+    }
+    if (second) taken.push(second.box);
+    return second?.spot ?? null;
+  });
+}
+
+/** The dot nearest a point. */
+export function nearest(dots: readonly { x: number; y: number }[], x: number, y: number): number {
+  let best = 0;
+  dots.forEach((d, i) => {
+    if (Math.hypot(d.x - x, d.y - y) < Math.hypot(dots[best].x - x, dots[best].y - y)) best = i;
+  });
+  return best;
+}

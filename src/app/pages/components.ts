@@ -1,20 +1,43 @@
-import { ChangeDetectionStrategy, Component, ElementRef, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  computed,
+  inject,
+  input,
+} from '@angular/core';
 import { DomSanitizer, type SafeHtml } from '@angular/platform-browser';
 import { EXAMPLES, type Example } from '../data/examples';
 import { Cart } from '../shared/cart';
 import { ChartDemo } from '../shared/chart-demo';
 import { Icon } from '../shared/icon';
 
-const GROUPS = [
-  { name: 'Actions', note: 'Buttons and the things you press.' },
-  { name: 'Forms', note: 'Fields, choices and quantities.' },
-  { name: 'Shop', note: 'Cards, prices, pickers and the bag.' },
-  { name: 'Navigation', note: 'Getting around the site.' },
-  { name: 'Feedback', note: 'Alerts, badges and progress.' },
-  { name: 'Overlays', note: 'Drawers, dialogs and tooltips.' },
-  { name: 'Content', note: 'Words, pictures and tables.' },
-  { name: 'Charts', note: 'Metrics, charts and data tables, as Angular components.' },
-] as const;
+/** The two catalogue pages. They share everything but their words and their groups. */
+const CATALOGUES = {
+  components: {
+    title: 'Components',
+    lead: 'Plain HTML and Style-Guru classes. What you see is the code below it, so you can copy it into any site.',
+    groups: [
+      { name: 'Actions', note: 'Buttons and the things you press.' },
+      { name: 'Forms', note: 'Fields, choices and quantities.' },
+      { name: 'Shop', note: 'Cards, prices, pickers and the bag.' },
+      { name: 'Navigation', note: 'Getting around the site.' },
+      { name: 'Feedback', note: 'Alerts, badges and progress.' },
+      { name: 'Overlays', note: 'Drawers, dialogs and tooltips.' },
+      { name: 'Content', note: 'Words, pictures and tables.' },
+    ],
+  },
+  charts: {
+    title: 'Charts',
+    lead: 'Angular components that draw from your data, in three sizes. Point, tap or use the arrow keys to read a value, or swap a chart for its table.',
+    groups: [
+      { name: 'Numbers', note: 'Single figures, goals and exact values.' },
+      { name: 'Over time', note: 'What changed, and where it is heading.' },
+      { name: 'Side by side', note: 'Amounts, gaps and shares.' },
+      { name: 'Patterns and links', note: 'Where things cluster, rank and connect.' },
+    ],
+  },
+} as const;
 
 @Component({
   selector: 'sg-components',
@@ -24,23 +47,20 @@ const GROUPS = [
   template: `
     <div class="container section">
       <div class="split split-aside">
-        <nav class="sticky stack-tight stack toc" aria-label="Components">
-          @for (g of groups; track g.name) {
+        <nav class="sticky stack-tight stack toc" [attr.aria-label]="catalogue().title">
+          @for (g of groups(); track g.name) {
             <p class="label muted">{{ g.name }}</p>
             @for (e of g.items; track e.id) {
-              <a class="nav-link" [href]="'/components#' + e.id">{{ e.name }}</a>
+              <a class="nav-link" [href]="'/' + page() + '#' + e.id">{{ e.name }}</a>
             }
           }
         </nav>
         <div class="stack-loose stack">
           <header class="stack">
-            <h1>Components</h1>
-            <p class="lead">
-              Plain HTML and Style-Guru classes, and Angular components for charts. What you see is
-              the code below it, so you can copy it into any site.
-            </p>
+            <h1>{{ catalogue().title }}</h1>
+            <p class="lead">{{ catalogue().lead }}</p>
           </header>
-          @for (g of groups; track g.name; let n = $index) {
+          @for (g of groups(); track g.name; let n = $index) {
             <section class="stack-loose stack">
               <header class="section-header">
                 <span class="section-marker">{{ letters[n] }}</span>
@@ -86,10 +106,15 @@ export class ComponentsPage {
   private readonly cart = inject(Cart);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   protected readonly letters = 'ABCDEFGHIJ';
-  protected readonly groups = GROUPS.map((g) => ({
-    ...g,
-    items: EXAMPLES.filter((e) => e.group === g.name),
-  }));
+  /** Which catalogue to show. The route sets it. */
+  readonly page = input<keyof typeof CATALOGUES>('components');
+  protected readonly catalogue = computed(() => CATALOGUES[this.page()]);
+  protected readonly groups = computed(() =>
+    this.catalogue().groups.map((g) => ({
+      ...g,
+      items: EXAMPLES.filter((e) => e.group === g.name),
+    })),
+  );
   // The examples are this repo's own static HTML, written above; nothing from users goes in.
   protected readonly html: Record<string, SafeHtml> = Object.fromEntries(
     EXAMPLES.map((e: Example) => [e.id, inject(DomSanitizer).bypassSecurityTrustHtml(e.html)]),

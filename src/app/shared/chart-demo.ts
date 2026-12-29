@@ -1,10 +1,15 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import {
   BarChart,
+  BeforeAfterChart,
   DataTable,
+  Heatmap,
   LineChart,
   Metric,
+  NodeGraph,
   ProgressRing,
+  QuadrantChart,
+  ShareBar,
   Sparkline,
   percentChange,
   type TableColumn,
@@ -13,6 +18,18 @@ import {
 import type { ChartDemoName } from '../data/examples';
 import {
   CHANNELS,
+  DAYS,
+  FORECAST,
+  FORECAST_HIGH,
+  FORECAST_LOW,
+  HOURS,
+  IDEAS,
+  LOAD_AFTER,
+  LOAD_BEFORE,
+  PAGES,
+  SYSTEMS,
+  SYSTEM_LINKS,
+  VISITS,
   FOLLOW_UP,
   MONTHS,
   REPLY,
@@ -26,7 +43,19 @@ import {
 @Component({
   selector: 'sg-chart-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [BarChart, DataTable, LineChart, Metric, ProgressRing, Sparkline],
+  imports: [
+    BarChart,
+    BeforeAfterChart,
+    DataTable,
+    Heatmap,
+    LineChart,
+    Metric,
+    NodeGraph,
+    ProgressRing,
+    QuadrantChart,
+    ShareBar,
+    Sparkline,
+  ],
   template: `
     @switch (name()) {
       @case ('metric') {
@@ -119,6 +148,82 @@ import {
           <sg-sparkline size="l" [values]="visitors" label="Rising over twelve months" />
         </div>
       }
+      @case ('range') {
+        <sg-line-chart
+          heading="On course for 44,000 visitors by December"
+          note="Visitors a month"
+          labelName="Month"
+          forecastFrom="Jul"
+          [labels]="months"
+          [band]="{ name: 'Likely range', low: forecastLow, high: forecastHigh }"
+          [series]="[{ name: 'Visitors', values: forecast }]"
+        />
+      }
+      @case ('before-after') {
+        <sg-before-after-chart
+          values
+          size="s"
+          heading="Four of five pages load faster"
+          note="Seconds to load"
+          labelName="Page"
+          [format]="{ minimumFractionDigits: 1 }"
+          [labels]="pages"
+          [series]="[
+            { name: 'May', values: loadBefore, compare: true },
+            { name: 'June', values: loadAfter },
+          ]"
+        />
+      }
+      @case ('share') {
+        <sg-share-bar
+          heading="People take the largest share"
+          note="Yearly budget"
+          partName="Area"
+          valueName="Budget"
+          [format]="{ style: 'currency', currency: 'GBP', maximumFractionDigits: 0 }"
+          [parts]="[
+            { name: 'People', value: 88000 },
+            { name: 'Tools', value: 54000 },
+            { name: 'Advertising', value: 36000 },
+            { name: 'Other', value: 22000, compare: true },
+          ]"
+        />
+      }
+      @case ('heatmap') {
+        <sg-heatmap
+          heading="Late mornings on weekdays are busiest"
+          note="Visits an hour"
+          valueName="Visits"
+          rowName="Day"
+          [labels]="hoursOfDay"
+          [rowLabels]="days"
+          [values]="visits"
+        />
+      }
+      @case ('quadrant') {
+        <sg-quadrant-chart
+          size="l"
+          heading="Start with better search"
+          note="Ideas scored from 0 to 10"
+          xName="Effort"
+          yName="Impact"
+          pointName="Idea"
+          highlight="Better search"
+          [xRange]="[0, 10]"
+          [yRange]="[0, 10]"
+          [corners]="['Do first', 'Plan', 'Fill in', 'Leave']"
+          [points]="ideas"
+        />
+      }
+      @case ('nodes') {
+        <sg-node-graph
+          size="l"
+          heading="How the systems connect"
+          nodeName="System"
+          [nodes]="systems"
+          [links]="systemLinks"
+        />
+      }
       @case ('data-table') {
         <sg-data-table
           sortable
@@ -139,6 +244,18 @@ export class ChartDemo {
   protected readonly hours = REPLY;
   protected readonly solved = SOLVED;
   protected readonly followUp = FOLLOW_UP;
+  protected readonly forecast = FORECAST;
+  protected readonly forecastLow = FORECAST_LOW;
+  protected readonly forecastHigh = FORECAST_HIGH;
+  protected readonly pages = PAGES;
+  protected readonly loadBefore = LOAD_BEFORE;
+  protected readonly loadAfter = LOAD_AFTER;
+  protected readonly hoursOfDay = HOURS;
+  protected readonly days = DAYS;
+  protected readonly visits = VISITS;
+  protected readonly ideas = IDEAS;
+  protected readonly systems = SYSTEMS;
+  protected readonly systemLinks = SYSTEM_LINKS;
   protected readonly channels = CHANNELS.slice(0, 3).map((c) => ({
     name: c.name,
     values: c.visits,

@@ -156,8 +156,9 @@ export class SiteHeader {
     { path: '/', label: 'Overview', exact: true },
     { path: '/foundations', label: 'Foundations', exact: false },
     { path: '/components', label: 'Components', exact: false },
-    { path: '/dashboard', label: 'Example dashboard', exact: false },
-    { path: '/shop', label: 'Example shop', exact: false },
+    { path: '/charts', label: 'Charts', exact: false },
+    { path: '/dashboard', label: 'Dashboard', exact: false },
+    { path: '/shop', label: 'Shop', exact: false },
   ];
 
   constructor() {

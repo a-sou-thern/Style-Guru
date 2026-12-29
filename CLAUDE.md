@@ -11,8 +11,8 @@ Read README.md for the principles and docs/using-style-guru.md for how sites use
 - New token: add it to `styles/tokens.json`, then to every theme, light and dark.
 - New component: a CSS file in `styles/components/` that starts with a comment showing its markup,
   imported from `styles/index.css`, and an entry in `src/app/data/examples.ts` so it shows on the
-  Components page. Give it hover, focus, active and disabled states, and motion on the shared
-  `--duration-*` and `--ease` tokens.
+  Components page (or the Charts page, for a chart). Give it hover, focus, active and
+  disabled states, and motion on the shared `--duration-*` and `--ease` tokens.
 - Charts, metrics and tables are Angular components in `angular/charts/`; read docs/charts.md before
   using, changing or adding one. They must not import from `src/`.
 - Avoid the generic AI-site look: no gradients, glass, glows, emoji, centred hero with three icon

@@ -11,8 +11,8 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import type { ChartBase } from './chart-base';
-import { DataTable, type TableColumn, type TableRow } from './data-table';
+import type { ChartCore } from './chart-core';
+import { DataTable } from './data-table';
 
 /** The width of A4 paper inside the margins that report.css sets, in CSS pixels. */
 const PAPER = 673;
@@ -65,13 +65,16 @@ const PAPER = 673;
       @if (!c.hasData()) {
         <p class="chart-empty">{{ c.empty() }}</p>
       } @else if (table()) {
-        <sg-data-table [caption]="c.heading()" [columns]="columns()" [rows]="rows()" size="s" />
+        <sg-data-table [caption]="c.heading()" [columns]="c.columns()" [rows]="c.rows()" size="s" />
       } @else {
-        @if (c.showLegend()) {
+        @if (c.legend().length) {
           <ul class="chart-legend" role="list">
-            @for (s of c.drawn(); track s.name) {
+            @for (k of c.legend(); track k.name) {
               <li>
-                <span class="chart-key" [class]="[s.cls, 'chart-key-' + c.mark]"></span>{{ s.name }}
+                <span class="chart-key" [class]="[k.cls, 'chart-key-' + k.mark]"></span>{{ k.name }}
+                @if (k.value) {
+                  <b class="numeric">{{ k.value }}</b>
+                }
               </li>
             }
           </ul>
@@ -84,7 +87,7 @@ const PAPER = 673;
           [attr.aria-label]="c.heading() + '. Use the arrow keys to read each value.'"
           [attr.aria-orientation]="c.direction() === 'down' ? 'vertical' : 'horizontal'"
           aria-valuemin="1"
-          [attr.aria-valuemax]="c.labels().length"
+          [attr.aria-valuemax]="c.count()"
           [attr.aria-valuenow]="current() + 1"
           [attr.aria-valuetext]="c.describe(current())"
           (focus)="onFocus()"
@@ -106,7 +109,9 @@ const PAPER = 673;
               <p class="chart-tooltip-title">{{ r.label }}</p>
               @for (row of r.rows; track row.name) {
                 <p class="chart-tooltip-row">
-                  <span class="chart-key chart-key-line" [class]="row.cls"></span>
+                  @if (row.cls) {
+                    <span class="chart-key chart-key-line" [class]="row.cls"></span>
+                  }
                   <b>{{ row.value }}</b>
                   <span>{{ row.name }}</span>
                 </p>
@@ -119,60 +124,31 @@ const PAPER = 673;
   `,
 })
 export class ChartFrame {
-  readonly chart = input.required<ChartBase>();
+  readonly chart = input.required<ChartCore>();
   private readonly app = inject(ApplicationRef);
   private readonly window = inject(DOCUMENT).defaultView;
   protected readonly table = signal(false);
   private readonly plot = viewChild<ElementRef<HTMLElement>>('plot');
 
-  /** The label a screen reader hears: the one being read, or the latest. */
+  /** What a screen reader hears: the thing being read, or the one to start on. */
   protected readonly current = computed(() => {
-    const last = this.chart().labels().length - 1;
-    return Math.min(this.chart().active() ?? last, last);
+    const c = this.chart();
+    return Math.max(0, Math.min(c.active() ?? c.start(), c.count() - 1));
   });
 
   protected readonly reading = computed(() => {
     const c = this.chart();
     const i = c.active();
-    if (i === null || i >= c.labels().length) return null;
-    const { x, y } = c.anchor();
-    const ref = c.reference();
+    if (i === null || i >= c.count()) return null;
+    const { x, y, up } = c.anchor();
     return {
       x,
       y,
       left: x > c.box().width / 2,
-      up: y > c.box().height / 2,
-      label: c.labels()[i],
-      rows: [
-        ...c.drawn().map((s) => ({ name: s.name, cls: s.cls, value: c.text(s.values[i]) })),
-        ...(ref ? [{ name: ref.name, cls: 'chart-ref-key', value: c.text(ref.value) }] : []),
-      ],
+      up: up ?? y > c.box().height / 2,
+      label: c.titleOf(i),
+      rows: c.rowsOf(i),
     };
-  });
-
-  protected readonly columns = computed<TableColumn[]>(() => {
-    const c = this.chart();
-    const ref = c.reference();
-    return [
-      { key: 'label', label: c.labelName() },
-      ...c.series().map((s, i) => ({
-        key: 's' + i,
-        label: s.name,
-        kind: 'number' as const,
-        format: c.format(),
-      })),
-      ...(ref
-        ? [{ key: 'ref', label: ref.name, kind: 'number' as const, format: c.format() }]
-        : []),
-    ];
-  });
-  protected readonly rows = computed<TableRow[]>(() => {
-    const c = this.chart();
-    return c.labels().map((label, i) => ({
-      label,
-      ref: c.reference()?.value ?? null,
-      ...Object.fromEntries(c.series().map((s, n) => ['s' + n, s.values[i] ?? null])),
-    }));
   });
 
   constructor() {
@@ -215,43 +191,21 @@ export class ChartFrame {
 
   protected onKey(event: KeyboardEvent): void {
     const c = this.chart();
-    const last = c.labels().length - 1;
-    const down = c.direction() === 'down';
-    let to: number;
-    switch (event.key) {
-      case 'ArrowRight':
-        to = this.current() + 1;
-        break;
-      case 'ArrowLeft':
-        to = this.current() - 1;
-        break;
-      case 'ArrowUp':
-        to = this.current() + (down ? -1 : 1);
-        break;
-      case 'ArrowDown':
-        to = this.current() + (down ? 1 : -1);
-        break;
-      case 'Home':
-        to = 0;
-        break;
-      case 'End':
-        to = last;
-        break;
-      case 'Escape':
-        c.active.set(null);
-        return;
-      default:
-        return;
+    if (event.key === 'Escape') {
+      c.active.set(null);
+      return;
     }
+    const to = c.move(this.current(), event.key);
+    if (to === null) return;
     event.preventDefault();
-    c.active.set(Math.max(0, Math.min(last, to)));
+    c.active.set(Math.max(0, Math.min(c.count() - 1, to)));
   }
 
   protected onPointer(event: PointerEvent): void {
     const c = this.chart();
     const box = (event.currentTarget as HTMLElement).getBoundingClientRect();
     const i = c.indexAt(event.clientX - box.left, event.clientY - box.top);
-    c.active.set(Math.max(0, Math.min(c.labels().length - 1, i)));
+    c.active.set(Math.max(0, Math.min(c.count() - 1, i)));
   }
 
   protected onLeave(event: PointerEvent): void {

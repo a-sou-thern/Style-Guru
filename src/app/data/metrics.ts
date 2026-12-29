@@ -52,3 +52,105 @@ function split(shares: { name: string; from: number; to: number }[]) {
 
 export const sum = (values: readonly number[]) => values.reduce((a, b) => a + b, 0);
 export const mean = (values: readonly number[]) => sum(values) / values.length;
+
+/** Visitors so far this year, then a forecast from August, with how sure it is. */
+export const FORECAST = [
+  28400, 27100, 31900, 33800, 32600, 36200, 35100, 36400, 38200, 40100, 41800, 43900,
+];
+export const FORECAST_LOW = [
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  35100,
+  34900,
+  35600,
+  36200,
+  36700,
+  37400,
+];
+export const FORECAST_HIGH = [
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  35100,
+  37900,
+  40800,
+  44000,
+  46900,
+  50400,
+];
+
+/** Seconds for each page to load. */
+export const PAGES = ['Home', 'Search', 'Article', 'Contact', 'Account'];
+export const LOAD_BEFORE = [3.1, 4.2, 2.4, 1.9, 3.6];
+export const LOAD_AFTER = [1.4, 2.0, 1.5, 2.1, 1.8];
+
+export const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+export const HOURS = [
+  '8am',
+  '9am',
+  '10am',
+  '11am',
+  '12pm',
+  '1pm',
+  '2pm',
+  '3pm',
+  '4pm',
+  '5pm',
+  '6pm',
+  '7pm',
+];
+/** Visits in each hour of each day. */
+export const VISITS = [
+  [42, 88, 121, 134, 96, 71, 92, 98, 84, 66, 41, 28],
+  [39, 95, 138, 149, 103, 78, 101, 106, 91, 70, 44, 31],
+  [45, 91, 127, 141, 99, 80, 97, 103, 88, 72, 47, 33],
+  [41, 86, 119, 132, 94, 75, 90, 95, 82, 64, 45, 36],
+  [36, 74, 102, 110, 81, 62, 70, 68, 52, 40, 30, 22],
+  [9, 18, 31, 40, 44, 41, 38, 33, 27, 21, 16, 12],
+  [7, 14, 26, 35, 39, 42, 45, 43, 38, 34, 29, 20],
+];
+
+/** Ideas scored from 0 to 10. */
+export const IDEAS = [
+  { name: 'Better search', x: 3, y: 9 },
+  { name: 'Saved lists', x: 2, y: 6.4 },
+  { name: 'New app', x: 9, y: 8.4 },
+  { name: 'Live chat', x: 6.6, y: 6.6 },
+  { name: 'New icons', x: 1.6, y: 2.2 },
+  { name: 'Print styles', x: 3.6, y: 3.4 },
+  { name: 'Own video player', x: 8.4, y: 2.4 },
+];
+
+export const SYSTEMS = [
+  'Website',
+  'Accounts',
+  'Search',
+  'Content',
+  'Email',
+  'Payments',
+  'Reports',
+  'Images',
+  'Sign-in',
+  'Newsletter',
+];
+export const SYSTEM_LINKS: [string, string][] = [
+  ['Website', 'Accounts'],
+  ['Website', 'Search'],
+  ['Website', 'Content'],
+  ['Website', 'Payments'],
+  ['Website', 'Reports'],
+  ['Accounts', 'Sign-in'],
+  ['Accounts', 'Email'],
+  ['Payments', 'Email'],
+  ['Payments', 'Reports'],
+  ['Search', 'Content'],
+  ['Content', 'Images'],
+  ['Email', 'Newsletter'],
+];

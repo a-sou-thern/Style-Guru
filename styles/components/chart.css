@@ -6,6 +6,7 @@
      <ul class="chart-legend" role="list"><li><span class="chart-key chart-key-line chart-c1"></span>2026</li></ul>
      <div class="chart-plot"><svg class="chart-svg">…</svg></div>
    </figure>
+   Heatmap cells: chart-cell with chart-h1 (light) to chart-h5 (full colour).
    Colours: chart-c1 to chart-c5 for series, chart-c0 for the grey one you compare against.
    Sparkline: <span class="sparkline sparkline-m"><svg viewBox="0 0 100 100" preserveAspectRatio="none">
      <path class="sparkline-line" d="…" /></svg></span>
@@ -33,8 +34,48 @@
   --chart-color: var(--color-chart-5);
 }
 
+/* Heatmap steps: one colour, from a light wash to full strength. chart-h0 is "no reading". */
+.chart-h0 {
+  --chart-color: transparent;
+}
+.chart-h1 {
+  --chart-color: color-mix(in oklab, var(--color-chart-1) 12%, var(--chart-bg, var(--color-bg)));
+}
+.chart-h2 {
+  --chart-color: color-mix(in oklab, var(--color-chart-1) 28%, var(--chart-bg, var(--color-bg)));
+}
+.chart-h3 {
+  --chart-color: color-mix(in oklab, var(--color-chart-1) 46%, var(--chart-bg, var(--color-bg)));
+}
+.chart-h4 {
+  --chart-color: color-mix(in oklab, var(--color-chart-1) 66%, var(--chart-bg, var(--color-bg)));
+}
+.chart-h5 {
+  --chart-color: var(--color-chart-1);
+}
+/* Dark pages swallow faint steps, so these start stronger. */
+@media screen {
+  [data-mode='dark'] .chart-h1 {
+    --chart-color: color-mix(in oklab, var(--color-chart-1) 22%, var(--chart-bg, var(--color-bg)));
+  }
+  [data-mode='dark'] .chart-h2 {
+    --chart-color: color-mix(in oklab, var(--color-chart-1) 38%, var(--chart-bg, var(--color-bg)));
+  }
+  [data-mode='dark'] .chart-h3 {
+    --chart-color: color-mix(in oklab, var(--color-chart-1) 55%, var(--chart-bg, var(--color-bg)));
+  }
+  [data-mode='dark'] .chart-h4 {
+    --chart-color: color-mix(in oklab, var(--color-chart-1) 75%, var(--chart-bg, var(--color-bg)));
+  }
+}
+
 sg-line-chart,
 sg-bar-chart,
+sg-before-after-chart,
+sg-share-bar,
+sg-heatmap,
+sg-quadrant-chart,
+sg-node-graph,
 sg-data-table {
   display: block;
   min-width: 0;
@@ -123,6 +164,15 @@ sg-data-table {
 .chart-key-bar {
   width: var(--space-2);
   height: var(--space-2);
+}
+.chart-key-band {
+  height: var(--space-2);
+  opacity: 0.3;
+}
+.chart-key-dash {
+  height: 0;
+  border-top: var(--border-width-strong) dashed var(--chart-color);
+  background: none;
 }
 .chart-ref-key {
   height: 0;
@@ -241,6 +291,75 @@ sg-data-table {
   from {
     transform: scaleX(0);
   }
+}
+
+/* Forecasts, ranges and gaps. */
+.chart-line-ahead {
+  stroke-dasharray: 5 5;
+  stroke-linecap: butt;
+  animation: sg-fade var(--duration-slow) var(--ease);
+}
+.chart-range {
+  fill: var(--chart-color);
+  opacity: 0.18;
+}
+.chart-gap {
+  stroke: var(--color-chart-muted);
+  stroke-width: var(--border-width-strong);
+}
+
+/* Heatmap, quadrant and node graph. */
+.chart-cell {
+  fill: var(--chart-color);
+  rx: var(--radius-control);
+}
+.chart-cell.chart-h0 {
+  stroke: var(--color-chart-grid);
+  stroke-width: var(--border-width);
+  stroke-dasharray: 2 2;
+}
+.chart-cell.is-active {
+  stroke: var(--color-text);
+  stroke-width: var(--border-width-strong);
+  stroke-dasharray: none;
+}
+.chart-edge {
+  fill: none;
+  stroke: var(--color-chart-grid);
+  stroke-width: var(--border-width);
+}
+.chart-corner {
+  font-family: var(--font-text);
+  letter-spacing: var(--tracking-label);
+  text-transform: var(--label-case);
+}
+.chart-link {
+  stroke: var(--color-chart-muted);
+  stroke-width: var(--border-width);
+  transition: opacity var(--duration-fast) var(--ease);
+}
+.chart-link.is-lit {
+  stroke: var(--color-text);
+  stroke-width: var(--border-width-strong);
+}
+.chart-dot,
+.chart-name {
+  transition: opacity var(--duration-fast) var(--ease);
+}
+/* While one thing is being read, the others step back. */
+.chart-svg .is-dim {
+  opacity: 0.3;
+}
+
+/* A share bar is one bar, so it is as tall as a control, not a chart. */
+sg-share-bar .chart-s {
+  --chart-height: var(--space-3);
+}
+sg-share-bar .chart-m {
+  --chart-height: var(--control-s);
+}
+sg-share-bar .chart-l {
+  --chart-height: var(--control-l);
 }
 
 /* ---------- the tooltip ---------- */

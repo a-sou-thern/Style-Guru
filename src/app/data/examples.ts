@@ -4,13 +4,36 @@
  * attributes, which the page wires up for the demo; a real site does that in its own components.
  */
 export type ChartDemoName =
-  'metric' | 'sparkline' | 'line' | 'line-several' | 'bar' | 'bar-across' | 'ring' | 'data-table';
+  | 'metric'
+  | 'sparkline'
+  | 'line'
+  | 'line-several'
+  | 'bar'
+  | 'bar-across'
+  | 'ring'
+  | 'data-table'
+  | 'range'
+  | 'before-after'
+  | 'share'
+  | 'heatmap'
+  | 'quadrant'
+  | 'nodes';
 
 export interface Example {
   id: string;
   name: string;
   group:
-    'Actions' | 'Forms' | 'Shop' | 'Navigation' | 'Feedback' | 'Overlays' | 'Content' | 'Charts';
+    | 'Actions'
+    | 'Forms'
+    | 'Shop'
+    | 'Navigation'
+    | 'Feedback'
+    | 'Overlays'
+    | 'Content'
+    | 'Numbers'
+    | 'Over time'
+    | 'Side by side'
+    | 'Patterns and links';
   note: string;
   /** The code to copy: HTML, or an Angular template for an example that has a demo. */
   html: string;
@@ -603,7 +626,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'metric',
     name: 'Metric tile',
-    group: 'Charts',
+    group: 'Numbers',
     demo: 'metric',
     note: 'One number, how it changed and its trend. A word says whether the change is good, not only the colour.',
     html: `<div class="metrics">
@@ -616,7 +639,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'line-chart',
     name: 'Line chart',
-    group: 'Charts',
+    group: 'Over time',
     demo: 'line',
     note: 'Change over time. Point, tap, or tab to it and use the arrow keys to read each value. The button swaps it for a table.',
     html: `<sg-line-chart heading="Visitors are ahead of last year" note="Visitors a month"
@@ -629,7 +652,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'line-chart-sizes',
     name: 'Line chart, comparing several',
-    group: 'Charts',
+    group: 'Over time',
     demo: 'line-several',
     note: 'Up to five series, in colours that stay apart for colour-blind readers. This one is small: size="s".',
     html: `<sg-line-chart size="s" heading="Visitors by channel" note="Thousands a month" labelName="Month"
@@ -643,7 +666,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'bar-chart',
     name: 'Bar chart',
-    group: 'Charts',
+    group: 'Side by side',
     demo: 'bar',
     note: 'Compares amounts. Stack the bars to show parts of a total. The scale always starts at zero.',
     html: `<sg-bar-chart stacked heading="Requests by outcome" note="Requests a month" labelName="Month"
@@ -656,7 +679,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'bar-chart-across',
     name: 'Bar chart, on its side',
-    group: 'Charts',
+    group: 'Side by side',
     demo: 'bar-across',
     note: 'For rankings and long names. Pick out one bar and the rest go grey.',
     html: `<sg-bar-chart across values size="s" highlight="Email" heading="Email brings the most sign-ups"
@@ -667,7 +690,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'progress-ring',
     name: 'Progress ring',
-    group: 'Charts',
+    group: 'Numbers',
     demo: 'ring',
     note: 'How much of one goal is done. The small mark is the target.',
     html: `<sg-progress-ring size="s" label="Profile" note="4 of 5 steps" [value]="4" [max]="5" />
@@ -677,7 +700,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'sparkline',
     name: 'Sparkline',
-    group: 'Charts',
+    group: 'Numbers',
     demo: 'sparkline',
     note: 'The shape of a trend, with no axes. Always next to the number it explains.',
     html: `<sg-sparkline size="s" [values]="visitors" label="Rising over twelve months" />
@@ -687,7 +710,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'data-table',
     name: 'Data table',
-    group: 'Charts',
+    group: 'Numbers',
     demo: 'data-table',
     note: 'Exact numbers. Press a heading to sort. The total stays last, and the headings stay put when the rows scroll.',
     html: `<sg-data-table sortable caption="Channels this month" [rows]="rows" [total]="total"
@@ -696,6 +719,86 @@ export const EXAMPLES: Example[] = [
     { key: 'visits', label: 'Visits', kind: 'number' },
     { key: 'change', label: 'On last month', kind: 'change' },
     { key: 'trend', label: 'Twelve months', kind: 'trend' }
+  ]" />`,
+  },
+  {
+    id: 'range-band',
+    name: 'Range band and forecast',
+    group: 'Over time',
+    demo: 'range',
+    note: 'A line chart with a range round it: what is normal, or how sure a forecast is. The forecast is dashed.',
+    html: `<sg-line-chart heading="On course for 44,000 visitors by December" note="Visitors a month"
+  labelName="Month" [labels]="months" forecastFrom="Jul"
+  [band]="{ name: 'Likely range', low: low, high: high }"
+  [series]="[{ name: 'Visitors', values: visitors }]" />`,
+  },
+  {
+    id: 'before-after',
+    name: 'Before and after',
+    group: 'Side by side',
+    demo: 'before-after',
+    note: 'The gap between two readings for each item. Grey is before, colour is after.',
+    html: `<sg-before-after-chart values size="s" heading="Four of five pages load faster"
+  note="Seconds to load" labelName="Page" [format]="{ minimumFractionDigits: 1 }"
+  [labels]="['Home', 'Search', 'Article', 'Contact', 'Account']"
+  [series]="[
+    { name: 'May', values: [3.1, 4.2, 2.4, 1.9, 3.6], compare: true },
+    { name: 'June', values: [1.4, 2.0, 1.5, 2.1, 1.8] }
+  ]" />`,
+  },
+  {
+    id: 'share-bar',
+    name: 'Share bar',
+    group: 'Side by side',
+    demo: 'share',
+    note: 'The parts of one whole, where you might reach for a pie. Each share is written in the key.',
+    html: `<sg-share-bar heading="People take the largest share" note="Yearly budget"
+  partName="Area" valueName="Budget"
+  [format]="{ style: 'currency', currency: 'GBP', maximumFractionDigits: 0 }"
+  [parts]="[
+    { name: 'People', value: 88000 },
+    { name: 'Tools', value: 54000 },
+    { name: 'Advertising', value: 36000 },
+    { name: 'Other', value: 22000, compare: true }
+  ]" />`,
+  },
+  {
+    id: 'heatmap',
+    name: 'Heatmap',
+    group: 'Patterns and links',
+    demo: 'heatmap',
+    note: 'A stronger colour means a higher number. For finding when or where things cluster. The arrow keys move over the grid.',
+    html: `<sg-heatmap heading="Late mornings on weekdays are busiest" note="Visits an hour"
+  valueName="Visits" rowName="Day" [labels]="hours" [rowLabels]="days" [values]="visits" />`,
+  },
+  {
+    id: 'quadrant',
+    name: 'Quadrant',
+    group: 'Patterns and links',
+    demo: 'quadrant',
+    note: 'Ranks items on two measures. Name the corners, so the reader knows what each one means.',
+    html: `<sg-quadrant-chart size="l" heading="Start with better search" note="Ideas scored from 0 to 10"
+  xName="Effort" yName="Impact" pointName="Idea" highlight="Better search"
+  [xRange]="[0, 10]" [yRange]="[0, 10]"
+  [corners]="['Do first', 'Plan', 'Fill in', 'Leave']"
+  [points]="[
+    { name: 'Better search', x: 3, y: 9 },
+    { name: 'New app', x: 9, y: 8.4 },
+    { name: 'New icons', x: 1.6, y: 2.2 }
+  ]" />`,
+  },
+  {
+    id: 'node-graph',
+    name: 'Node graph',
+    group: 'Patterns and links',
+    demo: 'nodes',
+    note: 'What connects to what. Point at a node to see its links. More links make a bigger node.',
+    html: `<sg-node-graph size="l" heading="How the systems connect" nodeName="System"
+  [nodes]="['Website', 'Accounts', 'Sign-in', 'Email']"
+  [links]="[
+    ['Website', 'Accounts'],
+    ['Accounts', 'Sign-in'],
+    ['Accounts', 'Email']
   ]" />`,
   },
 ];

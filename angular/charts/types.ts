@@ -21,6 +21,30 @@ export interface ChartSeries {
   color?: 1 | 2 | 3 | 4 | 5;
 }
 
+/** A range round a line, one low and one high for each label. */
+export interface ChartBand {
+  name: string;
+  low: readonly (number | null)[];
+  high: readonly (number | null)[];
+}
+
+/** One part of a whole. */
+export interface SharePart {
+  name: string;
+  value: number;
+  /** Draws it in grey: "Other", "Not known". */
+  compare?: boolean;
+  /** Which chart colour to use, if not the next one. */
+  color?: 1 | 2 | 3 | 4 | 5;
+}
+
+/** One dot on a quadrant chart. */
+export interface QuadrantPoint {
+  name: string;
+  x: number;
+  y: number;
+}
+
 /** A fixed line across the chart, such as a target or a limit. */
 export interface ChartReference {
   name: string;
