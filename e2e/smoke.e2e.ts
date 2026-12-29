@@ -156,11 +156,19 @@ test('every section uses the same numbered headings', async ({ page }) => {
     await page.goto(`/${path}?theme=market&mode=light`);
     const headings = page.locator('main .stack-loose > .stack-loose > .section-header');
     const markers = await headings.locator('.section-marker').allTextContents();
-    expect(markers).toEqual(markers.map((_, i) => String(i + 1)));
+    // A group's page carries on from its number in the gallery: Forms is 2, so its parts are 2.1...
+    const group = path.includes('/') ? page.locator('main header:has(h1) .section-marker') : null;
+    const before = group ? `${await group.textContent()}.` : '';
+    expect(markers).toEqual(markers.map((_, i) => `${before}${i + 1}`));
     const title = headings.first().locator('.section-title');
     seen.add(await title.evaluate((e) => getComputedStyle(e).font));
   }
   expect(seen.size).toBe(1);
+
+  await page.goto('/content');
+  await expect(page.locator('.section-header', { hasText: 'Icons' })).toContainText('3');
+  await page.goto('/content/icons');
+  await expect(page.locator('.section-marker')).toHaveText(['3', '3.1', '3.2', '3.3', '3.4']);
 });
 
 test('a Foundations link stops clear of the header', async ({ page, isMobile }) => {

@@ -41,13 +41,21 @@ import { Icon } from '../shared/icon';
                 </li>
               </ol>
             </nav>
-            <h1>{{ open().name }}</h1>
-            <p class="lead">{{ open().note }}</p>
+            <div class="section-header">
+              <!-- The number this group has on the gallery page. -->
+              <span class="section-marker" aria-hidden="true">{{ index() + 1 }}</span>
+              <div class="section-header-text">
+                <h1>{{ open().name }}</h1>
+                <p class="lead">{{ open().note }}</p>
+              </div>
+            </div>
           </header>
           @for (e of open().items; track e.id) {
             <article class="example stack-loose stack" [id]="e.id">
               <header class="section-header">
-                <span class="section-marker" aria-hidden="true">{{ $index + 1 }}</span>
+                <span class="section-marker section-marker-part" aria-hidden="true"
+                  >{{ index() + 1 }}.{{ $index + 1 }}</span
+                >
                 <div class="section-header-text">
                   <h2 class="section-title">{{ e.name }}</h2>
                   <p class="section-subtitle">{{ e.note }}</p>
@@ -106,7 +114,7 @@ export class CatalogueGroupPage {
   readonly page = input.required<CataloguePage>();
   readonly group = input.required<string>();
   protected readonly catalogue = computed(() => CATALOGUES[this.page()]);
-  private readonly index = computed(() =>
+  protected readonly index = computed(() =>
     this.catalogue().groups.findIndex((g) => g.slug === this.group()),
   );
   protected readonly open = computed(() => this.catalogue().groups[this.index()]);
