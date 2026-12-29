@@ -20,7 +20,11 @@ import { Icon } from '../shared/icon';
   selector: 'sg-catalogue-group',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CatalogueNav, ChartDemo, Icon, RouterLink],
-  host: { '(click)': 'onClick($event)', '(submit)': '$event.preventDefault()' },
+  host: {
+    '(click)': 'onClick($event)',
+    '(input)': 'onInput($event)',
+    '(submit)': '$event.preventDefault()',
+  },
   template: `
     <div class="container section">
       <div class="split split-aside">
@@ -123,6 +127,13 @@ export class CatalogueGroupPage {
       if (label) label.textContent = 'Copy';
       icon?.setAttribute('href', 'icons.svg#copy');
     }, 1600);
+  }
+
+  /** A slider's value shows beside its name. */
+  protected onInput(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const output = input.closest('[data-demo=slider]')?.querySelector('output');
+    if (output) output.textContent = `${input.value}%`;
   }
 
   /** Wires up the data-demo attributes in the examples. A real site does this in its components. */

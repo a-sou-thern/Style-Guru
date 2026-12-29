@@ -64,11 +64,16 @@ in `styles/tokens.json`. A line that really needs a literal value can end with t
 
 ## Adding a theme
 
+The quick way is on the Foundations page: press Edit values, change what you like, then download the
+file. Related colours follow the main ones, and it points out any that are hard to read. Your edits
+stay in your browser until you download them. Save the file as `styles/themes/<name>.css` and carry on
+from step 3. To write one by hand:
+
 1. Copy `styles/themes/market.css` to `styles/themes/<name>.css` and change the selector to
    `[data-theme='<name>']`.
-2. Fill in every token, for light and dark. `npm run lint:tokens` lists any you missed, and any chart
-   colours that are too alike. Keep the dark block inside `@media screen`, so dark pages print light.
-3. Check contrast: run `npm run test:e2e`, which checks every page in every theme with axe.
+2. Fill in every token, for light and dark. The lint in the next step lists any you missed, and any
+   chart colours that are too alike. Keep the dark block inside `@media screen`, so dark pages print light.
+3. Run `npm run lint:tokens`. Then check contrast with `npm run test:e2e`, which checks every page in every theme with axe.
 4. Add it to `THEMES` in `src/app/shared/theme.ts` so the showcase can switch to it.
 
 ## Adding a token

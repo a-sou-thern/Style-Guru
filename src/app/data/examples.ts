@@ -191,6 +191,16 @@ export const EXAMPLES: Example[] = [
     html: `<div class="stepper" data-demo="stepper"><button aria-label="Less">${i('minus')}</button><input type="number" value="1" min="1" max="9" aria-label="Quantity" /><button aria-label="More">${i('plus')}</button></div>`,
   },
   {
+    id: 'slider',
+    name: 'Slider',
+    group: 'Forms',
+    note: 'For an amount where trying it matters more than typing it. The value shows as it moves.',
+    html: `<div class="field" style="max-width: 24rem" data-demo="slider">
+  <div class="range-head"><label class="label" for="ex-range">Text size</label><output for="ex-range">110%</output></div>
+  <input class="range" id="ex-range" type="range" min="80" max="120" value="110" />
+</div>`,
+  },
+  {
     id: 'choices',
     name: 'Checkboxes, radios and switches',
     group: 'Forms',

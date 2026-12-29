@@ -32,7 +32,7 @@ test('a size must be chosen before a shirt goes in the bag', async ({ page }) =>
 for (const [path, groups] of [
   [
     '/interface',
-    { buttons: 4, forms: 9, menus: 4, 'page-links': 4, messages: 4, progress: 3, 'pop-ups': 3 },
+    { buttons: 4, forms: 10, menus: 4, 'page-links': 4, messages: 4, progress: 3, 'pop-ups': 3 },
   ],
   ['/content', { 'headings-and-cards': 4, 'articles-and-guides': 4 }],
   ['/shop-components', { products: 5, 'bag-and-checkout': 4 }],

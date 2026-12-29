@@ -23,6 +23,15 @@ export const THEMES: { id: ThemeName; name: string; note: string }[] = [
 ];
 
 const KEY = 'style-guru:theme';
+const EDITS = 'style-guru:edits';
+
+/** One theme's edits: what was changed on Foundations, and the CSS that lays it over the theme. */
+export interface SavedEdits {
+  all: Record<string, string>;
+  light: Record<string, string>;
+  dark: Record<string, string>;
+  css: string;
+}
 
 /**
  * Which theme and mode the site shows. Sets data-theme and data-mode on <html>, remembers the
@@ -34,6 +43,8 @@ export class Theme {
   private readonly doc = inject(DOCUMENT);
   readonly theme = signal<ThemeName>('market');
   readonly mode = signal<Mode>('light');
+  /** Edits made on Foundations, for each theme that has any. Kept in this browser only. */
+  readonly edits = signal<Partial<Record<ThemeName, SavedEdits>>>(this.readEdits());
 
   constructor() {
     const saved = this.read();
@@ -54,10 +65,37 @@ export class Theme {
         /* private browsing: nothing to remember */
       }
     });
+
+    // Edited values go in a style element after the themes, so they win over the originals.
+    const style = this.doc.head.appendChild(this.doc.createElement('style'));
+    effect(() => {
+      const edits = this.edits();
+      style.textContent = Object.values(edits)
+        .map((e) => e.css)
+        .join('\n');
+      try {
+        localStorage.setItem(EDITS, JSON.stringify(edits));
+      } catch {
+        /* private browsing: the edits last until the page closes */
+      }
+    });
   }
 
   toggleMode(): void {
     this.mode.update((m) => (m === 'dark' ? 'light' : 'dark'));
+  }
+
+  private readEdits(): Partial<Record<ThemeName, SavedEdits>> {
+    try {
+      const saved = JSON.parse(localStorage.getItem(EDITS) ?? '{}');
+      const whole = (e?: SavedEdits) =>
+        !!(e?.all && e.light && e.dark && typeof e.css === 'string');
+      return Object.fromEntries(
+        THEMES.filter((t) => whole(saved[t.id])).map((t) => [t.id, saved[t.id]]),
+      );
+    } catch {
+      return {};
+    }
   }
 
   private read(): { theme?: string; mode?: string } {

@@ -2,7 +2,6 @@ import { inject } from '@angular/core';
 import { type CanActivateFn, Router, Routes } from '@angular/router';
 import type { CataloguePage } from './data/catalogue';
 import { OverviewPage } from './pages/overview';
-import { FoundationsPage } from './pages/foundations';
 import { ShopHomePage } from './shop/shop-home';
 import { ProductListPage } from './shop/product-list';
 import { ProductDetailPage } from './shop/product-detail';
@@ -37,10 +36,15 @@ const catalogue = (page: CataloguePage, title: string): Routes => [
   },
 ];
 
-// The catalogue, dashboard and report load when opened, because the charts are not needed elsewhere.
+// Foundations, the catalogue, dashboard and report load when opened, because the theme editor and
+// the charts are not needed elsewhere.
 export const routes: Routes = [
   { path: '', component: OverviewPage, title: 'Style-Guru' },
-  { path: 'foundations', component: FoundationsPage, title: 'Foundations | Style-Guru' },
+  {
+    path: 'foundations',
+    loadComponent: () => import('./pages/foundations').then((m) => m.FoundationsPage),
+    title: 'Foundations | Style-Guru',
+  },
   ...catalogue('interface', 'Interface'),
   ...catalogue('content', 'Content'),
   ...catalogue('shop-components', 'Shop'),

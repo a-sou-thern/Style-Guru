@@ -11,7 +11,9 @@ import { Icon } from '../shared/icon';
   template: `
     <select class="select input-s" aria-label="Theme" (change)="pick($event)">
       @for (t of themes; track t.id) {
-        <option [value]="t.id" [selected]="theme.theme() === t.id">{{ t.name }}</option>
+        <option [value]="t.id" [selected]="theme.theme() === t.id">
+          {{ t.name }}{{ theme.edits()[t.id] ? ', edited' : '' }}
+        </option>
       }
     </select>
     <button

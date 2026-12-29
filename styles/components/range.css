@@ -1,0 +1,66 @@
+/* Range: a slider with its name and its value above it. Works like any other field.
+   <div class="field"><div class="range-head"><label class="label" for="size">Text size</label>
+     <output for="size">110%</output></div>
+     <input class="range" id="size" type="range" min="80" max="120" value="110" /></div>
+   Write the new value into the <output> as it moves. */
+.range-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.range-head output {
+  color: var(--color-text-muted);
+  font-family: var(--font-numeric);
+  font-size: var(--text-small);
+}
+.range {
+  appearance: none;
+  width: 100%;
+  height: var(--control-s);
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.range::-webkit-slider-runnable-track {
+  height: var(--border-width-strong);
+  background: var(--color-text-muted);
+}
+.range::-moz-range-track {
+  height: var(--border-width-strong);
+  background: var(--color-text-muted);
+}
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  margin-top: calc((var(--border-width-strong) - var(--icon-size)) / 2);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-inverse);
+  transition: transform var(--duration-fast) var(--ease);
+}
+.range::-moz-range-thumb {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-inverse);
+  transition: transform var(--duration-fast) var(--ease);
+}
+.range:hover::-webkit-slider-thumb {
+  background: var(--color-inverse-hover);
+}
+.range:hover::-moz-range-thumb {
+  background: var(--color-inverse-hover);
+}
+.range:active::-webkit-slider-thumb {
+  transform: scaleX(0.6);
+}
+.range:active::-moz-range-thumb {
+  transform: scaleX(0.6);
+}
+.range:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
