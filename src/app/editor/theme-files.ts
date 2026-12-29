@@ -1,3 +1,5 @@
+import MORE_FONTS from '../../../styles/fonts/more-fonts.json';
+import moreFonts from '../../../styles/fonts/more-fonts.css' with { loader: 'text' };
 import contract from '../../../styles/tokens.json';
 import concrete from '../../../styles/themes/concrete.css' with { loader: 'text' };
 import dieter from '../../../styles/themes/dieter.css' with { loader: 'text' };
@@ -46,8 +48,12 @@ export const ORIGINALS = Object.fromEntries(
   Object.entries(FILES).map(([name, css]) => [name, parse(css)]),
 ) as Record<ThemeName, ThemeValues>;
 
-/** Font stacks from the theme files, by the name of their first font. */
-export const FONTS: { name: string; stack: string }[] = [
+export interface Font {
+  name: string;
+  stack: string;
+}
+/** Every font to choose from, by the name of the first in its stack: the themes' and a few more. */
+export const FONTS: Font[] = [
   ...new Set(
     Object.values(ORIGINALS).flatMap(({ light }) =>
       ['--font-text', '--font-display', '--font-numeric', '--font-mono'].map((t) => light[t]),
@@ -57,7 +63,14 @@ export const FONTS: { name: string; stack: string }[] = [
   .map((stack) => ({ name: stack.split(',')[0].replaceAll("'", ''), stack }))
   .filter((f, i, all) => all.findIndex((g) => g.name === f.name) === i)
   .map((f) => (f.name === 'ui-monospace' ? { ...f, name: 'System mono' } : f))
+  .concat(MORE_FONTS)
   .sort((a, b) => a.name.localeCompare(b.name));
+/** The same fonts by kind, which is the last word of the stack. */
+export const FONT_KINDS = [
+  { name: 'Sans', fonts: FONTS.filter((f) => f.stack.endsWith(' sans-serif')) },
+  { name: 'Serif', fonts: FONTS.filter((f) => f.stack.endsWith(' serif')) },
+  { name: 'Mono', fonts: FONTS.filter((f) => f.stack.endsWith(' monospace')) },
+];
 
 const KEYWORDS: Record<string, string[]> = {
   '--label-case': ['none', 'uppercase', 'lowercase', 'capitalize'],
@@ -153,7 +166,7 @@ export function file(name: string, from: ThemeName, { light, dark }: ThemeValues
     .map(([, stack]) => stack)
     .join();
   const faces = [
-    ...new Set(Object.values(FILES).flatMap((text) => text.match(FONT_FACE) ?? [])),
+    ...new Set([...Object.values(FILES), moreFonts].flatMap((text) => text.match(FONT_FACE) ?? [])),
   ].filter((face) => used.includes(/font-family:\s*('[^']+')/.exec(face)?.[1] ?? '\n'));
   return `/* ${name} theme
    Made in the Style-Guru editor, starting from ${from}. It fills in every token in

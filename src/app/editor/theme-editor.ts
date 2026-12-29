@@ -187,6 +187,16 @@ export class ThemeEditor {
     return Number(this.edits().all[name] ?? 1);
   }
 
+  /** The theme being edited, such as "Market". */
+  readonly name = computed(() => {
+    const theme = this.theme.theme();
+    return theme.charAt(0).toUpperCase() + theme.slice(1);
+  });
+  readonly changes = computed(() => {
+    const n = this.count();
+    return n ? `${n} ${n === 1 ? 'change' : 'changes'}` : 'No changes yet';
+  });
+
   /** Sets a value. Returns false, and changes nothing, if the value can't be used. */
   set(key: string, value: string): boolean {
     const scale = SCALE_NAMES.includes(key as Scale);

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { FontField } from './font-field';
 import { ThemeEditor, type Scale } from './theme-editor';
-import { FONTS } from './theme-files';
 
 interface Slider {
   key: string;
@@ -24,28 +24,20 @@ const SLIDERS: Record<string, Slider[]> = {
   ],
 };
 const FONT_FIELDS = [
-  { key: '--font-text', name: 'Text font' },
-  { key: '--font-display', name: 'Heading font' },
-  { key: '--font-numeric', name: 'Number font' },
+  { key: '--font-text', name: 'Text font', sample: 'Free returns within 30 days' },
+  { key: '--font-display', name: 'Heading font', sample: 'Less, but better' },
+  { key: '--font-numeric', name: 'Number font', sample: '£1,290.00 · 0123456789' },
 ];
 
 /** The few controls that matter most in one section of Foundations. */
 @Component({
   selector: 'sg-main-values',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [FontField],
   template: `
     @if (section() === 'type') {
       @for (f of fontFields; track f.key) {
-        <div class="field">
-          <label class="label" [for]="'edit' + f.key">{{ f.name }}</label>
-          <select class="select" [id]="'edit' + f.key" (change)="setFont(f.key, $event)">
-            @for (font of fonts; track font.name) {
-              <option [value]="font.stack" [selected]="sameFont(font.stack, f.key)">
-                {{ font.name }}
-              </option>
-            }
-          </select>
-        </div>
+        <sg-font-field [token]="f.key" [name]="f.name" [sample]="f.sample" />
       }
     }
     @for (s of sliders(); track s.key) {
@@ -75,7 +67,6 @@ export class MainValues {
   readonly section = input.required<'type' | 'space' | 'shape' | 'motion'>();
   protected readonly sliders = computed(() => SLIDERS[this.section()]);
   protected readonly fontFields = FONT_FIELDS;
-  protected readonly fonts = FONTS;
 
   protected amount(s: Slider): number {
     return s.unit === '%'
@@ -86,13 +77,5 @@ export class MainValues {
   protected slide(s: Slider, event: Event): void {
     const n = (event.target as HTMLInputElement).valueAsNumber;
     this.editor.set(s.key, s.unit === '%' ? String(n / 100) : `${n}px`);
-  }
-
-  protected sameFont(stack: string, key: string): boolean {
-    return this.editor.values()[key].split(',')[0] === stack.split(',')[0];
-  }
-
-  protected setFont(key: string, event: Event): void {
-    this.editor.set(key, (event.target as HTMLSelectElement).value);
   }
 }

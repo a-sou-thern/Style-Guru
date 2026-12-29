@@ -34,7 +34,7 @@ for (const [path, groups] of [
     '/interface',
     { buttons: 4, forms: 10, menus: 4, 'page-links': 4, messages: 4, progress: 3, 'pop-ups': 3 },
   ],
-  ['/content', { 'headings-and-cards': 4, 'articles-and-guides': 4 }],
+  ['/content', { 'headings-and-cards': 4, 'articles-and-guides': 4, icons: 4 }],
   ['/shop-components', { products: 5, 'bag-and-checkout': 4 }],
   ['/charts', { 'key-figures': 4, trends: 3, comparisons: 4, relationships: 3 }],
 ] as const) {
@@ -173,4 +173,13 @@ test('a Foundations link stops clear of the header', async ({ page, isMobile }) 
     .poll(async () => (await page.locator('#motion').boundingBox())!.y)
     .toBeGreaterThanOrEqual(header!.height);
   await expect(page.locator('#motion')).toBeInViewport();
+});
+
+test('Icons has every icon in the set, and old links to it still work', async ({ page }) => {
+  await page.goto('/foundations#icons');
+  await expect(page).toHaveURL(/\/content\/icons/);
+  const set = await (await page.request.get('/icons.svg')).text();
+  const names = [...set.matchAll(/<symbol[^>]* id="([\w-]+)"/g)].map((m) => m[1]);
+  const shown = await page.locator('.icon-grid code').allTextContents();
+  expect(shown.sort()).toEqual(names.sort());
 });

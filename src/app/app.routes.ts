@@ -43,6 +43,11 @@ export const routes: Routes = [
   {
     path: 'foundations',
     loadComponent: () => import('./pages/foundations').then((m) => m.FoundationsPage),
+    // Icons used to be here.
+    canActivate: [
+      ({ fragment, queryParams }) =>
+        fragment !== 'icons' || inject(Router).createUrlTree(['/content/icons'], { queryParams }),
+    ],
     title: 'Foundations | Style-Guru',
   },
   ...catalogue('interface', 'Interface'),

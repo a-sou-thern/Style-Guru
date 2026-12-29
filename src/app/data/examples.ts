@@ -32,6 +32,7 @@ export interface Example {
     | 'Pop-ups'
     | 'Headings and cards'
     | 'Articles and guides'
+    | 'Icons'
     | 'Products'
     | 'Bag and checkout'
     | 'Key figures'
@@ -41,6 +42,8 @@ export interface Example {
   note: string;
   /** The code to copy: HTML, or an Angular template for an example that has a demo. */
   html: string;
+  /** The code to copy, where it isn't all of the HTML. */
+  code?: string;
   /** Shown by the ChartDemo component instead of as plain HTML. */
   demo?: ChartDemoName;
 }
@@ -48,6 +51,14 @@ export interface Example {
 const i = (name: string, extra = '') =>
   `<svg class="icon${extra ? ' ' + extra : ''}" aria-hidden="true"><use href="icons.svg#${name}"></use></svg>`;
 
+/** Icons with their names, and the code for one of them. */
+const icons = (names: string) => ({
+  html: `<ul class="icon-grid" role="list">${names
+    .split(' ')
+    .map((name) => `<li>${i(name)}<code class="small">${name}</code></li>`)
+    .join('')}</ul>`,
+  code: `<!-- Change the name after # for another icon. -->\n${i(names.split(' ')[0])}`,
+});
 const art = (h = 'var(--color-surface)') =>
   `<div style="width:100%;height:100%;background:${h}"></div>`;
 
@@ -598,6 +609,44 @@ export const EXAMPLES: Example[] = [
     <tr><td>#40211</td><td>19 Dec</td><td><span class="stock stock-low"><span class="dot"></span>On its way</span></td><td class="numeric">£96.00</td></tr>
   </tbody>
 </table>`,
+  },
+
+  // ---------- Icons ----------
+  {
+    id: 'icons-getting-around',
+    name: 'Getting around',
+    group: 'Icons',
+    note: 'Finding, opening and moving.',
+    ...icons(
+      'search menu close filter home grid list dots link external-link arrow-up arrow-right arrow-down arrow-left chevron-up chevron-right chevron-down chevron-left',
+    ),
+  },
+  {
+    id: 'icons-shopping',
+    name: 'Shopping',
+    group: 'Icons',
+    note: 'Products, prices and orders.',
+    ...icons(
+      'bag heart star tag percent gift ruler receipt credit-card package truck return store',
+    ),
+  },
+  {
+    id: 'icons-actions',
+    name: 'Actions',
+    group: 'Icons',
+    note: 'What a button does.',
+    ...icons(
+      'plus minus check edit copy share send bookmark download upload printer refresh settings trash lock eye eye-off zoom-in play',
+    ),
+  },
+  {
+    id: 'icons-information',
+    name: 'Information',
+    group: 'Icons',
+    note: 'People, places and what is going on.',
+    ...icons(
+      'info help alert check-circle x-circle bell shield clock calendar map-pin globe user mail phone chat image chart table sun moon',
+    ),
   },
 
   // ---------- Products ----------

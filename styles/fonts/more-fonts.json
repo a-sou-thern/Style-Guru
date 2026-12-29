@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Archivo Narrow",
+    "stack": "'Archivo Narrow', 'Helvetica Neue', Arial, sans-serif"
+  },
+  {
+    "name": "Bricolage Grotesque",
+    "stack": "'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif"
+  },
+  {
+    "name": "Figtree",
+    "stack": "'Figtree', 'Helvetica Neue', Arial, sans-serif"
+  },
+  {
+    "name": "Newsreader",
+    "stack": "'Newsreader', Georgia, 'Times New Roman', serif"
+  },
+  {
+    "name": "Nunito",
+    "stack": "'Nunito', 'Helvetica Neue', Arial, sans-serif"
+  },
+  {
+    "name": "Source Serif 4",
+    "stack": "'Source Serif 4', Georgia, 'Times New Roman', serif"
+  }
+]

@@ -64,12 +64,12 @@ test('undo, reset and a wrong value', async ({ page }) => {
   await code(page, '--color-accent').fill('#1d4ed8');
   await page.getByLabel('Button corners').fill('12');
   await expect.poll(() => token(page, '--radius-control')).toBe('12px');
-  await expect(page.getByText('Market: 2 changes.')).toBeVisible();
+  await expect(page.getByRole('status').getByText('2 changes')).toBeVisible();
   await page.getByRole('button', { name: 'Undo' }).click();
   await expect.poll(() => token(page, '--radius-control')).toBe('2px');
   await page.getByRole('button', { name: 'Reset Accent' }).first().click();
   await expect.poll(() => token(page, '--color-accent')).toBe('#e2571b');
-  await expect(page.getByText('Market: no changes yet.')).toBeVisible();
+  await expect(page.getByRole('status').getByText('No changes yet')).toBeVisible();
 
   await page.getByText('Every motion value').click();
   const ease = page.getByLabel('--ease');
@@ -78,18 +78,64 @@ test('undo, reset and a wrong value', async ({ page }) => {
   await expect(page.getByText('Not a value this can use')).toBeVisible();
 });
 
+test('a font is drawn in itself, tried on the page, and only kept when chosen', async ({
+  page,
+}) => {
+  await edit(page);
+  const field = page.getByRole('combobox', { name: 'Heading font' });
+  const list = page.getByRole('listbox', { name: 'Heading font' });
+  const font = () => page.locator('h1').evaluate((e) => getComputedStyle(e).fontFamily);
+  const before = await font();
+  await field.click();
+  await expect(list.getByRole('option')).toHaveCount(12);
+  await expect(list.getByRole('option', { name: 'Nunito' })).toHaveCSS('font-family', /^Nunito/);
+
+  // Opening may scroll the page to fit the list in. After that the field stays put.
+  await page.waitForTimeout(700);
+  const place = (await field.boundingBox())!.y;
+  await page.keyboard.type('news');
+  await expect.poll(font).toMatch(/^Newsreader/);
+  expect(Math.abs((await field.boundingBox())!.y - place)).toBeLessThan(2);
+  await page.keyboard.press('Escape');
+  await expect(list).toBeHidden();
+  expect(await font()).toBe(before);
+
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.type('fig');
+  await page.keyboard.press('Enter');
+  await expect.poll(font).toMatch(/^Figtree/);
+  await expect(field).toHaveText('Figtree');
+  await expect(page.getByRole('status').getByText('1 change')).toBeVisible();
+});
+
+test('Done at the top and Done in the bar do the same', async ({ page }) => {
+  await edit(page);
+  const bar = page.getByRole('region', { name: 'Editing tools' });
+  await expect(bar).toBeInViewport();
+  await page.locator('main header').getByRole('button', { name: 'Done' }).click();
+  await expect(bar).toBeHidden();
+  await page.getByRole('button', { name: 'Edit values' }).click();
+  await bar.getByRole('button', { name: 'Done' }).click();
+  await expect(bar).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Edit values' })).toBeFocused();
+});
+
 test('a downloaded theme passes the lint, and opens again as it was', async ({ page }) => {
   await edit(page);
   await code(page, '--color-accent').fill('#1d4ed8');
-  await page.getByLabel('Heading font').selectOption({ label: 'Inter' });
+  await page.getByRole('combobox', { name: 'Heading font' }).click();
+  await page.getByRole('listbox').getByRole('option', { name: 'Newsreader' }).click();
   await page.getByLabel('Text size').fill('110');
   await page.getByLabel('Space', { exact: true }).fill('120');
   await page.getByRole('button', { name: 'Dark', exact: true }).click();
+  // Typing before the box shows the dark value would mix the two.
+  await expect(code(page, '--color-bg')).toHaveValue('#141414');
   await code(page, '--color-bg').fill('#101828');
+  await expect.poll(() => token(page, '--color-bg')).toBe('#101828');
   const css = await download(page, 'harbour');
   expect(css).toContain("[data-theme='harbour'][data-mode='dark']");
   expect(css).not.toContain("[data-theme='market']");
-  expect(css).toContain("font-family: 'Inter'");
+  expect(css).toContain("font-family: 'Newsreader'");
   expect(css).toContain('--text-body: 1.1rem;');
 
   const folder = mkdtempSync(join(tmpdir(), 'theme-'));
@@ -137,6 +183,7 @@ for (const theme of ['market', 'terrain', 'concrete', 'dieter']) {
       await expect(page.getByText('hard to read')).toHaveCount(0);
       for (const list of await page.locator('.value-list > summary').all()) await list.click();
       await page.waitForTimeout(600);
+      await page.getByRole('combobox', { name: 'Text font' }).click();
       const { violations } = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
         .analyze();

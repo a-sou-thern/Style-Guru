@@ -1,17 +1,28 @@
-import { ChangeDetectionStrategy, Component, DOCUMENT, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DOCUMENT,
+  computed,
+  inject,
+  output,
+  signal,
+} from '@angular/core';
 import { Icon } from '../shared/icon';
 import { Theme } from '../shared/theme';
 import { ThemeEditor } from './theme-editor';
 
-/** Stays at the foot of Foundations while editing: undo, reset, and theme files in and out. */
+/**
+ * Stays at the foot of the window while editing: undo, reset, theme files in and out, and the same
+ * Done as the button at the top. It wears the theme's other mode so it stands apart from the page.
+ */
 @Component({
   selector: 'sg-edit-bar',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Icon],
   template: `
-    <div class="edit-bar-row">
-      <p class="small" role="status">
-        {{ changes() }}
+    <div class="container edit-bar-inner">
+      <div class="edit-state" role="status">
+        <b>Editing {{ editor.name() }}</b> {{ editor.changes() }}
         @if (editor.problems(); as low) {
           @if (low.length) {
             <span class="edit-bar-low"
@@ -22,7 +33,7 @@ import { ThemeEditor } from './theme-editor';
             >
           }
         }
-      </p>
+      </div>
       <div class="button-row">
         <button
           class="icon-button icon-button-expand"
@@ -52,50 +63,55 @@ import { ThemeEditor } from './theme-editor';
           (change)="open(picker)"
         />
       </div>
+      <form (submit)="download($event)">
+        <label class="sr-only" for="theme-name">Theme name</label>
+        <div class="input-group">
+          <input
+            class="input input-s"
+            id="theme-name"
+            placeholder="Theme name"
+            spellcheck="false"
+            autocomplete="off"
+            [value]="name()"
+            [attr.aria-invalid]="!!error()"
+            aria-describedby="edit-bar-note"
+            (input)="rename($event)"
+          />
+          <button class="button button-s button-outline" type="submit">
+            <sg-icon name="download" extra="icon-lead" /> Download
+          </button>
+        </div>
+      </form>
+      <button class="button button-s edit-bar-done" type="button" (click)="done.emit()">
+        <sg-icon name="check" extra="icon-lead" /> Done
+      </button>
+      <p
+        id="edit-bar-note"
+        class="small"
+        [class.field-error]="error()"
+        aria-live="polite"
+        [textContent]="error() || note()"
+      ></p>
     </div>
-    <form class="edit-bar-row" (submit)="download($event)">
-      <label class="sr-only" for="theme-name">Theme name</label>
-      <div class="input-group">
-        <input
-          class="input input-s"
-          id="theme-name"
-          placeholder="Theme name"
-          spellcheck="false"
-          autocomplete="off"
-          [value]="name()"
-          [attr.aria-invalid]="!!error()"
-          aria-describedby="edit-bar-note"
-          (input)="rename($event)"
-        />
-        <button class="button button-s" type="submit">
-          <sg-icon name="download" extra="icon-lead" /> Download
-        </button>
-      </div>
-    </form>
-    <p
-      id="edit-bar-note"
-      class="small"
-      [class.field-error]="error()"
-      aria-live="polite"
-      [textContent]="error() || note()"
-    ></p>
   `,
-  host: { class: 'edit-bar' },
+  host: {
+    id: 'edit-bar',
+    class: 'edit-bar',
+    role: 'region',
+    'aria-label': 'Editing tools',
+    '[attr.data-theme]': 'theme.theme()',
+    '[attr.data-mode]': 'other()',
+  },
 })
 export class EditBar {
   protected readonly editor = inject(ThemeEditor);
-  private readonly theme = inject(Theme);
+  protected readonly theme = inject(Theme);
+  readonly done = output();
+  protected readonly other = computed(() => (this.theme.mode() === 'dark' ? 'light' : 'dark'));
   private readonly doc = inject(DOCUMENT);
   protected readonly name = signal('my-theme');
   protected readonly note = signal('');
   protected readonly error = signal('');
-
-  protected changes(): string {
-    const n = this.editor.count();
-    const theme = this.theme.theme();
-    const name = theme.charAt(0).toUpperCase() + theme.slice(1);
-    return n ? `${name}: ${n} ${n === 1 ? 'change' : 'changes'}.` : `${name}: no changes yet.`;
-  }
 
   protected rename(event: Event): void {
     this.name.set((event.target as HTMLInputElement).value);

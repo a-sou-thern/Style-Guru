@@ -69,7 +69,7 @@ import { Icon } from '../shared/icon';
                     >
                       <sg-icon name="copy" extra="icon-lead" /><span>Copy</span>
                     </button>
-                    <pre><code>{{ e.html }}</code></pre>
+                    <pre><code>{{ e.code ?? e.html }}</code></pre>
                   </div>
                 </details>
               </div>
@@ -145,7 +145,8 @@ export class CatalogueGroupPage {
     if (!el) return;
     const copy = el.dataset['copy'];
     if (copy) {
-      const source = EXAMPLES.find((e) => e.id === copy)?.html ?? '';
+      const example = EXAMPLES.find((e) => e.id === copy);
+      const source = example?.code ?? example?.html ?? '';
       navigator.clipboard?.writeText(source).then(() => this.flashCopied(el));
       return;
     }

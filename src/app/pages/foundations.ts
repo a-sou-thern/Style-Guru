@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  computed,
+  inject,
+  viewChild,
+} from '@angular/core';
 import contract from '../../../styles/tokens.json';
 import { ColourValue } from '../editor/colour-value';
 import { EditBar } from '../editor/edit-bar';
@@ -8,79 +15,6 @@ import { ValueList } from '../editor/value-list';
 import { Theme } from '../shared/theme';
 import { RouterLink } from '@angular/router';
 import { Icon } from '../shared/icon';
-
-const ICONS = [
-  'search',
-  'bag',
-  'heart',
-  'user',
-  'menu',
-  'close',
-  'filter',
-  'arrow-right',
-  'arrow-left',
-  'chevron-down',
-  'chevron-right',
-  'plus',
-  'minus',
-  'check',
-  'star',
-  'truck',
-  'return',
-  'info',
-  'alert',
-  'trash',
-  'sun',
-  'moon',
-  'grid',
-  'list',
-  'lock',
-  'tag',
-  'mail',
-  'arrow-up',
-  'arrow-down',
-  'chevron-up',
-  'chevron-left',
-  'external-link',
-  'refresh',
-  'home',
-  'credit-card',
-  'gift',
-  'package',
-  'receipt',
-  'store',
-  'percent',
-  'ruler',
-  'shield',
-  'settings',
-  'edit',
-  'copy',
-  'share',
-  'link',
-  'download',
-  'upload',
-  'help',
-  'phone',
-  'chat',
-  'send',
-  'bell',
-  'bookmark',
-  'dots',
-  'check-circle',
-  'x-circle',
-  'clock',
-  'eye',
-  'eye-off',
-  'map-pin',
-  'calendar',
-  'globe',
-  'image',
-  'play',
-  'zoom-in',
-  'chart',
-  'table',
-  'printer',
-];
 
 @Component({
   selector: 'sg-foundations',
@@ -110,16 +44,23 @@ const ICONS = [
               Every value comes from a token, and every theme fills in the same tokens. These are
               read live from the current theme.
             </p>
-            <div class="button-row">
+            <div class="edit-start">
               <button
-                class="button button-outline"
+                #start
+                class="button"
                 type="button"
-                [attr.aria-pressed]="editor.editing()"
+                [attr.aria-expanded]="editor.editing()"
+                aria-controls="edit-bar"
                 (click)="editor.editing.set(!editor.editing())"
               >
                 <sg-icon [name]="editor.editing() ? 'check' : 'edit'" extra="icon-lead" />
                 {{ editor.editing() ? 'Done' : 'Edit values' }}
               </button>
+              @if (editor.editing()) {
+                <p class="edit-state">
+                  <b>Editing {{ editor.name() }}</b> {{ editor.changes() }}
+                </p>
+              }
             </div>
           </header>
 
@@ -284,32 +225,12 @@ const ICONS = [
               <sg-value-list title="Every motion value" [groups]="['Motion']" />
             }
           </section>
-
-          <section class="stack-loose stack" id="icons">
-            <header class="section-header">
-              <span class="section-marker" aria-hidden="true">6</span>
-              <div class="section-header-text">
-                <h2 class="section-title">Icons</h2>
-                <p class="section-subtitle">
-                  24px grid, drawn in the text colour. The theme sets the line weight and the line
-                  ends.
-                </p>
-              </div>
-            </header>
-            <ul class="icon-grid" role="list">
-              @for (i of icons; track i) {
-                <li>
-                  <sg-icon [name]="i" /><code class="small">{{ i }}</code>
-                </li>
-              }
-            </ul>
-          </section>
-          @if (editor.editing()) {
-            <sg-edit-bar />
-          }
         </div>
       </div>
     </div>
+    @if (editor.editing()) {
+      <sg-edit-bar (done)="finish()" />
+    }
   `,
 })
 export class FoundationsPage {
@@ -337,7 +258,6 @@ export class FoundationsPage {
     { id: 'space', label: 'Spacing' },
     { id: 'shape', label: 'Shape and depth' },
     { id: 'motion', label: 'Motion' },
-    { id: 'icons', label: 'Icons' },
   ];
   protected readonly typeSizes = [
     { token: '--text-display', cls: 'display', sample: 'Less, but better' },
@@ -349,6 +269,12 @@ export class FoundationsPage {
   ];
   protected readonly spaces = [1, 2, 3, 4, 5, 6, 7];
   protected readonly durations = ['--duration-fast', '--duration-medium', '--duration-slow'];
-  protected readonly icons = ICONS;
   protected readonly values = this.editor.values;
+  private readonly start = viewChild.required<ElementRef<HTMLButtonElement>>('start');
+
+  /** Done in the bar takes the bar away, so the keyboard goes back to the button that opened it. */
+  protected finish(): void {
+    this.editor.editing.set(false);
+    this.start().nativeElement.focus({ preventScroll: true });
+  }
 }
