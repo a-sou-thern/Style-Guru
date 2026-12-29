@@ -30,7 +30,7 @@ test('a size must be chosen before a shirt goes in the bag', async ({ page }) =>
 });
 
 for (const [path, groups] of [
-  ['/components', { actions: 4, forms: 7, shop: 5, navigation: 5, feedback: 5, content: 11 }],
+  ['/components', { actions: 4, forms: 7, shop: 5, navigation: 7, feedback: 5, content: 11 }],
   ['/charts', { numbers: 4, 'over-time': 3, 'side-by-side': 4, 'patterns-and-links': 3 }],
 ] as const) {
   test(`every example under ${path} has a preview and a place on its group's page`, async ({
@@ -70,6 +70,32 @@ test('old links to an example still find it', async ({ page }) => {
   await expect(page).toHaveURL('/charts/over-time#line-chart');
   await page.goto('/charts/no-such-group');
   await expect(page).toHaveURL('/charts');
+});
+
+test('a side navigation opens the section you are in', async ({ page }) => {
+  await page.goto('/components/navigation?theme=market&mode=light');
+  const nav = page.getByRole('navigation', { name: 'Line example' });
+  await expect(nav.getByRole('link', { name: 'This year' })).toBeVisible();
+  await expect(nav.getByRole('link', { name: 'Teams' })).toBeHidden();
+  await nav.getByRole('link', { name: 'People' }).click();
+  await expect(nav.getByRole('link', { name: 'Teams' })).toBeVisible();
+  await expect(nav.getByRole('link', { name: 'This year' })).toBeHidden();
+});
+
+test('the rail opens for the keyboard, and stays open when asked', async ({ page }) => {
+  await page.goto('/components/navigation?theme=market&mode=light');
+  const rail = page.getByRole('navigation', { name: 'Rail example' });
+  const width = async () => (await rail.boundingBox())!.width;
+  const closed = await width();
+  expect(closed).toBeLessThan(80);
+  await rail.getByRole('link', { name: 'Overview' }).focus();
+  await page.keyboard.press('Tab');
+  await expect.poll(width).toBeGreaterThan(200);
+  await rail.getByRole('button', { name: 'Keep open' }).focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  await page.waitForTimeout(400);
+  expect(await width()).toBeGreaterThan(200);
 });
 
 test('the skip link goes to the page you are on', async ({ page }) => {

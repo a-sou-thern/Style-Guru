@@ -169,6 +169,13 @@ export class CatalogueGroupPage {
           ?.setAttribute('data-open', String(open));
         break;
       }
+      case 'side-nav': {
+        const link = target.closest('a[href]');
+        if (!link) return;
+        el.querySelector('[aria-current]')?.removeAttribute('aria-current');
+        link.setAttribute('aria-current', 'page');
+        break;
+      }
       case 'single':
         el.parentElement
           ?.querySelectorAll('[aria-pressed]')

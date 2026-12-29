@@ -410,6 +410,59 @@ export const EXAMPLES: Example[] = [
   </nav>
 </div>`,
   },
+  {
+    id: 'side-nav',
+    name: 'Side navigation, line',
+    group: 'Navigation',
+    note: 'For guides, help and account pages. A section opens when you are in it. Pick a page to see it.',
+    html: `<div class="with-sidebar">
+  <nav class="side-nav" aria-label="Line example" data-demo="side-nav">
+    <ul class="side-nav-list" role="list">
+      <li><a class="side-nav-link" href="#side-nav">Overview</a></li>
+      <li><a class="side-nav-link" href="#side-nav">Reports</a>
+        <div class="side-nav-sub"><ul class="side-nav-list" role="list">
+          <li><a class="side-nav-link" href="#side-nav">This month</a></li>
+          <li><a class="side-nav-link" href="#side-nav" aria-current="page">This year</a></li>
+          <li><a class="side-nav-link" href="#side-nav">By channel</a></li>
+        </ul></div></li>
+      <li><a class="side-nav-link" href="#side-nav">People <span class="side-nav-state">4</span></a>
+        <div class="side-nav-sub"><ul class="side-nav-list" role="list">
+          <li><a class="side-nav-link" href="#side-nav">Everyone</a></li>
+          <li><a class="side-nav-link" href="#side-nav">Teams</a></li>
+        </ul></div></li>
+      <li><a class="side-nav-link" aria-disabled="true">Billing <span class="side-nav-state">${i('lock')}</span></a></li>
+    </ul>
+  </nav>
+  <div class="stack"><p class="title">The page</p><p class="muted">It sits beside its navigation, or under it on a phone.</p></div>
+</div>`,
+  },
+  {
+    id: 'side-nav-rail',
+    name: 'Side navigation, rail',
+    group: 'Navigation',
+    note: 'For apps and dashboards. Icons open out to show their names. A line under an icon marks your place in its section.',
+    html: `<div class="with-sidebar">
+  <nav class="side-nav side-nav-rail" aria-label="Rail example" data-demo="side-nav">
+    <ul class="side-nav-list" role="list">
+      <li><a class="side-nav-link" href="#side-nav-rail">${i('home')}<span class="side-nav-name">Overview</span></a></li>
+      <li><a class="side-nav-link" href="#side-nav-rail">${i('chart')}<span class="side-nav-name">Reports</span></a>
+        <div class="side-nav-sub"><ul class="side-nav-list" role="list">
+          <li><a class="side-nav-link" href="#side-nav-rail"><span class="side-nav-name">This month</span></a></li>
+          <li><a class="side-nav-link" href="#side-nav-rail" aria-current="page"><span class="side-nav-name">This year</span></a></li>
+          <li><a class="side-nav-link" href="#side-nav-rail"><span class="side-nav-name">By channel</span></a></li>
+        </ul></div></li>
+      <li><a class="side-nav-link" href="#side-nav-rail">${i('user')}<span class="side-nav-name">People</span><span class="side-nav-state">4</span></a>
+        <div class="side-nav-sub"><ul class="side-nav-list" role="list">
+          <li><a class="side-nav-link" href="#side-nav-rail"><span class="side-nav-name">Everyone</span></a></li>
+          <li><a class="side-nav-link" href="#side-nav-rail"><span class="side-nav-name">Teams</span></a></li>
+        </ul></div></li>
+      <li><a class="side-nav-link" href="#side-nav-rail">${i('settings')}<span class="side-nav-name">Settings</span></a></li>
+    </ul>
+    <button class="side-nav-link side-nav-pin" type="button" aria-pressed="false" data-demo="toggle">${i('chevron-right')}<span class="side-nav-name">Keep open</span></button>
+  </nav>
+  <div class="stack"><p class="title">The page</p><p class="muted">It doesn't move when the rail opens, unless you keep it open.</p></div>
+</div>`,
+  },
 
   // ---------- Feedback ----------
   {

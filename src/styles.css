@@ -63,27 +63,10 @@ fieldset.plain > legend {
   padding: 0;
 }
 
-/* The list beside Components and Charts. The open group shows its examples. */
-.toc .nav-link {
-  align-self: flex-start;
-  padding-block: var(--space-1);
-}
-.toc .toc-items {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  margin: 0 0 var(--space-2);
-  padding: 0 0 0 var(--space-3);
-  border-left: var(--border-width) solid var(--color-line);
-  list-style: none;
-  font-size: var(--text-small);
-}
-.toc-items a {
-  color: var(--color-text-muted);
-  text-decoration: none;
-}
-.toc-items a:hover {
-  color: var(--color-text);
+/* The list beside Foundations, Components and Charts. Small screens use the links in the page. */
+.toc {
+  max-height: calc(100vh - var(--header-h) - var(--space-5));
+  overflow-y: auto;
 }
 @media (max-width: 999px) {
   .toc {

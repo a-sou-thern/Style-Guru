@@ -96,11 +96,14 @@ const ICONS = [
   template: `
     <div class="container section">
       <div class="split split-aside">
-        <nav class="sticky stack-tight stack" aria-label="On this page">
-          <p class="label muted">Foundations</p>
-          @for (s of sections; track s.id) {
-            <a class="nav-link" [href]="'/foundations#' + s.id">{{ s.label }}</a>
-          }
+        <nav class="side-nav sticky toc" aria-label="On this page">
+          <ul class="side-nav-list" role="list">
+            @for (s of sections; track s.id) {
+              <li>
+                <a class="side-nav-link" [href]="'/foundations#' + s.id">{{ s.label }}</a>
+              </li>
+            }
+          </ul>
         </nav>
         <div class="stack-loose stack">
           <header class="stack">
