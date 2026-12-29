@@ -20,6 +20,7 @@ import { BUILD_INFO } from '../shared/build-info.generated';
             <p class="label">System</p>
             <a routerLink="/foundations">Foundations</a>
             <a routerLink="/components">Components</a>
+            <a routerLink="/charts">Charts</a>
           </nav>
           <nav aria-label="Reporting">
             <p class="label">Reporting</p>

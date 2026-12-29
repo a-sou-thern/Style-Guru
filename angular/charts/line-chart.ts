@@ -6,8 +6,11 @@ import {
   input,
 } from '@angular/core';
 import { ChartBase } from './chart-base';
+import type { ChartKey, ChartReading } from './chart-core';
 import { ChartFrame } from './chart-frame';
+import type { TableColumn, TableRow } from './data-table';
 import { labelWidth, linePath, niceTicks, position, round } from './scale';
+import type { ChartBand } from './types';
 
 /**
  * A line chart: how something changes over time.
@@ -49,6 +52,9 @@ import { labelWidth, linePath, niceTicks, position, round } from './scale';
             {{ l.text }}
           </text>
         }
+        @for (b of v.bands; track $index) {
+          <path class="chart-range" [class]="v.bandClass" [attr.d]="b" />
+        }
         @if (v.reference; as r) {
           <line
             class="chart-ref"
@@ -78,6 +84,9 @@ import { labelWidth, linePath, niceTicks, position, round } from './scale';
               }
             }
             <path class="chart-line" pathLength="1" [attr.d]="s.path" />
+            @if (s.ahead) {
+              <path class="chart-line chart-line-ahead" [attr.d]="s.ahead" />
+            }
             @for (d of s.dots; track $index) {
               <circle class="chart-dot" [attr.cx]="d.x" [attr.cy]="d.y" r="4" />
             }
@@ -103,9 +112,67 @@ export class LineChart extends ChartBase {
   /** Lets the scale start near the lowest value. Use it when small changes matter, and say so. */
   readonly cropped = input(false, { transform: booleanAttribute });
 
-  readonly mark = 'line';
-  readonly direction = () => 'across' as const;
-  readonly showLegend = computed(() => this.series().length > 1 && !this.view().named);
+  /** A range round the line: what is normal, or how sure a forecast is. */
+  readonly band = input<ChartBand | null>(null);
+  /** The label the forecast starts from, usually the latest real one. The first line is dashed after it. */
+  readonly forecastFrom = input<string | null>(null);
+
+  /** Where the forecast starts, or -1 for none. */
+  private readonly turn = computed(() => {
+    const from = this.forecastFrom();
+    return from === null ? -1 : this.labels().indexOf(from);
+  });
+  override readonly start = computed(() => (this.turn() < 0 ? this.count() - 1 : this.turn()));
+
+  override readonly legend = computed<ChartKey[]>(() => {
+    const band = this.band();
+    const cls = this.drawn()[0]?.cls ?? 'chart-c1';
+    const extra: ChartKey[] = [
+      ...(this.turn() < 0 ? [] : [{ name: 'Forecast', cls, mark: 'dash' as const }]),
+      ...(band ? [{ name: band.name, cls, mark: 'band' as const }] : []),
+    ];
+    const several = this.series().length > 1 || extra.length > 0;
+    return several && !this.view().named ? [...this.keys('line'), ...extra] : extra;
+  });
+
+  override titleOf(index: number): string {
+    const ahead = this.turn() >= 0 && index > this.turn();
+    return super.titleOf(index) + (ahead ? ' (forecast)' : '');
+  }
+  override rowsOf(index: number): ChartReading[] {
+    const rows = super.rowsOf(index);
+    const band = this.band();
+    const low = band?.low[index] ?? null;
+    const high = band?.high[index] ?? null;
+    if (band && low !== null && high !== null) {
+      rows.splice(this.series().length, 0, {
+        name: band.name,
+        value: `${this.text(low)} to ${this.text(high)}`,
+      });
+    }
+    return rows;
+  }
+  override readonly columns = computed<TableColumn[]>(() => {
+    const band = this.band();
+    const own = this.baseColumns();
+    if (!band) return own;
+    const number = { kind: 'number' as const, format: this.format() };
+    return [
+      ...own,
+      { key: 'low', label: `${band.name}, from`, ...number },
+      { key: 'high', label: `${band.name}, to`, ...number },
+    ];
+  });
+  override readonly rows = computed<TableRow[]>(() => {
+    const band = this.band();
+    return this.baseRows().map((row, i) => ({
+      ...row,
+      label: this.titleOf(i),
+      low: band?.low[i] ?? null,
+      high: band?.high[i] ?? null,
+    }));
+  });
+
   readonly anchor = computed(() => ({ x: this.view().activeX ?? 0, y: this.view().top }));
 
   protected readonly view = computed(() => {
@@ -118,6 +185,9 @@ export class LineChart extends ChartBase {
 
     const all = drawn.flatMap((s) => s.values.filter((v): v is number => v !== null));
     if (ref) all.push(ref.value);
+    const band = this.band();
+    const turn = this.turn();
+    if (band) all.push(...[...band.low, ...band.high].filter((v): v is number => v !== null));
     if (!this.cropped()) all.push(0);
     if (!all.length) all.push(0);
     const top = 12;
@@ -156,14 +226,14 @@ export class LineChart extends ChartBase {
     const slot = n > 1 ? (right - left) / (n - 1) : right - left;
     const every = Math.max(1, Math.ceil((widest * (n > 2 ? 1.5 : 1) + 12) / slot));
 
-    const lines = drawn.map((s) => {
+    const lines = drawn.map((s, k) => {
       const points = labels.map((_, i) => {
         const v = s.values[i] ?? null;
         return v === null ? null : { x: xOf(i), y: yOf(v) };
       });
       // A reading with gaps on both sides has no line to show it, so it gets a dot.
       const alone = points.filter((p, i) => p && !points[i - 1] && !points[i + 1]);
-      const shown = active === null ? points[n - 1] : points[active];
+      const shown = active === null ? points[turn < 0 ? n - 1 : turn] : points[active];
       const runs: { x: number; y: number }[][] = [[]];
       for (const p of points) {
         if (p) runs[runs.length - 1].push(p);
@@ -173,7 +243,8 @@ export class LineChart extends ChartBase {
       return {
         name: s.name,
         cls: s.cls,
-        path: linePath(points),
+        path: linePath(k === 0 && turn >= 0 ? points.slice(0, turn + 1) : points),
+        ahead: k === 0 && turn >= 0 ? linePath(points.slice(turn)) : '',
         areas: runs
           .filter((r) => r.length > 1)
           .map((r) => `${linePath(r)}L${r[r.length - 1].x} ${base}L${r[0].x} ${base}Z`),
@@ -182,7 +253,27 @@ export class LineChart extends ChartBase {
       };
     });
 
+    // The band's outline: along the high values, then back along the low ones, for each unbroken run.
+    const bands: string[] = [];
+    let run: { x: number; low: number; high: number }[] = [];
+    for (let i = 0; band && i <= n; i++) {
+      const low = band.low[i] ?? null;
+      const high = band.high[i] ?? null;
+      if (i < n && low !== null && high !== null) {
+        run.push({ x: xOf(i), low: yOf(low), high: yOf(high) });
+      } else {
+        if (run.length > 1) {
+          const there = run.map((p) => `${p.x} ${p.high}`);
+          const back = run.map((p) => `${p.x} ${p.low}`).reverse();
+          bands.push(`M${[...there, ...back].join('L')}Z`);
+        }
+        run = [];
+      }
+    }
+
     return {
+      bands,
+      bandClass: drawn[0]?.cls ?? 'chart-c1',
       viewBox: `0 0 ${width} ${height}`,
       height,
       top,

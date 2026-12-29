@@ -6,6 +6,7 @@ const pages = [
   '/',
   '/foundations',
   '/components',
+  '/charts',
   '/dashboard',
   '/report',
   '/shop',

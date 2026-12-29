@@ -3,8 +3,8 @@
 Small Angular components that draw SVG from your data. There is no chart library. They take their
 colours, type, corners and motion from the theme.
 
-See them live on the [Components page](../src/app/data/examples.ts) under Charts, and together on
-`/dashboard` and `/report` in the showcase.
+See them live, with code to copy, on `/charts` in the showcase, and together on `/dashboard` and
+`/report`.
 
 ## Use them in a site
 
@@ -35,30 +35,38 @@ The styles come with `styles/index.css`, and the icons with `icons.svg`
 
 ## Which one to use
 
-| You want to show                        | Use                          | Notes                                               |
-| --------------------------------------- | ---------------------------- | --------------------------------------------------- |
-| One number that matters                 | `sg-metric`                  | Add the change and a trend if they help             |
-| Change over time                        | `sg-line-chart`              | Add `area` for one main series that starts at zero  |
-| Amounts side by side                    | `sg-bar-chart`               | Up to about 12 labels                               |
-| A ranking, or long names                | `sg-bar-chart across values` | Sort the data first, largest at the top             |
-| Parts of a total, over time or by group | `sg-bar-chart stacked`       | Two to four parts. Put the most important one first |
-| Progress to one goal                    | `sg-progress-ring`           | For several goals, use bars                         |
-| The shape of a trend beside a number    | `sg-sparkline`               | Never on its own                                    |
-| Exact numbers, or more than five series | `sg-data-table`              | Can hold changes and sparklines too                 |
+| You want to show                              | Use                                            | Notes                                                                       |
+| --------------------------------------------- | ---------------------------------------------- | --------------------------------------------------------------------------- |
+| One number that matters                       | `sg-metric`                                    | Add the change and a trend if they help                                     |
+| Change over time                              | `sg-line-chart`                                | Add `area` for one main series that starts at zero                          |
+| Amounts side by side                          | `sg-bar-chart`                                 | Up to about 12 labels                                                       |
+| A ranking, or long names                      | `sg-bar-chart across values`                   | Sort the data first, largest at the top                                     |
+| Parts of a total, over time or by group       | `sg-bar-chart stacked`                         | Two to four parts. Put the most important one first                         |
+| Progress to one goal                          | `sg-progress-ring`                             | For several goals, use bars                                                 |
+| The shape of a trend beside a number          | `sg-sparkline`                                 | Never on its own                                                            |
+| Exact numbers, or more than five series       | `sg-data-table`                                | Can hold changes and sparklines too                                         |
+| Where a trend is heading, or its normal range | `sg-line-chart` with `band` and `forecastFrom` | The forecast is dashed. Say in the note where it comes from                 |
+| The gap between two readings                  | `sg-before-after-chart`                        | Two series, the earlier one first with `compare: true`                      |
+| Parts of one whole, once                      | `sg-share-bar`                                 | Two to five parts, largest first, then "Other"                              |
+| When or where things cluster                  | `sg-heatmap`                                   | For counts and amounts from low to high. It can't show above and below zero |
+| Items ranked on two measures                  | `sg-quadrant-chart`                            | Up to about 15 items. Always name the `corners`                             |
+| What connects to what                         | `sg-node-graph`                                | Up to about 40 nodes. Past that, use a table                                |
 
-Don't use two scales on one chart. Use two charts. Don't use a pie: use bars.
+Don't use two scales on one chart. Use two charts. Don't use a pie: use a share bar.
 
 ## Sizes
 
 Every type takes `size="s"`, `"m"` (the default) or `"l"`. Charts always fill the width they are given.
 
-| Type          | s                        | m                   | l                   |
-| ------------- | ------------------------ | ------------------- | ------------------- |
-| Line and bar  | 160px high (`--chart-s`) | 240px (`--chart-m`) | 360px (`--chart-l`) |
-| Metric tile   | Large text               | Title text          | Display text        |
-| Progress ring | 56px, words at the side  | 104px, words below  | 160px, words below  |
-| Sparkline     | 24px high                | 40px                | 64px                |
-| Data table    | Tight rows               | Standard rows       | Roomy rows          |
+| Type                          | s                        | m                   | l                   |
+| ----------------------------- | ------------------------ | ------------------- | ------------------- |
+| Line and bar                  | 160px high (`--chart-s`) | 240px (`--chart-m`) | 360px (`--chart-l`) |
+| Metric tile                   | Large text               | Title text          | Display text        |
+| Progress ring                 | 56px, words at the side  | 104px, words below  | 160px, words below  |
+| Sparkline                     | 24px high                | 40px                | 64px                |
+| Data table                    | Tight rows               | Standard rows       | Roomy rows          |
+| Share bar                     | 16px high                | 32px                | 56px                |
+| Heatmap, quadrant, node graph | As line and bar          | As line and bar     | As line and bar     |
 
 Small suits a side panel, medium a page of several charts, and large the one chart that matters most.
 
@@ -67,10 +75,12 @@ Small suits a side panel, medium a page of several charts, and large the one cha
 1. **One series: the accent.** You don't choose a colour.
 2. **Now against before: accent and grey.** Mark the older series, the plan or the average with
    `compare: true`.
-3. **One bar that matters: `highlight`.** It keeps the colour and the rest go grey.
+3. **One thing that matters: `highlight`,** on bars, quadrants and node graphs. It keeps the colour
+   and the rest go grey.
 4. **Several equals: `--color-chart-1` to `-5`,** in the order of the series. If a filter can hide a
    series, set its `color` so the others don't change.
-5. **More than five:** group the smallest as "Other", or use a table.
+5. **Low to high, in a heatmap:** one colour, from a light wash to full strength.
+6. **More than five:** group the smallest as "Other", or use a table.
 
 Green and red mean better and worse, and only in changes. They are never a series colour.
 
@@ -88,6 +98,8 @@ Every theme's five colours stay apart for colour-blind readers and have 3:1 cont
   or `"none"` where neither is better.
 - **Percentages:** the gap between two percentages is in points. Set `changeUnit="pt"` on a tile, or
   `changeFormat` and `changeUnit` on a table row.
+- **Names on dots:** quadrants and node graphs write a name wherever it fits. One that doesn't is still in
+  the tooltip and the table. Use a larger size to fit more.
 - **Gaps:** use `null` for a missing value, never 0.
 - **Scale:** bars always start at zero. A line chart does too unless you add `cropped`. Then say so in
   the note.
@@ -128,6 +140,11 @@ Add `.no-print` or `.print-only` to anything else that needs it. `window.print()
 
 ## Adding a chart type
 
-Extend `ChartBase` and wrap the drawing in `<sg-chart-frame [chart]="this">`. That gives you the
-heading, key, tooltip, keyboard reading, table view, sizes and printing. `line-chart.ts` is the
-example to follow. Use the `chart-*` classes for the marks.
+Wrap the drawing in `<sg-chart-frame [chart]="this">`. That gives you the heading, key, tooltip,
+keyboard reading, table view, sizes and printing. Then extend one of these:
+
+- `ChartBase`, for labels and series. `line-chart.ts` is the example to follow.
+- `ChartCore`, for any other data. You say what there is to read, one thing at a time, and what the
+  table holds. `heatmap.ts` is the example to follow.
+
+Use the `chart-*` classes for the marks.

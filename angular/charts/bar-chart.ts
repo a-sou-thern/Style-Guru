@@ -166,9 +166,10 @@ export class BarChart extends ChartBase {
   /** The label to pick out. Its bar keeps the colour and the others go grey. One series only. */
   readonly highlight = input<string | null>(null);
 
-  readonly mark = 'bar';
-  readonly direction = computed(() => (this.across() ? ('down' as const) : ('across' as const)));
-  readonly showLegend = computed(() => this.series().length > 1);
+  override readonly direction = computed(() =>
+    this.across() ? ('down' as const) : ('across' as const),
+  );
+  override readonly legend = computed(() => (this.series().length > 1 ? this.keys('bar') : []));
   readonly anchor = computed(() => this.view().anchor);
 
   protected readonly view = computed(() => {

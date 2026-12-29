@@ -77,7 +77,7 @@ import { PRODUCTS, money } from '../data/products';
         </li>
         <li>
           <sg-icon name="tag" />
-          <b>48 components</b>
+          <b>54 components</b>
           <span class="muted small"
             >Plain CSS classes, and Angular charts, for any Angular site.</span
           >

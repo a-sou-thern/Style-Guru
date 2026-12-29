@@ -5,7 +5,7 @@ const LOOK = 'theme=market&mode=light';
 const example = (page: Page, id: string) => page.locator(`.example#${id}`);
 
 test('a line chart can be read with the keyboard', async ({ page }) => {
-  await page.goto(`/components?${LOOK}`);
+  await page.goto(`/charts?${LOOK}`);
   const plot = example(page, 'line-chart').getByRole('slider');
   await plot.focus();
   await expect(plot).toHaveAttribute('aria-valuetext', /^Dec: This year 48,210, Last year 38,900/);
@@ -21,7 +21,7 @@ test('a line chart can be read with the keyboard', async ({ page }) => {
 
 test('pointing at a bar shows its value, and leaving hides it', async ({ page, isMobile }) => {
   test.skip(isMobile, 'there is no hover on a phone');
-  await page.goto(`/components?${LOOK}`);
+  await page.goto(`/charts?${LOOK}`);
   const plot = example(page, 'bar-chart-across').getByRole('slider');
   await plot.hover({ position: { x: 200, y: 8 } });
   const tip = example(page, 'bar-chart-across').locator('.chart-tooltip');
@@ -33,13 +33,13 @@ test('pointing at a bar shows its value, and leaving hides it', async ({ page, i
 
 test('tapping a chart shows its values', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'for touch screens');
-  await page.goto(`/components?${LOOK}`);
+  await page.goto(`/charts?${LOOK}`);
   await example(page, 'bar-chart').getByRole('slider').tap();
   await expect(example(page, 'bar-chart').locator('.chart-tooltip')).toContainText('Solved');
 });
 
 test('a chart swaps to a table with the same numbers', async ({ page }) => {
-  await page.goto(`/components?${LOOK}`);
+  await page.goto(`/charts?${LOOK}`);
   const chart = example(page, 'line-chart');
   await chart.getByRole('button', { name: /^Table/ }).click();
   await expect(chart.getByRole('row', { name: /^Dec 48,210 38,900 40,000$/ })).toBeVisible();
@@ -50,7 +50,7 @@ test('a chart swaps to a table with the same numbers', async ({ page }) => {
 });
 
 test('a data table sorts, and its total stays last', async ({ page }) => {
-  await page.goto(`/components?${LOOK}`);
+  await page.goto(`/charts?${LOOK}`);
   const table = example(page, 'data-table').getByRole('table');
   const first = table.locator('tbody th').first();
   await table.getByRole('button', { name: 'Channel' }).click();
@@ -65,6 +65,68 @@ test('a data table sorts, and its total stays last', async ({ page }) => {
   await expect(first).toHaveText('Partner sites');
   await expect(table.getByRole('row').last()).toContainText('All channels');
 });
+
+test('the arrow keys move over a heatmap, and stop at its edges', async ({ page }) => {
+  await page.goto(`/charts?${LOOK}`);
+  const plot = example(page, 'heatmap').getByRole('slider');
+  await plot.focus();
+  await expect(plot).toHaveAttribute('aria-valuetext', 'Mon, 8am: Visits 42');
+  await plot.press('ArrowLeft');
+  await plot.press('ArrowDown');
+  await plot.press('ArrowRight');
+  await expect(plot).toHaveAttribute('aria-valuetext', 'Tue, 9am: Visits 95');
+  await plot.press('End');
+  await plot.press('ArrowRight');
+  await expect(plot).toHaveAttribute('aria-valuetext', 'Tue, 7pm: Visits 31');
+});
+
+test('a forecast is named as one, with its range', async ({ page }) => {
+  await page.goto(`/charts?${LOOK}`);
+  const plot = example(page, 'range-band').getByRole('slider');
+  await plot.focus();
+  await expect(plot).toHaveAttribute(
+    'aria-valuetext',
+    'Jul: Visitors 35,100, Likely range 35,100 to 35,100',
+  );
+  await plot.press('End');
+  await expect(plot).toHaveAttribute('aria-valuetext', /^Dec \(forecast\): .*37,400 to 50,400$/);
+});
+
+test('a quadrant says which corner each item is in', async ({ page }) => {
+  await page.goto(`/charts?${LOOK}`);
+  const plot = example(page, 'quadrant').getByRole('slider');
+  await plot.focus();
+  await expect(plot).toHaveAttribute('aria-valuetext', /^New icons \(Fill in\)/);
+  await plot.press('End');
+  await expect(plot).toHaveAttribute('aria-valuetext', 'New app (Plan): Impact 8.4, Effort 9');
+});
+
+test('a node graph lights up what a node links to', async ({ page }) => {
+  await page.goto(`/charts?${LOOK}`);
+  const graph = example(page, 'node-graph');
+  await graph.getByRole('slider').focus();
+  await expect(graph.locator('.chart-tooltip')).toContainText('Website');
+  await expect(graph.locator('.chart-link.is-lit')).toHaveCount(5);
+});
+
+for (const [id, row] of [
+  ['before-after', /^Contact 1\.9 2\.1$/],
+  ['share-bar', /^People £88,000 44%$/],
+  ['heatmap', /^Sun 7 14 26/],
+  ['quadrant', /^New app 8\.4 9 Plan$/],
+  ['node-graph', /^Accounts 3 Website, Sign-in, Email$/],
+  ['range-band', /^Dec \(forecast\) 43,900 37,400 50,400$/],
+] as const) {
+  test(`${id} has a table view`, async ({ page }) => {
+    await page.goto(`/charts?${LOOK}`);
+    await example(page, id)
+      .getByRole('button', { name: /^Table/ })
+      .click();
+    await expect(example(page, id).getByRole('row', { name: row })).toBeVisible();
+    const results = await new AxeBuilder({ page }).include(`#${id}`).analyze();
+    expect(results.violations.map((v) => v.id)).toEqual([]);
+  });
+}
 
 test('the dashboard period changes every figure', async ({ page }) => {
   await page.goto(`/dashboard?${LOOK}`);
@@ -87,7 +149,7 @@ test('a dark report prints in light colours, without the site around it', async 
   await expect(page.getByRole('heading', { level: 1 })).toHaveCSS('color', 'rgb(26, 26, 26)');
 });
 
-for (const path of ['/dashboard', '/report']) {
+for (const path of ['/charts', '/dashboard', '/report']) {
   test(`${path} fits the screen without sideways scrolling`, async ({ page }) => {
     for (const theme of ['market', 'terrain', 'concrete', 'dieter']) {
       await page.goto(`${path}?theme=${theme}&mode=light`);

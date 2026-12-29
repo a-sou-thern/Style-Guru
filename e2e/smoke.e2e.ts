@@ -29,7 +29,12 @@ test('a size must be chosen before a shirt goes in the bag', async ({ page }) =>
 });
 
 test('every component example renders', async ({ page }) => {
-  await page.goto('/components');
-  await expect(page.locator('.example')).toHaveCount(45);
-  await expect(page.locator('.example-demo:empty')).toHaveCount(0);
+  for (const [path, count] of [
+    ['/components', 37],
+    ['/charts', 14],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.locator('.example')).toHaveCount(count);
+    await expect(page.locator('.example-demo:empty')).toHaveCount(0);
+  }
 });
