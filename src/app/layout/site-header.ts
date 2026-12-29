@@ -3,25 +3,32 @@ import {
   Component,
   ElementRef,
   HostListener,
+  computed,
   effect,
   inject,
   signal,
   viewChild,
 } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Location } from '@angular/common';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import { filter, map } from 'rxjs';
 import { Cart } from '../shared/cart';
 import { Icon } from '../shared/icon';
 import { ProductArt } from '../shared/product-art';
+import { ThemePicker } from './theme-picker';
 import { money } from '../data/products';
 
 @Component({
   selector: 'sg-site-header',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, RouterLinkActive, Icon, ProductArt],
+  imports: [Icon, ProductArt, RouterLink, ThemePicker],
   template: `
-    <div class="promo-bar">
-      <p>Free delivery on orders over {{ money(cart.freeDeliveryFrom) }}</p>
-    </div>
+    @if (inShop()) {
+      <div class="promo-bar">
+        <p>Free delivery on orders over {{ money(cart.freeDeliveryFrom) }}</p>
+      </div>
+    }
     <header class="site-header" [class.is-scrolled]="scrolled()">
       <div class="site-header-inner container">
         <button
@@ -38,31 +45,32 @@ import { money } from '../data/products';
             <a
               class="nav-link"
               [routerLink]="link.path"
-              routerLinkActive
-              ariaCurrentWhenActive="page"
-              [routerLinkActiveOptions]="{ exact: link.exact }"
+              [attr.aria-current]="isIn(link.under) ? 'page' : null"
               >{{ link.label }}</a
             >
           }
         </nav>
         <div class="site-header-actions">
-          <a class="icon-button icon-button-expand keep-compact" routerLink="/shop/products">
-            <sg-icon name="search" /><span class="icon-button-label">Search</span>
-          </a>
-          <a class="icon-button icon-button-expand keep-compact" routerLink="/shop/products">
-            <sg-icon name="heart" /><span class="icon-button-label">Saved</span>
-          </a>
-          <button
-            class="icon-button icon-button-expand keep-compact"
-            aria-haspopup="dialog"
-            (click)="cart.drawerOpen.set(true)"
-          >
-            <sg-icon name="bag" /><span class="icon-button-label">Bag</span>
-            @if (cart.count()) {
-              <span class="count" aria-hidden="true">{{ cart.count() }}</span>
-              <span class="sr-only">, {{ cart.count() }} items</span>
-            }
-          </button>
+          <sg-theme-picker />
+          @if (inShop()) {
+            <a class="icon-button icon-button-expand keep-compact" routerLink="/shop/products">
+              <sg-icon name="search" /><span class="icon-button-label">Search</span>
+            </a>
+            <a class="icon-button icon-button-expand keep-compact" routerLink="/shop/products">
+              <sg-icon name="heart" /><span class="icon-button-label">Saved</span>
+            </a>
+            <button
+              class="icon-button icon-button-expand keep-compact"
+              aria-haspopup="dialog"
+              (click)="cart.drawerOpen.set(true)"
+            >
+              <sg-icon name="bag" /><span class="icon-button-label">Bag</span>
+              @if (cart.count()) {
+                <span class="count" aria-hidden="true">{{ cart.count() }}</span>
+                <span class="sr-only">, {{ cart.count() }} items</span>
+              }
+            </button>
+          }
         </div>
       </div>
     </header>
@@ -80,6 +88,7 @@ import { money } from '../data/products';
           <a class="nav-link" [routerLink]="link.path" (click)="menu.close()">{{ link.label }}</a>
         }
       </nav>
+      <div class="drawer-foot"><sg-theme-picker /></div>
     </dialog>
 
     <dialog #bag class="drawer" aria-labelledby="bag-title" (close)="cart.drawerOpen.set(false)">
@@ -152,13 +161,26 @@ export class SiteHeader {
   protected readonly money = money;
   protected readonly scrolled = signal(false);
   private readonly bag = viewChild.required<ElementRef<HTMLDialogElement>>('bag');
+  /** The address without its query, from the first draw on. */
+  private readonly path = toSignal(
+    inject(Router).events.pipe(
+      filter((e) => e instanceof NavigationEnd),
+      map((e) => e.urlAfterRedirects.split(/[?#]/)[0]),
+    ),
+    { initialValue: inject(Location).path().split('?')[0] },
+  );
+  /** The shop's own furniture (delivery line, search, saved, bag) shows only in the shop. */
+  protected readonly inShop = computed(() => this.isIn(['/shop']));
+  /** Each link, and the addresses it is the current one for. */
   protected readonly links = [
-    { path: '/', label: 'Overview', exact: true },
-    { path: '/foundations', label: 'Foundations', exact: false },
-    { path: '/components', label: 'Components', exact: false },
-    { path: '/charts', label: 'Charts', exact: false },
-    { path: '/dashboard', label: 'Dashboard', exact: false },
-    { path: '/shop', label: 'Shop', exact: false },
+    { path: '/foundations', label: 'Foundations', under: ['/foundations'] },
+    { path: '/components', label: 'Components', under: ['/components'] },
+    { path: '/charts', label: 'Charts', under: ['/charts'] },
+    {
+      path: '/examples',
+      label: 'Examples',
+      under: ['/examples', '/dashboard', '/report', '/shop'],
+    },
   ];
 
   constructor() {
@@ -167,6 +189,10 @@ export class SiteHeader {
       if (this.cart.drawerOpen() && !dialog.open) dialog.showModal();
       if (!this.cart.drawerOpen() && dialog.open) dialog.close();
     });
+  }
+
+  protected isIn(under: string[]): boolean {
+    return under.some((p) => this.path() === p || this.path().startsWith(p + '/'));
   }
 
   @HostListener('window:scroll')

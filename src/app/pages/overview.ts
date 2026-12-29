@@ -16,7 +16,7 @@ import { PRODUCTS, money } from '../data/products';
         <h1 class="display">One system. Four characters.</h1>
         <p class="lead">
           Tokens, themes and components for shop websites. Every page here is built from the same
-          parts. Change the theme above and the whole site changes with it.
+          parts. Change the theme and the whole site changes with it.
         </p>
         <div class="button-row">
           <a class="button button-accent" routerLink="/components">

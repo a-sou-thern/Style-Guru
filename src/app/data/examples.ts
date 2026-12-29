@@ -1,6 +1,6 @@
 /**
  * The component catalogue: each entry is plain HTML that uses only Style-Guru classes. The
- * Components page shows it live and prints the same HTML to copy. Interactive bits use data-demo
+ * Components pages show it live and print the same HTML to copy. Interactive bits use data-demo
  * attributes, which the page wires up for the demo; a real site does that in its own components.
  */
 export type ChartDemoName =
@@ -28,7 +28,6 @@ export interface Example {
     | 'Shop'
     | 'Navigation'
     | 'Feedback'
-    | 'Overlays'
     | 'Content'
     | 'Numbers'
     | 'Over time'
@@ -461,11 +460,10 @@ export const EXAMPLES: Example[] = [
 </div>`,
   },
 
-  // ---------- Overlays ----------
   {
     id: 'overlays',
     name: 'Drawer, dialog and tooltip',
-    group: 'Overlays',
+    group: 'Feedback',
     note: 'Built on the native dialog element, so focus and Escape work for free.',
     html: `<div class="button-row">
   <button class="button button-outline" data-demo="open" data-target="ex-drawer">Open drawer</button>

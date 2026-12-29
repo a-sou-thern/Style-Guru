@@ -113,6 +113,11 @@
   gap: var(--space-5);
   padding-block: var(--space-5);
 }
+@media (max-width: 759px) {
+  .mega-inner {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
 .mega-col {
   display: flex;
   flex-direction: column;

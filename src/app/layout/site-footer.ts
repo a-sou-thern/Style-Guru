@@ -22,16 +22,11 @@ import { BUILD_INFO } from '../shared/build-info.generated';
             <a routerLink="/components">Components</a>
             <a routerLink="/charts">Charts</a>
           </nav>
-          <nav aria-label="Reporting">
-            <p class="label">Reporting</p>
-            <a routerLink="/dashboard">Example dashboard</a>
-            <a routerLink="/report">Example report</a>
-          </nav>
-          <nav aria-label="Example shop">
-            <p class="label">Example shop</p>
-            <a routerLink="/shop/products">Products</a>
-            <a routerLink="/shop/bag">Bag</a>
-            <a routerLink="/shop/checkout">Checkout</a>
+          <nav aria-label="Examples">
+            <p class="label">Examples</p>
+            <a routerLink="/dashboard">Dashboard</a>
+            <a routerLink="/report">Report</a>
+            <a routerLink="/shop">Shop</a>
           </nav>
           <nav aria-label="Source">
             <p class="label">Source</p>
