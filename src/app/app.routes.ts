@@ -29,10 +29,9 @@ const catalogue = (page: CataloguePage, title: string): Routes => [
     path: `${page}/:group`,
     loadComponent: () => import('./pages/catalogue-group').then((m) => m.CatalogueGroupPage),
     canActivate: [redirect],
-    // over-time becomes "Over time".
-    title: ({ params }) => {
-      const name = String(params['group']).replaceAll('-', ' ');
-      return `${name.charAt(0).toUpperCase()}${name.slice(1)} | ${title} | Style-Guru`;
+    title: async ({ params }) => {
+      const { groupName } = await import('./data/catalogue');
+      return `${groupName(page, params['group'])} | ${title} | Style-Guru`;
     },
     data: { page },
   },
@@ -42,10 +41,17 @@ const catalogue = (page: CataloguePage, title: string): Routes => [
 export const routes: Routes = [
   { path: '', component: OverviewPage, title: 'Style-Guru' },
   { path: 'foundations', component: FoundationsPage, title: 'Foundations | Style-Guru' },
-  ...catalogue('components', 'Components'),
-  ...catalogue('shop-components', 'Shop'),
+  ...catalogue('interface', 'Interface'),
   ...catalogue('content', 'Content'),
+  ...catalogue('shop-components', 'Shop'),
   ...catalogue('charts', 'Charts'),
+  // Interface was called Components.
+  ...['components', 'components/:group'].map((path) => ({
+    path,
+    children: [],
+    canActivate: [redirect],
+    data: { page: 'interface', moved: true },
+  })),
   {
     path: 'examples',
     loadComponent: () => import('./pages/examples').then((m) => m.ExamplesPage),

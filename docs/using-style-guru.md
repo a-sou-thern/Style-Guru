@@ -44,7 +44,7 @@ any number of themes side by side.
 
 ## 4. Build with the classes
 
-Every component is plain HTML and CSS classes. The [Components, Shop and Content pages](../src/app/data/examples.ts)
+Every component is plain HTML and CSS classes. The [Interface, Content and Shop pages](../src/app/data/examples.ts)
 of the showcase show each one live, with its HTML to copy. Each CSS file in `styles/components/`
 starts with a comment that shows its markup.
 

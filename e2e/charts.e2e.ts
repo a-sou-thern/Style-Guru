@@ -4,10 +4,10 @@ import { expect, test, type Page } from '@playwright/test';
 const LOOK = 'theme=market&mode=light';
 // The page each group of charts is on.
 const PAGES: Record<string, string[]> = {
-  numbers: ['data-table'],
-  'over-time': ['line-chart', 'range-band'],
-  'side-by-side': ['bar-chart', 'bar-chart-across', 'before-after', 'share-bar'],
-  'patterns-and-links': ['heatmap', 'quadrant', 'node-graph'],
+  'key-figures': ['data-table'],
+  trends: ['line-chart', 'range-band'],
+  comparisons: ['bar-chart', 'bar-chart-across', 'before-after', 'share-bar'],
+  relationships: ['heatmap', 'quadrant', 'node-graph'],
 };
 const open = (page: Page, id: string) => {
   const group = Object.keys(PAGES).find((g) => PAGES[g].includes(id));
@@ -160,13 +160,7 @@ test('a dark report prints in light colours, without the site around it', async 
   await expect(page.getByRole('heading', { level: 1 })).toHaveCSS('color', 'rgb(26, 26, 26)');
 });
 
-for (const path of [
-  '/charts',
-  '/charts/patterns-and-links',
-  '/examples',
-  '/dashboard',
-  '/report',
-]) {
+for (const path of ['/charts', '/charts/relationships', '/examples', '/dashboard', '/report']) {
   test(`${path} fits the screen without sideways scrolling`, async ({ page }) => {
     for (const theme of ['market', 'terrain', 'concrete', 'dieter']) {
       await page.goto(`${path}?theme=${theme}&mode=light`);

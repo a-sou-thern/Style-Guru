@@ -30,10 +30,13 @@ test('a size must be chosen before a shirt goes in the bag', async ({ page }) =>
 });
 
 for (const [path, groups] of [
-  ['/components', { actions: 4, forms: 7, navigation: 7, feedback: 5 }],
-  ['/shop-components', { products: 3, 'bag-and-checkout': 2 }],
-  ['/content', { 'page-sections': 6, 'reading-and-reference': 5 }],
-  ['/charts', { numbers: 4, 'over-time': 3, 'side-by-side': 4, 'patterns-and-links': 3 }],
+  [
+    '/interface',
+    { buttons: 4, forms: 9, menus: 4, 'page-links': 4, messages: 4, progress: 3, 'pop-ups': 3 },
+  ],
+  ['/content', { 'headings-and-cards': 4, 'articles-and-guides': 4 }],
+  ['/shop-components', { products: 5, 'bag-and-checkout': 4 }],
+  ['/charts', { 'key-figures': 4, trends: 3, comparisons: 4, relationships: 3 }],
 ] as const) {
   test(`every example under ${path} has a preview and a place on its group's page`, async ({
     page,
@@ -66,20 +69,23 @@ test('a preview opens its example, clear of the header', async ({ page }) => {
 });
 
 test('old links to an example still find it', async ({ page }) => {
-  await page.goto('/components?theme=dieter#password');
-  await expect(page).toHaveURL('/components/forms?theme=dieter#password');
-  await page.goto('/components#line-chart');
-  await expect(page).toHaveURL('/charts/over-time#line-chart');
-  await page.goto('/components/shop#steps');
-  await expect(page).toHaveURL('/shop-components/bag-and-checkout#steps');
-  await page.goto('/components/content');
-  await expect(page).toHaveURL('/content');
+  for (const [from, to] of [
+    ['/components', '/interface'],
+    ['/components?theme=dieter#password', '/interface/forms?theme=dieter#password'],
+    ['/components#overlays', '/interface/pop-ups#drawer'],
+    ['/components#line-chart', '/charts/trends#line-chart'],
+    ['/components/forms#search', '/interface/forms#search'],
+    ['/components/shop#steps', '/shop-components/bag-and-checkout#steps'],
+  ]) {
+    await page.goto(from);
+    await expect(page).toHaveURL(to);
+  }
   await page.goto('/charts/no-such-group');
   await expect(page).toHaveURL('/charts');
 });
 
 test('a side navigation opens the section you are in', async ({ page }) => {
-  await page.goto('/components/navigation?theme=market&mode=light');
+  await page.goto('/interface/menus?theme=market&mode=light');
   const nav = page.getByRole('navigation', { name: 'Line example' });
   await expect(nav.getByRole('link', { name: 'This year' })).toBeVisible();
   await expect(nav.getByRole('link', { name: 'Teams' })).toBeHidden();
@@ -89,7 +95,7 @@ test('a side navigation opens the section you are in', async ({ page }) => {
 });
 
 test('the rail opens for the keyboard, and stays open when asked', async ({ page }) => {
-  await page.goto('/components/navigation?theme=market&mode=light');
+  await page.goto('/interface/menus?theme=market&mode=light');
   const rail = page.getByRole('navigation', { name: 'Rail example' });
   const width = async () => (await rail.boundingBox())!.width;
   const closed = await width();
@@ -105,15 +111,15 @@ test('the rail opens for the keyboard, and stays open when asked', async ({ page
 });
 
 test('the skip link goes to the page you are on', async ({ page }) => {
-  await page.goto('/components/forms');
+  await page.goto('/interface/forms');
   await page.locator('.skip-link').focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
-  await expect(page).toHaveURL(/\/components\/forms$/);
+  await expect(page).toHaveURL(/\/interface\/forms$/);
 });
 
 test('search and the bag show only in the example shop', async ({ page }) => {
-  await page.goto('/components');
+  await page.goto('/interface');
   await expect(page.locator('.promo-bar')).toHaveCount(0);
   await expect(page.locator('.site-header').getByText('Bag')).toHaveCount(0);
   await page.goto('/shop');
@@ -129,4 +135,17 @@ test('the header fits in the shop just before the menu becomes a drawer', async 
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );
   expect(extra).toBeLessThanOrEqual(0);
+});
+
+test('a drawer and a dialog open and close', async ({ page }) => {
+  await page.goto('/interface/pop-ups');
+  for (const [button, name, close] of [
+    ['Open drawer', 'Filters', 'Show 24 results'],
+    ['Open dialog', 'Remove this item?', 'Keep it'],
+  ]) {
+    await page.getByRole('button', { name: button }).click();
+    await expect(page.getByRole('dialog', { name })).toBeVisible();
+    await page.getByRole('button', { name: close }).click();
+    await expect(page.getByRole('dialog', { name })).toBeHidden();
+  }
 });

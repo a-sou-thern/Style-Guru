@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { RouterLink } from '@angular/router';
 import { CATALOGUES, type CataloguePage } from '../data/catalogue';
 
-/** The list beside the Components, Shop, Content and Charts pages. Only the group you are in is open. */
+/** The list beside the Interface, Content, Shop and Charts pages. Only the group you are in is open. */
 @Component({
   selector: 'sg-catalogue-nav',
   changeDetection: ChangeDetectionStrategy.OnPush,

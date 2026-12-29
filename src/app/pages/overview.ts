@@ -19,7 +19,7 @@ import { PRODUCTS, money } from '../data/products';
           parts. Change the theme and the whole site changes with it.
         </p>
         <div class="button-row">
-          <a class="button button-accent" routerLink="/components">
+          <a class="button button-accent" routerLink="/interface">
             See the components <sg-icon name="arrow-right" extra="icon-trail" />
           </a>
           <a class="button button-outline" routerLink="/shop">Open the example shop</a>
@@ -77,7 +77,7 @@ import { PRODUCTS, money } from '../data/products';
         </li>
         <li>
           <sg-icon name="tag" />
-          <b>56 components</b>
+          <b>62 components</b>
           <span class="muted small"
             >Plain CSS classes, and Angular charts, for any Angular site.</span
           >

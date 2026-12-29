@@ -2,7 +2,7 @@ import { ActivatedRouteSnapshot, Router, UrlTree } from '@angular/router';
 import { EXAMPLES, type Example } from './examples';
 
 /** Each is an address too. Shop's isn't /shop, because the example shop lives there. */
-export type CataloguePage = 'components' | 'shop-components' | 'content' | 'charts';
+export type CataloguePage = 'interface' | 'content' | 'shop-components' | 'charts';
 
 export interface CatalogueGroup {
   name: Example['group'];
@@ -24,71 +24,72 @@ const group = (name: Example['group'], note: string): CatalogueGroup => ({
   items: EXAMPLES.filter((e) => e.group === name),
 });
 
-/** What the Components, Shop, Content and Charts pages hold. Each group has a page of its own. */
+/** What the Interface, Content, Shop and Charts pages hold. Each group has a page of its own. */
 export const CATALOGUES: Record<CataloguePage, Catalogue> = {
-  components: {
-    title: 'Components',
-    lead: 'Plain HTML and Style-Guru classes. Open one to try it and copy its code.',
+  interface: {
+    title: 'Interface',
+    lead: 'The parts every site needs, in plain HTML and Style-Guru classes. Open one to try it and copy its code.',
     groups: [
-      group('Actions', 'Buttons and the things you press.'),
-      group('Forms', 'Fields, choices and quantities.'),
-      group('Navigation', 'Getting around the site.'),
-      group('Feedback', 'Alerts, progress, drawers and dialogs.'),
-    ],
-  },
-  'shop-components': {
-    title: 'Shop',
-    lead: 'The parts that sell: plain HTML and Style-Guru classes. Open one to try it and copy its code.',
-    groups: [
-      group('Products', 'Cards, prices and pickers.'),
-      group('Bag and checkout', 'What is in the bag, and the steps to pay.'),
+      group('Buttons', 'The things you press.'),
+      group('Forms', 'The things you fill in and choose.'),
+      group('Menus', 'The ways into a site, across the top or down the side.'),
+      group('Page links', 'Where you are, and where to go next.'),
+      group('Messages', 'What just happened, and what to do about it.'),
+      group('Progress', 'How far along something is.'),
+      group('Pop-ups', 'What opens over the page.'),
     ],
   },
   content: {
     title: 'Content',
-    lead: 'Words, pictures and tables, in plain HTML and Style-Guru classes. Open one to copy its code.',
+    lead: 'Words, cards and tables, in plain HTML and Style-Guru classes. Open one to copy its code.',
     groups: [
-      group('Page sections', 'Headings, cards and the blocks that make up a page.'),
-      group('Reading and reference', 'Answers, notes, code, progress and tables.'),
+      group('Headings and cards', 'What introduces a page and leads into it.'),
+      group('Articles and guides', 'What helps people read, follow and look things up.'),
+    ],
+  },
+  'shop-components': {
+    title: 'Shop',
+    lead: 'The parts that sell, in plain HTML and Style-Guru classes. Open one to try it and copy its code.',
+    groups: [
+      group('Products', 'Finding, comparing and choosing.'),
+      group('Bag and checkout', 'What is in the bag, and the steps to pay.'),
     ],
   },
   charts: {
     title: 'Charts',
     lead: 'Angular components that draw from your data, in three sizes. Open one to read its values and copy its code.',
     groups: [
-      group('Numbers', 'Single figures, goals and exact values.'),
-      group('Over time', 'What changed, and where it is heading.'),
-      group('Side by side', 'Amounts, gaps and shares.'),
-      group('Patterns and links', 'Where things cluster, rank and connect.'),
+      group('Key figures', 'Single numbers, goals and exact values.'),
+      group('Trends', 'What changed, and where it is heading.'),
+      group('Comparisons', 'Amounts, gaps and shares.'),
+      group('Relationships', 'Where things cluster, rank and connect.'),
     ],
   },
 };
 
-/** Groups that became sections of their own. */
-const MOVED: Record<string, CataloguePage> = { shop: 'shop-components', content: 'content' };
+/** Examples that were split up: the old name, and the part to open instead. */
+const RENAMED: Record<string, string> = { overlays: 'drawer' };
 
 /**
- * Keeps old links working. Every example used to be on one page, so /components#buttons now goes to
- * /components/actions#buttons. Shop and Content used to be groups of
- * Components. A group that doesn't exist goes to the gallery.
+ * Keeps old links working. Interface used to be one page called Components, so /components#buttons
+ * now goes to /interface/buttons#buttons. A group that doesn't exist goes to the gallery.
  */
 export function redirectFor(route: ActivatedRouteSnapshot, router: Router): UrlTree | true {
-  const { queryParams, fragment } = route;
+  const { queryParams } = route;
   const page = route.data['page'] as CataloguePage;
+  const moved = route.data['moved'] === true;
   const slug = route.params['group'] as string | undefined;
-  if (slug) {
-    if (CATALOGUES[page].groups.some((g) => g.slug === slug)) return true;
+  const fragment = route.fragment ? (RENAMED[route.fragment] ?? route.fragment) : undefined;
+  if (slug && CATALOGUES[page].groups.some((g) => g.slug === slug)) {
+    return moved ? router.createUrlTree(['/', page, slug], { queryParams, fragment }) : true;
   }
   for (const [name, { groups }] of Object.entries(CATALOGUES)) {
     const home = groups.find((g) => g.items.some((e) => e.id === fragment));
-    if (home) {
-      return router.createUrlTree(['/', name, home.slug], {
-        queryParams,
-        fragment: fragment ?? undefined,
-      });
-    }
+    if (home) return router.createUrlTree(['/', name, home.slug], { queryParams, fragment });
   }
-  if (!slug) return true;
-  const moved = page === 'components' ? MOVED[slug] : undefined;
-  return router.createUrlTree(['/', moved ?? page], { queryParams });
+  return moved || slug ? router.createUrlTree(['/', page], { queryParams }) : true;
 }
+
+/** The name of a group, for the browser tab. */
+export const groupName = (page: CataloguePage, slug: string): string =>
+  CATALOGUES[page].groups.find((g) => g.slug === slug)?.name ?? CATALOGUES[page].title;

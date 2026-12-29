@@ -174,9 +174,9 @@ export class SiteHeader {
   /** Each link, and the addresses it is the current one for. */
   protected readonly links = [
     { path: '/foundations', label: 'Foundations', under: ['/foundations'] },
-    { path: '/components', label: 'Components', under: ['/components'] },
-    { path: '/shop-components', label: 'Shop', under: ['/shop-components'] },
+    { path: '/interface', label: 'Interface', under: ['/interface'] },
     { path: '/content', label: 'Content', under: ['/content'] },
+    { path: '/shop-components', label: 'Shop', under: ['/shop-components'] },
     { path: '/charts', label: 'Charts', under: ['/charts'] },
     {
       path: '/examples',

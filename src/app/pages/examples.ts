@@ -34,7 +34,7 @@ import { ProductArt } from '../shared/product-art';
           <div class="preview" inert aria-hidden="true">
             <sg-product-art [kind]="product.art" [tint]="product.finishes[0].hex" />
           </div>
-          <a routerLink="/shop">Shop</a>
+          <a routerLink="/shop">Online shop</a>
           <p class="muted small">From the home page to the checkout.</p>
         </li>
       </ul>

@@ -272,7 +272,7 @@ export class FoundationsPage {
     { id: 'colour', label: 'Colour' },
     { id: 'type', label: 'Type' },
     { id: 'space', label: 'Spacing' },
-    { id: 'shape', label: 'Shape' },
+    { id: 'shape', label: 'Shape and depth' },
     { id: 'motion', label: 'Motion' },
     { id: 'icons', label: 'Icons' },
   ];
