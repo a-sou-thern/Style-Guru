@@ -32,9 +32,9 @@ test('a size must be chosen before a shirt goes in the bag', async ({ page }) =>
 for (const [path, groups] of [
   [
     '/interface',
-    { buttons: 4, forms: 9, menus: 4, 'page-links': 4, messages: 4, progress: 3, 'pop-ups': 3 },
+    { buttons: 4, forms: 10, menus: 4, 'page-links': 4, messages: 4, progress: 3, 'pop-ups': 3 },
   ],
-  ['/content', { 'headings-and-cards': 4, 'articles-and-guides': 4 }],
+  ['/content', { 'headings-and-cards': 4, 'articles-and-guides': 4, icons: 4 }],
   ['/shop-components', { products: 5, 'bag-and-checkout': 4 }],
   ['/charts', { 'key-figures': 4, trends: 3, comparisons: 4, relationships: 3 }],
 ] as const) {
@@ -156,11 +156,19 @@ test('every section uses the same numbered headings', async ({ page }) => {
     await page.goto(`/${path}?theme=market&mode=light`);
     const headings = page.locator('main .stack-loose > .stack-loose > .section-header');
     const markers = await headings.locator('.section-marker').allTextContents();
-    expect(markers).toEqual(markers.map((_, i) => String(i + 1)));
+    // A group's page carries on from its number in the gallery: Forms is 2, so its parts are 2.1...
+    const group = path.includes('/') ? page.locator('main header:has(h1) .section-marker') : null;
+    const before = group ? `${await group.textContent()}.` : '';
+    expect(markers).toEqual(markers.map((_, i) => `${before}${i + 1}`));
     const title = headings.first().locator('.section-title');
     seen.add(await title.evaluate((e) => getComputedStyle(e).font));
   }
   expect(seen.size).toBe(1);
+
+  await page.goto('/content');
+  await expect(page.locator('.section-header', { hasText: 'Icons' })).toContainText('3');
+  await page.goto('/content/icons');
+  await expect(page.locator('.section-marker')).toHaveText(['3', '3.1', '3.2', '3.3', '3.4']);
 });
 
 test('a Foundations link stops clear of the header', async ({ page, isMobile }) => {
@@ -173,4 +181,13 @@ test('a Foundations link stops clear of the header', async ({ page, isMobile }) 
     .poll(async () => (await page.locator('#motion').boundingBox())!.y)
     .toBeGreaterThanOrEqual(header!.height);
   await expect(page.locator('#motion')).toBeInViewport();
+});
+
+test('Icons has every icon in the set, and old links to it still work', async ({ page }) => {
+  await page.goto('/foundations#icons');
+  await expect(page).toHaveURL(/\/content\/icons/);
+  const set = await (await page.request.get('/icons.svg')).text();
+  const names = [...set.matchAll(/<symbol[^>]* id="([\w-]+)"/g)].map((m) => m[1]);
+  const shown = await page.locator('.icon-grid code').allTextContents();
+  expect(shown.sort()).toEqual(names.sort());
 });

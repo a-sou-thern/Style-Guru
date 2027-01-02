@@ -41,10 +41,14 @@ export const CATALOGUES: Record<CataloguePage, Catalogue> = {
   },
   content: {
     title: 'Content',
-    lead: 'Words, cards and tables, in plain HTML and Style-Guru classes. Open one to copy its code.',
+    lead: 'Words, cards, tables and icons, in plain HTML and Style-Guru classes. Open one to copy its code.',
     groups: [
       group('Headings and cards', 'What introduces a page and leads into it.'),
       group('Articles and guides', 'What helps people read, follow and look things up.'),
+      group(
+        'Icons',
+        'One 24px set, drawn in the text colour. The theme sets the line weight and the line ends.',
+      ),
     ],
   },
   'shop-components': {

@@ -1,6 +1,6 @@
 /* Section header: a marker (number or letter) on the left, a title and a subtitle to its right.
    <header class="section-header">
-     <span class="section-marker">1</span>
+     <span class="section-marker">1</span> (add .section-marker-part for a part, such as 1.2)
      <div class="section-header-text">
        <h2 class="section-title">Colour</h2>
        <p class="section-subtitle">Every colour comes from a token.</p>
@@ -40,6 +40,13 @@
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-display);
   text-transform: uppercase;
+}
+/* A part of a numbered section, such as 3.1. The accent is only readable at the larger size. */
+.section-marker-part {
+  color: var(--color-text);
+  font-size: var(--text-large);
+  font-weight: var(--weight-strong);
+  letter-spacing: normal;
 }
 .section-header-text {
   display: flex;

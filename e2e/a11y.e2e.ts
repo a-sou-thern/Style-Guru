@@ -16,6 +16,7 @@ const pages = [
   '/content',
   '/content/headings-and-cards',
   '/content/articles-and-guides',
+  '/content/icons',
   '/shop-components',
   '/shop-components/products',
   '/shop-components/bag-and-checkout',

@@ -1,6 +1,8 @@
 /* Showcase-only styles: the theme picker and the specimen layouts on Foundations and Components.
    Shop pages use only the kit (styles/). The same token lint applies here. */
 
+@import '../styles/fonts/more-fonts.css';
+
 main {
   display: block;
   min-height: 60vh;
@@ -101,6 +103,206 @@ fieldset.plain > legend {
   margin-bottom: var(--space-1);
   border: var(--border-width) solid var(--color-line);
   border-radius: var(--radius-control);
+}
+/* Foundations, while editing */
+input.token-chip {
+  appearance: none;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: none;
+  cursor: pointer;
+}
+input.token-chip:hover {
+  border-color: var(--color-line-strong);
+}
+input.token-chip::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+input.token-chip::-webkit-color-swatch {
+  border: 0;
+  border-radius: 0;
+}
+input.token-chip::-moz-color-swatch {
+  border: 0;
+  border-radius: 0;
+}
+.token-code {
+  padding-inline: var(--space-2);
+  font-family: var(--font-numeric);
+}
+.token-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+}
+.token-check .icon,
+.edit-bar-low .icon {
+  width: var(--space-3);
+  height: var(--space-3);
+}
+.token-check.is-low,
+.edit-bar-low {
+  color: var(--color-danger);
+}
+.token-swatch > .button {
+  align-self: flex-start;
+}
+.edit-mode {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.edit-mode > p {
+  flex: 1 1 20rem;
+}
+.main-values {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-surface);
+}
+.font-field {
+  position: relative;
+}
+.font-button {
+  overflow: hidden;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.font-list {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  left: 0;
+  /* Above the edit bar, which it can reach down behind. */
+  z-index: var(--z-toast);
+  width: max(100%, min(22rem, 80vw));
+  max-height: 24rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: var(--border-width) solid var(--color-line-strong);
+  border-radius: var(--radius-surface);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-overlay);
+}
+/* The last list opens towards the middle, so it stays on the screen. */
+@media (min-width: 760px) {
+  .font-field:nth-child(3) .font-list {
+    right: 0;
+    left: auto;
+  }
+}
+.font-kind {
+  padding: var(--space-3) var(--space-3) var(--space-1);
+}
+.font-option {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  line-height: var(--leading-tight);
+  cursor: pointer;
+}
+.font-option.is-active {
+  background: var(--color-surface-sunken);
+}
+.font-option[aria-selected='true'] {
+  box-shadow: inset var(--border-width-strong) 0 0 var(--color-accent);
+}
+.font-name {
+  font-size: var(--text-large);
+}
+.font-sample {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+.value-list > summary {
+  padding-block: var(--space-3);
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.value-list > ul {
+  margin: 0;
+  padding: 0;
+  border-top: var(--border-width) solid var(--color-line);
+  list-style: none;
+}
+.value-row {
+  display: grid;
+  gap: var(--space-2) var(--space-4);
+  padding-block: var(--space-3);
+  border-bottom: var(--border-width) solid var(--color-line);
+}
+@media (min-width: 760px) {
+  .value-row {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+}
+.value-row label {
+  display: flex;
+  flex-direction: column;
+}
+.value-row code {
+  font-size: var(--text-caption);
+}
+.edit-start {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+.edit-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-3);
+  font-size: var(--text-small);
+}
+.edit-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-header);
+  display: block;
+  background: var(--color-bg);
+  animation: edit-bar-in var(--duration-medium) var(--ease);
+}
+@keyframes edit-bar-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+.edit-bar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding-block: var(--space-3);
+}
+@media (max-width: 559px) {
+  .edit-bar-inner > :not(.edit-state, .edit-bar-done) {
+    order: 1;
+  }
+}
+.edit-bar .edit-state {
+  flex: 1 1 auto;
+}
+.edit-bar-low {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+#edit-bar-note {
+  order: 1;
+  flex-basis: 100%;
+}
+#edit-bar-note:empty {
+  display: none;
 }
 .type-specimen {
   border-top: var(--border-width) solid var(--color-line);

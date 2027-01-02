@@ -1,99 +1,25 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  DOCUMENT,
-  afterRenderEffect,
+  ElementRef,
+  computed,
   inject,
-  signal,
+  viewChild,
 } from '@angular/core';
 import contract from '../../../styles/tokens.json';
+import { ColourValue } from '../editor/colour-value';
+import { EditBar } from '../editor/edit-bar';
+import { MainValues } from '../editor/main-values';
+import { MAIN_COLOURS, ThemeEditor } from '../editor/theme-editor';
+import { ValueList } from '../editor/value-list';
 import { Theme } from '../shared/theme';
 import { RouterLink } from '@angular/router';
 import { Icon } from '../shared/icon';
 
-interface Token {
-  name: string;
-  type: string;
-  use: string;
-}
-
-const ICONS = [
-  'search',
-  'bag',
-  'heart',
-  'user',
-  'menu',
-  'close',
-  'filter',
-  'arrow-right',
-  'arrow-left',
-  'chevron-down',
-  'chevron-right',
-  'plus',
-  'minus',
-  'check',
-  'star',
-  'truck',
-  'return',
-  'info',
-  'alert',
-  'trash',
-  'sun',
-  'moon',
-  'grid',
-  'list',
-  'lock',
-  'tag',
-  'mail',
-  'arrow-up',
-  'arrow-down',
-  'chevron-up',
-  'chevron-left',
-  'external-link',
-  'refresh',
-  'home',
-  'credit-card',
-  'gift',
-  'package',
-  'receipt',
-  'store',
-  'percent',
-  'ruler',
-  'shield',
-  'settings',
-  'edit',
-  'copy',
-  'share',
-  'link',
-  'download',
-  'upload',
-  'help',
-  'phone',
-  'chat',
-  'send',
-  'bell',
-  'bookmark',
-  'dots',
-  'check-circle',
-  'x-circle',
-  'clock',
-  'eye',
-  'eye-off',
-  'map-pin',
-  'calendar',
-  'globe',
-  'image',
-  'play',
-  'zoom-in',
-  'chart',
-  'table',
-  'printer',
-];
-
 @Component({
   selector: 'sg-foundations',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Icon, RouterLink],
+  imports: [ColourValue, EditBar, Icon, MainValues, RouterLink, ValueList],
   template: `
     <div class="container section">
       <div class="split split-aside">
@@ -118,6 +44,24 @@ const ICONS = [
               Every value comes from a token, and every theme fills in the same tokens. These are
               read live from the current theme.
             </p>
+            <div class="edit-start">
+              <button
+                #start
+                class="button"
+                type="button"
+                [attr.aria-expanded]="editor.editing()"
+                aria-controls="edit-bar"
+                (click)="editor.editing.set(!editor.editing())"
+              >
+                <sg-icon [name]="editor.editing() ? 'check' : 'edit'" extra="icon-lead" />
+                {{ editor.editing() ? 'Done' : 'Edit values' }}
+              </button>
+              @if (editor.editing()) {
+                <p class="edit-state">
+                  <b>Editing {{ editor.name() }}</b> {{ editor.changes() }}
+                </p>
+              }
+            </div>
           </header>
 
           <section class="stack-loose stack" id="colour">
@@ -128,17 +72,31 @@ const ICONS = [
                 <p class="section-subtitle">Every colour is a token, filled in by the theme.</p>
               </div>
             </header>
-            @for (group of colourGroups; track group.name) {
+            @if (editor.editing()) {
+              <div class="edit-mode">
+                <div class="segmented" role="group" aria-label="Colours to edit">
+                  @for (m of modes; track m) {
+                    <button
+                      type="button"
+                      [attr.aria-pressed]="theme.mode() === m"
+                      (click)="theme.mode.set(m)"
+                    >
+                      {{ m === 'light' ? 'Light' : 'Dark' }}
+                    </button>
+                  }
+                </div>
+                <p class="small muted">
+                  Light and dark have their own colours. Change a main colour and the others follow
+                  it, until you change them yourself.
+                </p>
+              </div>
+            }
+            @for (group of colourGroups(); track group.name) {
               <div class="stack">
                 <h3 class="label muted">{{ group.name }}</h3>
                 <div class="grid grid-dense">
-                  @for (t of group.tokens; track t.name) {
-                    <div class="token-swatch">
-                      <div class="token-chip" [style.background]="'var(' + t.name + ')'"></div>
-                      <code>{{ t.name }}</code>
-                      <span class="numeric small muted">{{ values()[t.name] }}</span>
-                      <span class="small">{{ t.use }}</span>
-                    </div>
+                  @for (t of group.tokens; track t) {
+                    <sg-colour-value [token]="t" />
                   }
                 </div>
               </div>
@@ -155,6 +113,9 @@ const ICONS = [
                 </p>
               </div>
             </header>
+            @if (editor.editing()) {
+              <sg-main-values section="type" />
+            }
             <div class="type-specimen">
               @for (t of typeSizes; track t.token) {
                 <div class="type-row">
@@ -173,6 +134,9 @@ const ICONS = [
                 <span class="label">Free delivery over £250</span>
               </div>
             </div>
+            @if (editor.editing()) {
+              <sg-value-list title="Every type value" [groups]="['Type']" />
+            }
           </section>
 
           <section class="stack-loose stack" id="space">
@@ -185,6 +149,9 @@ const ICONS = [
                 </p>
               </div>
             </header>
+            @if (editor.editing()) {
+              <sg-main-values section="space" />
+            }
             <div class="stack-tight stack">
               @for (s of spaces; track s) {
                 <div class="space-row">
@@ -194,6 +161,9 @@ const ICONS = [
                 </div>
               }
             </div>
+            @if (editor.editing()) {
+              <sg-value-list title="Every space" [groups]="['Spacing']" />
+            }
           </section>
 
           <section class="stack-loose stack" id="shape">
@@ -206,6 +176,9 @@ const ICONS = [
                 </p>
               </div>
             </header>
+            @if (editor.editing()) {
+              <sg-main-values section="shape" />
+            }
             <div class="grid grid-dense">
               <div class="shape-demo" style="border-radius: var(--radius-control)">
                 <code>--radius-control</code
@@ -219,6 +192,9 @@ const ICONS = [
                 <code>--shadow-overlay</code><span class="small muted">The only shadow</span>
               </div>
             </div>
+            @if (editor.editing()) {
+              <sg-value-list title="Every shape and size" [groups]="['Shape', 'Sizes']" />
+            }
           </section>
 
           <section class="stack-loose stack" id="motion">
@@ -231,6 +207,9 @@ const ICONS = [
                 </p>
               </div>
             </header>
+            @if (editor.editing()) {
+              <sg-main-values section="motion" />
+            }
             <div class="stack-tight stack">
               @for (d of durations; track d) {
                 <div class="motion-row" tabindex="0">
@@ -242,37 +221,36 @@ const ICONS = [
                 </div>
               }
             </div>
-          </section>
-
-          <section class="stack-loose stack" id="icons">
-            <header class="section-header">
-              <span class="section-marker" aria-hidden="true">6</span>
-              <div class="section-header-text">
-                <h2 class="section-title">Icons</h2>
-                <p class="section-subtitle">
-                  24px grid, drawn in the text colour. The theme sets the line weight and the line
-                  ends.
-                </p>
-              </div>
-            </header>
-            <ul class="icon-grid" role="list">
-              @for (i of icons; track i) {
-                <li>
-                  <sg-icon [name]="i" /><code class="small">{{ i }}</code>
-                </li>
-              }
-            </ul>
+            @if (editor.editing()) {
+              <sg-value-list title="Every motion value" [groups]="['Motion']" />
+            }
           </section>
         </div>
       </div>
     </div>
+    @if (editor.editing()) {
+      <sg-edit-bar (done)="finish()" />
+    }
   `,
 })
 export class FoundationsPage {
-  private readonly doc = inject(DOCUMENT);
-  private readonly theme = inject(Theme);
-  protected readonly colourGroups = (contract.groups as { name: string; tokens: Token[] }[]).filter(
-    (g) => g.tokens.every((t) => t.type === 'color'),
+  protected readonly theme = inject(Theme);
+  protected readonly editor = inject(ThemeEditor);
+  protected readonly modes = ['light', 'dark'] as const;
+  private readonly allColours = contract.groups
+    .filter((g) => g.tokens.every((t) => t.type === 'color'))
+    .map((g) => ({ name: g.name, tokens: g.tokens.map((t) => t.name) }));
+  /** While editing, the main colours come first and the ones that follow them come after. */
+  protected readonly colourGroups = computed(() =>
+    this.editor.editing()
+      ? [
+          { name: 'Main colours', tokens: MAIN_COLOURS },
+          ...this.allColours.map((g) => ({
+            name: g.name,
+            tokens: g.tokens.filter((t) => !MAIN_COLOURS.includes(t)),
+          })),
+        ]
+      : this.allColours,
   );
   protected readonly sections = [
     { id: 'colour', label: 'Colour' },
@@ -280,7 +258,6 @@ export class FoundationsPage {
     { id: 'space', label: 'Spacing' },
     { id: 'shape', label: 'Shape and depth' },
     { id: 'motion', label: 'Motion' },
-    { id: 'icons', label: 'Icons' },
   ];
   protected readonly typeSizes = [
     { token: '--text-display', cls: 'display', sample: 'Less, but better' },
@@ -292,20 +269,12 @@ export class FoundationsPage {
   ];
   protected readonly spaces = [1, 2, 3, 4, 5, 6, 7];
   protected readonly durations = ['--duration-fast', '--duration-medium', '--duration-slow'];
-  protected readonly icons = ICONS;
-  protected readonly values = signal<Record<string, string>>({});
+  protected readonly values = this.editor.values;
+  private readonly start = viewChild.required<ElementRef<HTMLButtonElement>>('start');
 
-  constructor() {
-    // Read each token's value from the current theme, again whenever the theme or mode changes.
-    afterRenderEffect(() => {
-      this.theme.theme();
-      this.theme.mode();
-      const style = getComputedStyle(this.doc.documentElement);
-      const all: Record<string, string> = {};
-      for (const g of contract.groups) {
-        for (const t of g.tokens) all[t.name] = style.getPropertyValue(t.name).trim();
-      }
-      this.values.set(all);
-    });
+  /** Done in the bar takes the bar away, so the keyboard goes back to the button that opened it. */
+  protected finish(): void {
+    this.editor.editing.set(false);
+    this.start().nativeElement.focus({ preventScroll: true });
   }
 }
