@@ -7,11 +7,13 @@
    <span class="muted small">(128 reviews)</span></p>
 
    Colour swatches: <div class="swatches" role="radiogroup" aria-label="Colour">
-   <button class="swatch" role="radio" aria-checked="true" aria-label="Black" style="--swatch: #1a1a1a"></button></div>
+   <input class="swatch" type="radio" name="colour" aria-label="Black" style="--swatch: #1a1a1a" checked /></div>
+   To show colours with nothing to choose, as on a product card: <span class="swatch" style="--swatch: …">.
    (The swatch colour is product data, so it's set inline, not in a theme.)
 
-   Sizes: <div class="sizes" role="radiogroup" aria-label="Size"><button class="size" role="radio" aria-checked="false">M</button>…</div>
-   Out of stock: aria-disabled="true". */
+   Sizes: <div class="sizes" role="radiogroup" aria-label="Size"><label class="size">
+   <input type="radio" name="size" />M</label>…</div>
+   Out of stock: disabled on the input. Both are native radios, so the arrow keys work by themselves. */
 .price {
   display: flex;
   flex-wrap: wrap;
@@ -72,6 +74,8 @@
   margin-inline: 0;
 }
 .swatch {
+  appearance: none;
+  margin: 0;
   width: var(--control-s);
   height: var(--control-s);
   padding: 0;
@@ -81,23 +85,39 @@
   box-shadow:
     0 0 0 var(--space-1) var(--color-bg),
     0 0 0 calc(var(--space-1) + var(--border-width)) transparent;
-  transition: box-shadow var(--duration-fast) var(--ease);
+  transition:
+    box-shadow var(--duration-fast) var(--ease),
+    transform var(--duration-fast) var(--ease);
+}
+input.swatch {
+  cursor: pointer;
+}
+input.swatch:active {
+  transform: scale(var(--press-scale));
 }
 .swatch:hover {
   box-shadow:
     0 0 0 var(--space-1) var(--color-bg),
     0 0 0 calc(var(--space-1) + var(--border-width)) var(--color-line);
 }
-.swatch[aria-checked='true'] {
+.swatch:checked {
   box-shadow:
     0 0 0 var(--space-1) var(--color-bg),
     0 0 0 calc(var(--space-1) + var(--border-width-strong)) var(--color-line-strong);
+}
+input.swatch:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  transform: none;
 }
 .swatches-s .swatch {
   width: var(--space-3);
   height: var(--space-3);
 }
 .size {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
   min-width: var(--control-m);
   height: var(--control-m);
   padding: 0 var(--space-3);
@@ -110,17 +130,37 @@
   transition:
     border-color var(--duration-fast) var(--ease),
     background-color var(--duration-fast) var(--ease),
-    color var(--duration-fast) var(--ease);
+    color var(--duration-fast) var(--ease),
+    transform var(--duration-fast) var(--ease);
+  cursor: pointer;
+}
+/* The radio covers its tile but isn't drawn; the tile shows its state. */
+.size input {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  outline: none;
+  cursor: inherit;
+}
+.size:has(:focus-visible) {
+  outline: var(--border-width-strong) solid var(--color-focus);
+  outline-offset: var(--space-1);
+}
+.size:active {
+  transform: scale(var(--press-scale));
 }
 .size:hover {
   border-color: var(--color-line-strong);
 }
-.size[aria-checked='true'] {
+.size:has(:checked) {
   border-color: var(--color-inverse);
   background: var(--color-inverse);
   color: var(--color-on-inverse);
 }
-.size[aria-disabled='true'] {
+.size:has(:disabled) {
+  border-color: var(--color-line);
+  transform: none;
   color: var(--color-text-muted);
   background: var(--color-surface-sunken);
   text-decoration: line-through;

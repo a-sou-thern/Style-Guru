@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { PRODUCTS, type Product } from '../data/products';
 import { Icon } from '../shared/icon';
 import { ProductCard } from './product-card';
@@ -8,13 +9,13 @@ type Sort = 'featured' | 'low' | 'high';
 @Component({
   selector: 'sg-product-list',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Icon, ProductCard],
+  imports: [Icon, ProductCard, RouterLink],
   template: `
     <div class="container section stack-loose stack">
       <div class="stack">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <ol>
-            <li><a href="/shop">Shop</a></li>
+            <li><a routerLink="/shop">Shop</a></li>
             <li><a aria-current="page">All products</a></li>
           </ol>
         </nav>
@@ -69,7 +70,7 @@ type Sort = 'featured' | 'low' | 'high';
       }
 
       <nav class="pagination" aria-label="Pages">
-        <a class="page-link" href="/shop/products" aria-current="page">1</a>
+        <a class="page-link" routerLink="/shop/products" aria-current="page">1</a>
       </nav>
     </div>
   `,

@@ -34,7 +34,7 @@ for (const [path, groups] of [
     '/interface',
     { buttons: 4, forms: 10, menus: 4, 'page-links': 4, messages: 4, progress: 3, 'pop-ups': 3 },
   ],
-  ['/content', { 'headings-and-cards': 4, 'articles-and-guides': 4, icons: 4 }],
+  ['/content', { 'headings-and-cards': 5, 'articles-and-guides': 4, icons: 4 }],
   ['/shop-components', { products: 5, 'bag-and-checkout': 4 }],
   ['/charts', { 'key-figures': 4, trends: 3, comparisons: 4, relationships: 3 }],
 ] as const) {
@@ -190,4 +190,37 @@ test('Icons has every icon in the set, and old links to it still work', async ({
   const names = [...set.matchAll(/<symbol[^>]* id="([\w-]+)"/g)].map((m) => m[1]);
   const shown = await page.locator('.icon-grid code').allTextContents();
   expect(shown.sort()).toEqual(names.sort());
+});
+
+test('the bag keeps what you added when you follow the breadcrumb', async ({ page }) => {
+  await page.goto('/shop/products?theme=market&mode=light');
+  await page.locator('.product-card').first().hover();
+  await page.locator('.product-card-add').first().click();
+  const count = page.locator('.site-header .count');
+  await expect(count).toHaveText('3');
+  await page.locator('.breadcrumb').getByRole('link', { name: 'Shop' }).click();
+  await expect(page).toHaveURL(/\/shop$/);
+  await expect(count).toHaveText('3');
+});
+
+test('the arrow keys choose a finish, a size and a tab', async ({ page }) => {
+  await page.goto('/shop/products/wool-overshirt');
+  const finishes = page.getByRole('radiogroup', { name: 'Finish' }).getByRole('radio');
+  await finishes.first().focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(finishes.nth(1)).toBeChecked();
+  await expect(finishes.nth(1)).toBeFocused();
+  // L is sold out, so the arrows pass over it.
+  await page.getByRole('radio', { name: 'M', exact: true }).focus();
+  await page.keyboard.press('Space');
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('radio', { name: 'XL' })).toBeChecked();
+
+  await page.goto('/interface/page-links');
+  await page.getByRole('tab', { name: 'Details' }).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('tab', { name: 'Delivery' })).toBeFocused();
+  await expect(page.getByRole('tabpanel')).toHaveText('Arrives in 3 to 5 working days.');
+  await page.keyboard.press('End');
+  await expect(page.getByRole('tab', { name: 'Reviews' })).toHaveAttribute('aria-selected', 'true');
 });

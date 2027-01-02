@@ -23,6 +23,11 @@
   gap: var(--space-4);
   height: var(--header-h);
 }
+@media (max-width: 559px) {
+  .site-header-inner {
+    gap: var(--space-2);
+  }
+}
 .brand {
   font-family: var(--font-display);
   font-size: var(--text-large);
@@ -158,7 +163,11 @@
   color: var(--color-text);
 }
 
-/* Tabs: <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true">…</button></div> */
+/* Tabs: <div class="tabs" role="tablist" aria-label="…">
+     <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">…</button>
+     <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">…</button></div>
+   <div role="tabpanel" id="p1" aria-labelledby="t1">…</div><div role="tabpanel" id="p2" aria-labelledby="t2" hidden>…</div>
+   Only the chosen tab can be reached with Tab. The left and right arrows, Home and End choose another. */
 .tabs {
   display: flex;
   gap: var(--space-4);
@@ -176,7 +185,9 @@
   letter-spacing: var(--tracking-label);
   text-transform: var(--label-case);
   white-space: nowrap;
-  transition: color var(--duration-fast) var(--ease);
+  transition:
+    color var(--duration-fast) var(--ease),
+    transform var(--duration-fast) var(--ease);
 }
 .tab::after {
   content: '';
@@ -197,6 +208,16 @@
   transform: scaleX(1);
 }
 
+.tab:active {
+  transform: scale(var(--press-scale));
+}
+.tab:is(:disabled, [aria-disabled='true']) {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+  cursor: not-allowed;
+  transform: none;
+}
+
 /* Pagination: <nav class="pagination" aria-label="Pages"><a class="icon-button" aria-label="Previous">…</a>
    <a class="page-link" aria-current="page">1</a><a class="page-link">2</a>…</nav> */
 .pagination {
@@ -215,7 +236,12 @@
   font-size: var(--text-small);
   color: var(--color-text);
   text-decoration: none;
-  transition: background-color var(--duration-fast) var(--ease);
+  transition:
+    background-color var(--duration-fast) var(--ease),
+    transform var(--duration-fast) var(--ease);
+}
+.page-link:active {
+  transform: scale(var(--press-scale));
 }
 .page-link:hover {
   background: var(--color-surface-sunken);

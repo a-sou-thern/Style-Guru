@@ -34,14 +34,14 @@ import { ProductArt } from '../shared/product-art';
                 <sg-icon name="info" />
                 <p>This is a demo. Nothing is sent or charged.</p>
               </div>
-              <fieldset class="stack plain">
+              <fieldset class="stack field-group">
                 <legend class="label">Contact</legend>
                 <div class="field">
                   <label class="label" for="co-email">Email</label>
                   <input class="input" id="co-email" type="email" autocomplete="email" />
                 </div>
               </fieldset>
-              <fieldset class="stack plain">
+              <fieldset class="stack field-group">
                 <legend class="label">Address</legend>
                 <div class="grid">
                   <div class="field">
@@ -68,7 +68,7 @@ import { ProductArt } from '../shared/product-art';
                   </div>
                 </div>
               </fieldset>
-              <fieldset class="stack-tight stack plain">
+              <fieldset class="stack-tight stack field-group">
                 <legend class="label">Delivery</legend>
                 <label class="option">
                   <input type="radio" name="co-delivery" checked />
@@ -98,7 +98,7 @@ import { ProductArt } from '../shared/product-art';
           }
           @case (2) {
             <form class="stack-loose stack" (submit)="$event.preventDefault(); pay()">
-              <fieldset class="stack plain">
+              <fieldset class="stack field-group">
                 <legend class="label">Payment</legend>
                 <div class="field">
                   <label class="label" for="co-card">Card number</label>

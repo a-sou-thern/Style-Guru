@@ -41,6 +41,7 @@ if (self) {
   paths.push(
     join(root, 'styles/base'),
     join(root, 'styles/components'),
+    join(root, 'styles/scss'),
     join(root, 'src'),
     join(root, 'angular'),
   );

@@ -62,22 +62,6 @@ main:focus {
   max-width: 18rem;
 }
 
-/* A panel: a surface tile for summaries. */
-.panel {
-  padding: var(--space-4);
-  border-radius: var(--radius-surface);
-  background: var(--color-surface);
-}
-fieldset.plain {
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-fieldset.plain > legend {
-  margin-bottom: var(--space-2);
-  padding: 0;
-}
-
 /* The list beside each section's pages. Small screens use the links in the page. */
 .toc {
   max-height: calc(100vh - var(--header-h) - var(--space-5));
@@ -336,6 +320,12 @@ input.token-chip::-moz-color-swatch {
   font-size: var(--text-caption);
   color: var(--color-text-muted);
 }
+/* The widest space and its value fit beside the name on the smallest phones. */
+@media (max-width: 559px) {
+  .space-row {
+    grid-template-columns: 5rem minmax(0, 1fr) 3rem;
+  }
+}
 .space-bar {
   height: var(--space-3);
   background: var(--color-accent);
@@ -489,6 +479,12 @@ input.token-chip::-moz-color-swatch {
 .example-demo {
   padding: var(--space-5) var(--space-4);
   background: var(--color-bg);
+}
+/* The mega menu opens over the page, so its example needs room for it. It is tallest on phones. */
+@media (max-width: 759px) {
+  #mega .example-demo {
+    min-height: 34rem;
+  }
 }
 .example-code {
   border-top: var(--border-width) solid var(--color-line);

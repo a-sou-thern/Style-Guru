@@ -4,7 +4,8 @@
             <div class="drawer-foot">…</div></dialog>      open with dialog.showModal()
    Add .drawer-left for a menu that slides in from the left.
    Dialog:  <dialog class="dialog" aria-labelledby="t">…</dialog>
-   Tooltip: <span class="tooltip" data-tip="Free returns within 30 days">…</span> (short text only) */
+   Tooltip: <span class="tooltip" data-tip="Free returns within 30 days">…</span> (short text only)
+   Near the left edge of the screen add .tooltip-start, so it opens to the right. */
 .drawer,
 .dialog {
   padding: 0;
@@ -114,4 +115,13 @@
 .tooltip:focus-within::after {
   opacity: 1;
   transform: translate(-50%, 0);
+}
+
+.tooltip-start::after {
+  left: 0;
+  transform: translate(0, var(--space-1));
+}
+.tooltip-start:hover::after,
+.tooltip-start:focus-within::after {
+  transform: translate(0, 0);
 }

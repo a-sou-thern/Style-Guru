@@ -14,6 +14,8 @@
   --cell: var(--space-3);
 }
 .data-table-scroll {
+  /* Holds the hidden words in the cells, so they scroll with the table. */
+  position: relative;
   overflow-x: auto;
 }
 .data-table-scroll.is-capped {

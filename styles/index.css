@@ -25,6 +25,7 @@
 @import './components/code-block.css';
 @import './components/status-list.css';
 @import './components/card.css';
+@import './components/panel.css';
 @import './components/prev-next.css';
 @import './components/side-nav.css';
 @import './components/chart.css';

@@ -108,15 +108,15 @@ import { ProductCard } from './product-card';
               </p>
               <div class="swatches" role="radiogroup" aria-label="Finish">
                 @for (f of p.finishes; track f.name) {
-                  <button
+                  <input
                     class="swatch"
-                    type="button"
-                    role="radio"
-                    [attr.aria-checked]="finish() === f"
+                    type="radio"
+                    name="finish"
+                    [checked]="finish() === f"
                     [attr.aria-label]="f.name"
                     [style.--swatch]="f.hex"
-                    (click)="finish.set(f)"
-                  ></button>
+                    (change)="finish.set(f)"
+                  />
                 }
               </div>
             </div>
@@ -126,16 +126,15 @@ import { ProductCard } from './product-card';
                 <p class="label">Size</p>
                 <div class="sizes" role="radiogroup" aria-label="Size">
                   @for (s of p.sizes; track s.label) {
-                    <button
-                      class="size"
-                      type="button"
-                      role="radio"
-                      [attr.aria-checked]="size() === s.label"
-                      [attr.aria-disabled]="!s.available"
-                      (click)="s.available && size.set(s.label)"
-                    >
-                      {{ s.label }}
-                    </button>
+                    <label class="size">
+                      <input
+                        type="radio"
+                        name="size"
+                        [checked]="size() === s.label"
+                        [disabled]="!s.available"
+                        (change)="size.set(s.label)"
+                      />{{ s.label }}
+                    </label>
                   }
                 </div>
               </div>

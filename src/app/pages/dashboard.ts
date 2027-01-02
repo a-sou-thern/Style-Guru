@@ -81,7 +81,7 @@ import { Icon } from '../shared/icon';
       </div>
 
       <div class="dashboard">
-        <section class="panel-chart is-wide">
+        <section class="panel is-wide">
           <sg-line-chart
             [level]="2"
             size="l"
@@ -94,7 +94,7 @@ import { Icon } from '../shared/icon';
             [reference]="{ name: 'Target', value: 40000 }"
           />
         </section>
-        <section class="panel-chart">
+        <section class="panel">
           <sg-bar-chart
             [level]="2"
             size="l"
@@ -107,7 +107,7 @@ import { Icon } from '../shared/icon';
             [series]="channelTotals()"
           />
         </section>
-        <section class="panel-chart">
+        <section class="panel">
           <h2 class="chart-title">Sign-ups goal</h2>
           <div class="ring-panel">
             <sg-progress-ring
@@ -119,7 +119,7 @@ import { Icon } from '../shared/icon';
             />
           </div>
         </section>
-        <section class="panel-chart is-wide">
+        <section class="panel is-wide">
           <sg-bar-chart
             [level]="2"
             stacked
@@ -130,7 +130,7 @@ import { Icon } from '../shared/icon';
             [series]="requests()"
           />
         </section>
-        <section class="panel-chart is-full stack">
+        <section class="panel is-full stack">
           <h2 class="chart-title">Channels</h2>
           <sg-data-table
             sortable

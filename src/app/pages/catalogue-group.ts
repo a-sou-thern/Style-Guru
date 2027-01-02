@@ -23,6 +23,7 @@ import { Icon } from '../shared/icon';
   host: {
     '(click)': 'onClick($event)',
     '(input)': 'onInput($event)',
+    '(keydown)': 'onKey($event)',
     '(submit)': '$event.preventDefault()',
   },
   template: `
@@ -144,6 +145,38 @@ export class CatalogueGroupPage {
     if (output) output.textContent = `${input.value}%`;
   }
 
+  /** The arrow keys, Home and End choose another tab. */
+  protected onKey(event: KeyboardEvent): void {
+    const tab = (event.target as HTMLElement).closest<HTMLElement>('[data-demo=tab]');
+    if (!tab) return;
+    const tabs = [
+      ...(tab.parentElement?.querySelectorAll<HTMLElement>('[role=tab]:not(:disabled)') ?? []),
+    ];
+    const at = tabs.indexOf(tab);
+    const to = {
+      ArrowRight: (at + 1) % tabs.length,
+      ArrowLeft: (at - 1 + tabs.length) % tabs.length,
+      Home: 0,
+      End: tabs.length - 1,
+    }[event.key];
+    if (to === undefined) return;
+    event.preventDefault();
+    this.chooseTab(tabs[to]);
+    tabs[to].focus();
+  }
+
+  /** Shows a tab's panel. Only the chosen tab can be reached with the Tab key. */
+  private chooseTab(tab: HTMLElement): void {
+    tab.parentElement?.querySelectorAll<HTMLElement>('[role=tab]').forEach((t) => {
+      const chosen = t === tab;
+      t.setAttribute('aria-selected', String(chosen));
+      t.tabIndex = chosen ? 0 : -1;
+      const panel = t.getAttribute('aria-controls');
+      if (panel)
+        this.host.nativeElement.querySelector('#' + panel)?.toggleAttribute('hidden', !chosen);
+    });
+  }
+
   /** Wires up the data-demo attributes in the examples. A real site does this in its components. */
   protected onClick(event: MouseEvent): void {
     const target = event.target as HTMLElement;
@@ -206,15 +239,8 @@ export class CatalogueGroupPage {
           ?.querySelectorAll('[aria-pressed]')
           .forEach((b) => b.setAttribute('aria-pressed', String(b === el)));
         break;
-      case 'radio':
-        el.closest('[role=radiogroup]')
-          ?.querySelectorAll('[role=radio]')
-          .forEach((b) => b.setAttribute('aria-checked', String(b === el)));
-        break;
       case 'tab':
-        el.closest('[role=tablist]')
-          ?.querySelectorAll('[role=tab]')
-          .forEach((b) => b.setAttribute('aria-selected', String(b === el)));
+        this.chooseTab(el);
         break;
       case 'loading':
         el.classList.add('is-loading');
@@ -240,7 +266,11 @@ export class CatalogueGroupPage {
         const input = el.querySelector('input');
         if (!button || !input) return;
         const step = button === el.querySelector('button') ? -1 : 1;
-        input.value = String(Math.min(9, Math.max(1, Number(input.value) + step)));
+        const value = Math.min(9, Math.max(1, Number(input.value) + step));
+        input.value = String(value);
+        const [less, more] = el.querySelectorAll('button');
+        less.setAttribute('aria-disabled', String(value === 1));
+        more.setAttribute('aria-disabled', String(value === 9));
         break;
       }
     }

@@ -107,6 +107,7 @@ export const EXAMPLES: Example[] = [
   <button class="icon-button icon-button-filled icon-button-expand">${i('plus')}<span class="icon-button-label">Add to bag</span></button>
   <button class="icon-button icon-button-accent icon-button-round icon-button-expand">${i('arrow-right')}<span class="icon-button-label">Next</span></button>
   <button class="icon-button icon-button-expand">${i('close')}<span class="icon-button-label">Close</span></button>
+  <button class="icon-button" aria-label="Share" disabled>${i('share')}</button>
 </div>`,
   },
   {
@@ -122,6 +123,7 @@ export const EXAMPLES: Example[] = [
 <div class="segmented" role="group" aria-label="Delivery">
   <button aria-pressed="true" data-demo="single">Delivery</button>
   <button aria-pressed="false" data-demo="single">Collect</button>
+  <button aria-pressed="false" disabled>Locker</button>
 </div>
 </div>`,
   },
@@ -199,7 +201,7 @@ export const EXAMPLES: Example[] = [
     name: 'Quantity',
     group: 'Forms',
     note: 'Buttons for one more or one less, or type a number.',
-    html: `<div class="stepper" data-demo="stepper"><button aria-label="Less">${i('minus')}</button><input type="number" value="1" min="1" max="9" aria-label="Quantity" /><button aria-label="More">${i('plus')}</button></div>`,
+    html: `<div class="stepper" data-demo="stepper"><button aria-label="Less" aria-disabled="true">${i('minus')}</button><input type="number" value="1" min="1" max="9" aria-label="Quantity" /><button aria-label="More">${i('plus')}</button></div>`,
   },
   {
     id: 'slider',
@@ -221,6 +223,8 @@ export const EXAMPLES: Example[] = [
   <label class="check"><input type="radio" name="ex-r" checked /> Ship to my address</label>
   <label class="check"><input type="radio" name="ex-r" /> Ship somewhere else</label>
   <label class="switch"><input type="checkbox" role="switch" checked /> Gift wrap</label>
+  <label class="check"><input type="checkbox" disabled /> Engraving, sold out</label>
+  <label class="switch"><input type="checkbox" role="switch" disabled /> Collect in store</label>
 </div>`,
   },
   {
@@ -228,10 +232,11 @@ export const EXAMPLES: Example[] = [
     name: 'Option cards',
     group: 'Forms',
     note: 'Radio choices as tiles, for delivery and payment.',
-    html: `<fieldset class="stack-tight stack" style="border: 0; padding: 0; margin: 0">
-  <legend class="label" style="margin-bottom: var(--space-2)">Delivery</legend>
+    html: `<fieldset class="field-group stack-tight stack">
+  <legend class="label">Delivery</legend>
   <label class="option"><input type="radio" name="ex-d" checked /><span class="option-body"><b>Standard</b><span class="muted small">3 to 5 working days</span></span><span class="price">Free</span></label>
   <label class="option"><input type="radio" name="ex-d" /><span class="option-body"><b>Next day</b><span class="muted small">Order by 8pm</span></span><span class="price">£6.00</span></label>
+  <label class="option"><input type="radio" name="ex-d" disabled /><span class="option-body"><b>Collect</b><span class="small">Not available for this order</span></span><span class="price">Free</span></label>
 </fieldset>`,
   },
   {
@@ -251,9 +256,14 @@ export const EXAMPLES: Example[] = [
       <input class="input" id="ex-promo-bad" value="WINTER1" aria-invalid="true" aria-describedby="ex-promo-bad-msg" />
       <p class="field-error" id="ex-promo-bad-msg">${i('alert')} That code has expired</p>
     </div>
+    <div class="field">
+      <label class="label" for="ex-day">Delivery day</label>
+      <select class="select" id="ex-day" aria-invalid="true" aria-describedby="ex-day-msg"><option>Choose a day</option><option>Monday</option><option>Tuesday</option></select>
+      <p class="field-error" id="ex-day-msg">${i('alert')} Choose a day</p>
+    </div>
   </div>
-  <fieldset class="stack-tight stack" style="border: 0; padding: 0; margin: 0">
-    <legend class="label" style="margin-bottom: var(--space-2)">Which file holds the words on the page?</legend>
+  <fieldset class="field-group stack-tight stack">
+    <legend class="label">Which file holds the words on the page?</legend>
     <label class="option" data-valid="true"><input type="radio" name="ex-q" checked /><span class="option-body"><b>home.json</b><span class="field-success">${i('check-circle')} Correct</span></span></label>
     <label class="option" data-valid="false"><input type="radio" name="ex-q" /><span class="option-body"><b>style.json</b><span class="field-error">${i('x-circle')} That one holds the colours</span></span></label>
   </fieldset>
@@ -363,11 +373,17 @@ export const EXAMPLES: Example[] = [
     id: 'tabs',
     name: 'Tabs',
     group: 'Page links',
-    note: 'For switching between views of the same thing.',
+    note: 'For switching between views of the same thing. The arrow keys move between them.',
     html: `<div class="tabs" role="tablist" aria-label="Product information">
-  <button class="tab" role="tab" aria-selected="true" data-demo="tab">Details</button>
-  <button class="tab" role="tab" aria-selected="false" data-demo="tab">Delivery</button>
-  <button class="tab" role="tab" aria-selected="false" data-demo="tab">Reviews (42)</button>
+  <button class="tab" role="tab" id="ex-tab-1" aria-controls="ex-panel-1" aria-selected="true" data-demo="tab">Details</button>
+  <button class="tab" role="tab" id="ex-tab-2" aria-controls="ex-panel-2" aria-selected="false" tabindex="-1" data-demo="tab">Delivery</button>
+  <button class="tab" role="tab" id="ex-tab-3" aria-controls="ex-panel-3" aria-selected="false" tabindex="-1" data-demo="tab">Reviews (42)</button>
+  <button class="tab" role="tab" aria-selected="false" tabindex="-1" disabled>Manual</button>
+</div>
+<div style="padding-top: var(--space-3)">
+  <p role="tabpanel" id="ex-panel-1" aria-labelledby="ex-tab-1">Recycled aluminium, made to be repaired.</p>
+  <p role="tabpanel" id="ex-panel-2" aria-labelledby="ex-tab-2" hidden>Arrives in 3 to 5 working days.</p>
+  <p role="tabpanel" id="ex-panel-3" aria-labelledby="ex-tab-3" hidden>4.5 out of 5 stars.</p>
 </div>`,
   },
   {
@@ -501,7 +517,7 @@ export const EXAMPLES: Example[] = [
     name: 'Tooltip',
     group: 'Pop-ups',
     note: 'A few words about an icon or a term, on hover or keyboard focus.',
-    html: `<span class="tooltip" data-tip="Free returns within 30 days"><button class="icon-button" aria-label="Returns">${i('return')}</button></span>`,
+    html: `<span class="tooltip tooltip-start" data-tip="Free returns within 30 days"><button class="icon-button" aria-label="Returns">${i('return')}</button></span>`,
   },
 
   // ---------- Headings and cards ----------
@@ -548,6 +564,19 @@ export const EXAMPLES: Example[] = [
   <article class="card" aria-current="true"><p class="eyebrow">Plan</p><h3 class="card-title">Care and repair</h3><p class="muted">Free servicing for five years.</p><div class="card-foot"><span class="muted small">Selected</span>${i('check')}</div></article>
   <article class="card" aria-disabled="true"><p class="eyebrow">Plan</p><h3 class="card-title">Trade account</h3><p class="muted">Opens after your third order.</p><div class="card-foot"><span class="muted small">Locked</span>${i('lock')}</div></article>
 </div>`,
+  },
+  {
+    id: 'panel',
+    name: 'Panel',
+    group: 'Headings and cards',
+    note: 'A surface for things that belong together, such as an order summary or a chart.',
+    html: `<section class="panel stack" style="max-width: 24rem">
+  <h2 class="label">Summary</h2>
+  <dl class="summary">
+    <div><dt>Plan</dt><dd>Yearly</dd></div>
+    <div class="summary-total"><dt>Total</dt><dd>£96.00</dd></div>
+  </dl>
+</section>`,
   },
   {
     id: 'features',
@@ -704,16 +733,16 @@ export const EXAMPLES: Example[] = [
     html: `<div class="stack">
   <div class="stack-tight stack"><p class="label">Colour: <span class="muted">Moss</span></p>
     <div class="swatches" role="radiogroup" aria-label="Colour">
-      <button class="swatch" role="radio" aria-checked="true" aria-label="Moss" style="--swatch:#7b8467" data-demo="radio"></button>
-      <button class="swatch" role="radio" aria-checked="false" aria-label="Graphite" style="--swatch:#3b3b3b" data-demo="radio"></button>
-      <button class="swatch" role="radio" aria-checked="false" aria-label="Clay" style="--swatch:#c4896b" data-demo="radio"></button>
+      <input class="swatch" type="radio" name="ex-colour" aria-label="Moss" style="--swatch:#7b8467" checked />
+      <input class="swatch" type="radio" name="ex-colour" aria-label="Graphite" style="--swatch:#3b3b3b" />
+      <input class="swatch" type="radio" name="ex-colour" aria-label="Clay" style="--swatch:#c4896b" />
     </div></div>
   <div class="stack-tight stack"><p class="label">Size</p>
     <div class="sizes" role="radiogroup" aria-label="Size">
-      <button class="size" role="radio" aria-checked="false" data-demo="radio">S</button>
-      <button class="size" role="radio" aria-checked="true" data-demo="radio">M</button>
-      <button class="size" role="radio" aria-checked="false" aria-disabled="true">L</button>
-      <button class="size" role="radio" aria-checked="false" data-demo="radio">XL</button>
+      <label class="size"><input type="radio" name="ex-size" />S</label>
+      <label class="size"><input type="radio" name="ex-size" checked />M</label>
+      <label class="size"><input type="radio" name="ex-size" disabled />L</label>
+      <label class="size"><input type="radio" name="ex-size" />XL</label>
     </div></div>
 </div>`,
   },
@@ -726,6 +755,7 @@ export const EXAMPLES: Example[] = [
   <button class="chip" aria-pressed="true" data-demo="toggle">Audio</button>
   <button class="chip" aria-pressed="false" data-demo="toggle">Under £200</button>
   <button class="chip" aria-pressed="false" data-demo="toggle">In stock</button>
+  <button class="chip" aria-pressed="false" disabled>Pre-order</button>
   <button class="chip">Clear ${i('close')}</button>
 </div>`,
   },
@@ -751,7 +781,7 @@ export const EXAMPLES: Example[] = [
   <li class="cart-line">
     <div class="cart-line-media">${art()}</div>
     <div class="cart-line-info"><h3 class="cart-line-title">Wool overshirt</h3><p class="muted small">Moss · M</p></div>
-    <div class="stepper stepper-s" data-demo="stepper"><button aria-label="Less">${i('minus')}</button><input type="number" value="1" min="1" max="9" aria-label="Quantity" /><button aria-label="More">${i('plus')}</button></div>
+    <div class="stepper stepper-s" data-demo="stepper"><button aria-label="Less" aria-disabled="true">${i('minus')}</button><input type="number" value="1" min="1" max="9" aria-label="Quantity" /><button aria-label="More">${i('plus')}</button></div>
     <p class="price"><span class="price-now">£160.00</span></p>
     <button class="icon-button" aria-label="Remove Wool overshirt">${i('trash')}</button>
   </li>

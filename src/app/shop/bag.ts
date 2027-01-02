@@ -57,6 +57,7 @@ import { ProductArt } from '../shared/product-art';
                   <button
                     type="button"
                     [attr.aria-label]="'One more ' + line.product.name"
+                    [attr.aria-disabled]="line.qty >= 9"
                     (click)="cart.setQty(line, line.qty + 1)"
                   >
                     <sg-icon name="plus" />

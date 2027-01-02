@@ -1,39 +1,8 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { pages } from './pages';
 
 // axe checks every page, in both themes and both modes, against WCAG 2.1 A and AA.
-const pages = [
-  '/',
-  '/foundations',
-  '/interface',
-  '/interface/buttons',
-  '/interface/forms',
-  '/interface/menus',
-  '/interface/page-links',
-  '/interface/messages',
-  '/interface/progress',
-  '/interface/pop-ups',
-  '/content',
-  '/content/headings-and-cards',
-  '/content/articles-and-guides',
-  '/content/icons',
-  '/shop-components',
-  '/shop-components/products',
-  '/shop-components/bag-and-checkout',
-  '/charts',
-  '/charts/key-figures',
-  '/charts/trends',
-  '/charts/comparisons',
-  '/charts/relationships',
-  '/examples',
-  '/dashboard',
-  '/report',
-  '/shop',
-  '/shop/products',
-  '/shop/products/wool-overshirt',
-  '/shop/bag',
-  '/shop/checkout',
-];
 const looks = [
   'theme=market&mode=light',
   'theme=market&mode=dark',

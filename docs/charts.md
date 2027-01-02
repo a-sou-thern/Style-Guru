@@ -119,9 +119,9 @@ This is built in:
 ```html
 <div class="metrics">…tiles…</div>
 <div class="dashboard">
-  <section class="panel-chart is-wide">…</section>
-  <section class="panel-chart">…</section>
-  <section class="panel-chart is-full">…</section>
+  <section class="panel is-wide">…</section>
+  <section class="panel">…</section>
+  <section class="panel is-full">…</section>
 </div>
 ```
 

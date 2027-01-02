@@ -200,7 +200,8 @@
   text-transform: var(--label-case);
   transition:
     background-color var(--duration-medium) var(--ease),
-    color var(--duration-fast) var(--ease);
+    color var(--duration-fast) var(--ease),
+    transform var(--duration-fast) var(--ease);
 }
 .segmented button:hover {
   color: var(--color-text);
@@ -208,4 +209,14 @@
 .segmented button[aria-pressed='true'] {
   background: var(--color-surface);
   color: var(--color-text);
+}
+
+.segmented button:active {
+  transform: scale(var(--press-scale));
+}
+.segmented button:is(:disabled, [aria-disabled='true']) {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+  cursor: not-allowed;
+  transform: none;
 }

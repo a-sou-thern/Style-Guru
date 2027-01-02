@@ -16,14 +16,14 @@ $breakpoints: (
 }
 
 // The standard focus ring.
-@mixin focus-ring($color: var(--color-link)) {
-  outline: 3px solid $color;
-  outline-offset: 2px;
-  border-radius: var(--radius-xs);
+@mixin focus-ring($color: var(--color-focus)) {
+  outline: var(--border-width-strong) solid $color;
+  outline-offset: var(--space-1);
+  border-radius: var(--radius-control);
 }
 
 // A tile: the base of cards, alerts and list links.
-@mixin tile($radius: var(--radius-l)) {
+@mixin tile($radius: var(--radius-surface)) {
   background: var(--color-surface);
   border-radius: $radius;
 }

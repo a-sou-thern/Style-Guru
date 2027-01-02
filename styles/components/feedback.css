@@ -134,7 +134,8 @@
   transition:
     background-color var(--duration-fast) var(--ease),
     border-color var(--duration-fast) var(--ease),
-    color var(--duration-fast) var(--ease);
+    color var(--duration-fast) var(--ease),
+    transform var(--duration-fast) var(--ease);
 }
 .chip:hover {
   border-color: var(--color-line-strong);
@@ -143,6 +144,16 @@
   border-color: var(--color-inverse);
   background: var(--color-inverse);
   color: var(--color-on-inverse);
+}
+.chip:active {
+  transform: scale(var(--press-scale));
+}
+.chip:is(:disabled, [aria-disabled='true']) {
+  border-color: var(--color-surface-sunken);
+  background: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+  transform: none;
 }
 .chip .icon {
   width: var(--space-3);

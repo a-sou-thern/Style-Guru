@@ -12,6 +12,18 @@
   flex-direction: column;
   gap: var(--space-2);
 }
+/* A set of fields or choices under one name, with no box round it.
+   <fieldset class="field-group stack"><legend class="label">Address</legend>…fields…</fieldset> */
+.field-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.field-group > legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+}
 .field-hint,
 .field-error,
 .field-success {
@@ -63,10 +75,10 @@ textarea.input {
   box-shadow: inset 0 0 0 calc(var(--border-width-strong) - var(--border-width))
     var(--color-line-strong);
 }
-.input[aria-invalid='true'] {
+:is(.input, .select)[aria-invalid='true'] {
   border-color: var(--color-danger);
 }
-.input[data-valid='true'] {
+:is(.input, .select)[data-valid='true'] {
   border-color: var(--color-success);
 }
 .input:disabled,
@@ -158,6 +170,19 @@ textarea.input {
   transform: translateX(var(--space-3));
 }
 
+.check:has(input:disabled),
+.switch:has(input:disabled) {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+.check input:disabled,
+.switch input:disabled {
+  cursor: not-allowed;
+}
+.switch input:disabled {
+  opacity: 0.4;
+}
+
 /* Option cards: radio choices as tappable tiles, such as delivery options.
    <label class="option"><input type="radio" name="d" /><span class="option-body">
    <b>Standard</b><span class="muted small">3 to 5 days</span></span><span class="price">Free</span></label> */
@@ -170,7 +195,12 @@ textarea.input {
   border-radius: var(--radius-control);
   background: var(--color-surface);
   cursor: pointer;
-  transition: border-color var(--duration-fast) var(--ease);
+  transition:
+    border-color var(--duration-fast) var(--ease),
+    transform var(--duration-fast) var(--ease);
+}
+.option:active {
+  transform: scale(var(--press-scale));
 }
 .option:hover {
   border-color: var(--color-text-muted);
@@ -204,6 +234,13 @@ textarea.input {
   margin: 0;
   accent-color: var(--color-accent-text);
 }
+.option:has(input:disabled) {
+  border-color: var(--color-surface-sunken);
+  background: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+  transform: none;
+}
 .option-body {
   display: flex;
   flex: 1;
@@ -227,10 +264,21 @@ textarea.input {
   border: 0;
   background: transparent;
   color: var(--color-text);
-  transition: background-color var(--duration-fast) var(--ease);
+  transition:
+    background-color var(--duration-fast) var(--ease),
+    transform var(--duration-fast) var(--ease);
 }
 .stepper button:hover {
   background: var(--color-surface-sunken);
+}
+.stepper button:active {
+  transform: scale(var(--press-scale));
+}
+.stepper button:is(:disabled, [aria-disabled='true']) {
+  background: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+  transform: none;
 }
 .stepper input {
   width: var(--control-m);

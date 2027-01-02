@@ -1,0 +1,12 @@
+/* Panel: a surface that groups things which belong together, such as an order summary or a chart on a
+   dashboard. For a piece of content with a title and a link, use a card.
+   <section class="panel stack"><h2 class="label">Summary</h2>…</section> */
+.panel {
+  /* Charts read this, so edges round dots and labels match the panel. */
+  --chart-bg: var(--color-surface);
+  min-width: 0;
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-surface);
+  background: var(--color-surface);
+}

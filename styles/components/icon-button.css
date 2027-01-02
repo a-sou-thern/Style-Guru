@@ -127,3 +127,11 @@
     transform: scale(0.4);
   }
 }
+
+.icon-button:is(:disabled, [aria-disabled='true']) {
+  --ib-bg: var(--color-surface-sunken);
+  --ib-hover: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+  transform: none;
+}

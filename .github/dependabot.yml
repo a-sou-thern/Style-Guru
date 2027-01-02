@@ -1,0 +1,24 @@
+# Once a month, one pull request for the packages and one for the build steps. TypeScript waits for
+# Angular, which only accepts some versions of it.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      packages:
+        patterns: ['*']
+    ignore:
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      # Matches the version of Node the site is built with.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      build-steps:
+        patterns: ['*']
